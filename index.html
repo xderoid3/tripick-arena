@@ -179,6 +179,10 @@ body[data-screen="game"] #hud{display:block}
 .res-cards .ochip{font-size:12.5px;padding:3px 8px 3px 6px}
 .res-cards .dim{font-size:12px;color:#64748b}
 
+.cx-filter{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.cx-filter button{flex:1 1 auto;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:800;color:#c7d2fe;background:rgba(99,102,241,.14);border:1px solid rgba(129,140,248,.28);cursor:pointer;font-family:inherit;white-space:nowrap}
+.cx-filter button.on{background:rgba(99,102,241,.45);border-color:rgba(165,180,252,.75);color:#fff}
+
 /* ================= 排行榜 / 上传成绩 ================= */
 .sheet-acts{display:flex;gap:8px;flex:0 0 auto}
 .sheet-acts .closebtn{white-space:nowrap;padding:7px 11px}
@@ -231,7 +235,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="home">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="home-inner">
-    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 21 张卡牌</div>
+    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 100 张卡牌</div>
     <h1 class="logo">三选一</h1>
     <div class="logo-sub">牌 斗 场</div>
     <div class="mentions">
@@ -247,11 +251,11 @@ body[data-screen="game"] #hud{display:block}
     </div>
     <button id="startBtn" class="btn primary big">⚔️ 开始游戏</button>
     <div class="home-links">
-      <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">21</em></button>
+      <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">100</em></button>
       <button id="rankBtn" class="btn ghost">🏆 排行榜</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.1.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 全服排行榜</div>
+    <div class="ver">v1.2.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 100 张卡牌 · 全服排行榜</div>
   </div>
 </div>
 
@@ -328,9 +332,10 @@ body[data-screen="game"] #hud{display:block}
 <div id="codexModal" class="modal">
   <div class="sheet">
     <div class="sheet-head">
-      <div class="sheet-title">📖 卡牌图鉴<small id="codexTotal">21 张</small></div>
+      <div class="sheet-title">📖 卡牌图鉴<small id="codexTotal">100 张</small></div>
       <button id="codexClose" class="closebtn">关闭</button>
     </div>
+    <div id="codexFilter" class="cx-filter"></div>
     <div id="codexGrid" class="cx-grid"></div>
   </div>
 </div>
@@ -346,7 +351,8 @@ body[data-screen="game"] #hud{display:block}
       <li>🕹️ <b>移动：</b>电脑用 WASD / 方向键；手机在屏幕上按住拖动，虚拟摇杆会出现在指尖。</li>
       <li>🎯 <b>攻击：</b>自动瞄准最近的敌人开火，你只管走位和捡经验。</li>
       <li>✨ <b>三选一：</b>击杀怪物掉落经验，升级后游戏暂停，弹出 3 张卡牌任选其一；每局有 1 次重抽机会。</li>
-      <li>🃏 <b>卡牌：</b>共 21 张，分普通 / 稀有 / 史诗 / 传说四档，同一张可以叠层，效果越滚越强。</li>
+      <li>🃏 <b>卡牌：</b>共 100 张（普通 46 / 稀有 28 / 史诗 16 / 传说 10），同一张可以叠层，效果越滚越强。已拥有的卡后续出现权重更高，方便把核心卡叠满。</li>
+      <li>🎯 <b>新机制：</b>暴击（金色数字）、穿透、击退、冻缓、灼烧、闪避、减伤、技能冷却缩减、范围扩张；以及 7 个新主动技能：剧毒沼泽、地刺、湮灭射线、圣光裁决、霜冻领域、黑洞、雷神之怒，还有能免死一次的「凤凰涅槃」。</li>
       <li>🗡️ <b>飞剑（金色传说 · 最高 4 星）：</b>每升 1 星，身边多 1 把飞剑环绕并自动斩击附近敌人；飞剑攻击有 5% 触发「元素剑」——金木水火土五行同时爆发（锐金剑雨 / 玄水冻结 / 青木定身中毒 / 炎爆灼地 / 地裂震退）。</li>
       <li>👾 <b>怪物：</b>史莱姆、暗影蝠、石甲兽、幽灵（灵体冲刺）、骷髅弓手（远程射箭）、爆裂虫（贴身引信自爆）、粘液母体（死后分裂）、冲锋兽（蓄力直线冲撞）；70 秒后还会混入金色精英怪，2:15 深渊魔像降临。</li>
       <li>🏆 <b>排行榜：</b>结算页填昵称点「上传成绩」，会写进免费云服务器（kvdb.io）的全服榜单，所有人打开都能看到（同一设备只保留最佳成绩）。</li>
@@ -407,29 +413,115 @@ const RARITY = {
   legend: { name: '传说', color: '#fbbf24', glow: 'rgba(251,191,36,.6)',  w: 0.85 }
 };
 
-/* ---------- 21 张卡牌 ---------- */
+/* ---------- 100 张卡牌（mods 为每层的数值加成，由 computeStats 统一累加） ---------- */
 const CARDS = [
-  { id: 'sharp',    name: '锋锐',       icon: '⚔️', rarity: 'common', max: 5, desc: '所有伤害提升 25%。' },
-  { id: 'wind',     name: '疾风步',     icon: '🌀', rarity: 'common', max: 5, desc: '移动速度提升 10%。' },
-  { id: 'armor',    name: '铁甲',       icon: '🛡️', rarity: 'common', max: 5, desc: '最大生命 +25，并立即回复 25 点生命。' },
-  { id: 'swift',    name: '迅捷',       icon: '⚡', rarity: 'common', max: 5, desc: '攻击间隔缩短 12%。' },
-  { id: 'magnet',   name: '磁力核心',   icon: '🧲', rarity: 'common', max: 4, desc: '经验拾取范围扩大 35%。' },
-  { id: 'thorns',   name: '荆棘甲',     icon: '🌵', rarity: 'common', max: 3, desc: '受到伤害时向四周爆出尖刺，反击附近敌人。' },
-  { id: 'multi',    name: '连珠弹',     icon: '✴️', rarity: 'rare',   max: 4, desc: '每次攻击额外发射 1 枚弹丸。' },
-  { id: 'burst',    name: '爆裂弹',     icon: '💥', rarity: 'rare',   max: 3, desc: '弹丸命中时引发小范围爆炸（50% 弹伤）。' },
-  { id: 'nova',     name: '冰霜新星',   icon: '❄️', rarity: 'rare',   max: 3, desc: '每 6 秒冻结周围敌人 1.5 秒并造成伤害。' },
-  { id: 'trail',    name: '烈焰轨迹',   icon: '🔥', rarity: 'rare',   max: 3, desc: '移动时留下燃烧地面，持续灼烧敌人。' },
-  { id: 'shield',   name: '护盾发生器', icon: '🔵', rarity: 'rare',   max: 3, desc: '每 8 秒生成 1 层护盾，抵挡一次伤害，最多叠到层数上限。' },
-  { id: 'totem',    name: '治疗图腾',   icon: '🌿', rarity: 'rare',   max: 3, desc: '每 5 秒回复 2% 最大生命。' },
-  { id: 'chain',    name: '连锁闪电',   icon: '🌩️', rarity: 'epic',   max: 3, desc: '每 4 秒释放闪电链，最多弹射 4 个敌人。' },
-  { id: 'homing',   name: '追踪飞弹',   icon: '🎯', rarity: 'epic',   max: 2, desc: '弹丸自动追踪最近的敌人，层数越高转向越灵敏。' },
-  { id: 'leech',    name: '吸血獠牙',   icon: '🩸', rarity: 'epic',   max: 3, desc: '每击杀一个敌人回复 4 点生命。' },
-  { id: 'hourglass',name: '时之沙漏',   icon: '⏳', rarity: 'epic',   max: 2, desc: '全场敌人移速 -15%，你的弹丸飞行速度 +15%。' },
-  { id: 'blade',    name: '回旋双刃',   icon: '🪃', rarity: 'epic',   max: 3, desc: '每 3 秒掷出回旋刃，来回贯穿路径上的敌人。' },
-  { id: 'guard',    name: '召唤守卫',   icon: '🤖', rarity: 'legend', max: 3, desc: '召唤 1 名守卫环绕你，自动射击附近的敌人。' },
-  { id: 'swords',   name: '飞剑',       icon: '🗡️', rarity: 'legend', max: 4, boost: 12, desc: '金色传说：每升 1 星，身边多 1 把飞剑环绕并自动斩击敌人；飞剑攻击有 5% 触发「元素剑」，金木水火土五行同时爆发！' },
-  { id: 'deathnova',name: '死亡新星',   icon: '☠️', rarity: 'legend', max: 2, desc: '敌人死亡时有 20% 概率爆炸，波及周围敌人。' },
-  { id: 'meteor',   name: '天罚陨石',   icon: '☄️', rarity: 'legend', max: 2, desc: '每 7 秒召唤陨石砸向敌人，造成大范围伤害。' }
+  /* ===== 普通 46 张 ===== */
+  { id: 'sharp',    name: '锋锐',       icon: '⚔️', rarity: 'common', max: 5, mods: { dmg: 0.25 }, desc: '所有伤害提升 25%。' },
+  { id: 'wind',     name: '疾风步',     icon: '🌀', rarity: 'common', max: 5, mods: { speed: 0.10 }, desc: '移动速度提升 10%。' },
+  { id: 'armor',    name: '铁甲',       icon: '🛡️', rarity: 'common', max: 5, mods: { maxHp: 25 }, desc: '最大生命 +25，并立即回复 25 点生命。' },
+  { id: 'swift',    name: '迅捷',       icon: '⚡', rarity: 'common', max: 5, mods: { rate: 0.12 }, desc: '攻击间隔缩短 12%。' },
+  { id: 'magnet',   name: '磁力核心',   icon: '🧲', rarity: 'common', max: 4, mods: { pickup: 0.35 }, desc: '经验拾取范围扩大 35%。' },
+  { id: 'thorns',   name: '荆棘甲',     icon: '🌵', rarity: 'common', max: 3, mods: { thorns: 1 }, desc: '受到伤害时向四周爆出尖刺，反击附近敌人。' },
+  { id: 'eagle',    name: '鹰眼',       icon: '🎯', rarity: 'common', max: 5, mods: { crit: 0.07 }, desc: '暴击率 +7%。暴击造成 150% 伤害（金色数字）。' },
+  { id: 'heavy',    name: '巨弹',       icon: '🪨', rarity: 'common', max: 4, mods: { bulletSize: 0.22 }, desc: '弹丸体积 +22%，更容易命中敌人。' },
+  { id: 'rail',     name: '膛线',       icon: '🔫', rarity: 'common', max: 4, mods: { bulletSpeed: 0.15 }, desc: '弹丸飞行速度 +15%。' },
+  { id: 'scope',    name: '瞄准镜',     icon: '🔭', rarity: 'common', max: 4, mods: { range: 0.15 }, desc: '自动开火的索敌范围 +15%。' },
+  { id: 'scholar',  name: '求知',       icon: '📘', rarity: 'common', max: 4, mods: { xp: 0.15 }, desc: '获得的经验 +15%。' },
+  { id: 'iron',     name: '玄铁甲',     icon: '🪖', rarity: 'common', max: 4, mods: { armor: 0.07 }, desc: '受到的所有伤害 -7%（最高减伤 65%）。' },
+  { id: 'vital',    name: '生命涌泉',   icon: '💚', rarity: 'common', max: 5, mods: { regenFlat: 0.5 }, desc: '每秒自动回复 0.5 点生命。' },
+  { id: 'marksman', name: '神射手',     icon: '🏹', rarity: 'common', max: 4, mods: { bulletDmg: 0.15 }, desc: '普攻子弹伤害 +15%。' },
+  { id: 'arcane',   name: '秘法',       icon: '🔮', rarity: 'common', max: 4, mods: { skillDmg: 0.18 }, desc: '技能伤害（新星/闪电/飞剑/陨石等）+18%。' },
+  { id: 'blunt',    name: '重锤弹',     icon: '🔨', rarity: 'common', max: 4, mods: { knock: 70 }, desc: '子弹命中时把敌人击退（BOSS 效果减弱）。' },
+  { id: 'frost',    name: '霜华',       icon: '❄️', rarity: 'common', max: 4, mods: { chill: 0.12 }, desc: '子弹命中时 12% 概率冻缓敌人 0.6 秒。' },
+  { id: 'ember',    name: '炽焰',       icon: '🔥', rarity: 'common', max: 4, mods: { burn: 0.30 }, desc: '子弹命中附加灼烧：每秒 0.3 倍弹伤，持续 3 秒。' },
+  { id: 'agile',    name: '灵巧',       icon: '🕊️', rarity: 'common', max: 3, mods: { dodge: 0.06 }, desc: '闪避率 +6%，闪避时免疫该次伤害。' },
+  { id: 'lucky',    name: '幸运星',     icon: '🌟', rarity: 'common', max: 3, mods: { luck: 0.3 }, desc: '红心掉率 +30%，非普通卡牌出现率提升。' },
+  { id: 'muscle',   name: '蛮力',       icon: '💪', rarity: 'common', max: 4, mods: { maxHp: 12, dmg: 0.08 }, desc: '最大生命 +12，所有伤害 +8%。' },
+  { id: 'lightfoot',name: '轻装',       icon: '🎒', rarity: 'common', max: 4, mods: { speed: 0.06, rate: 0.06 }, desc: '移速 +6%，攻击间隔 -6%。' },
+  { id: 'sturdy',   name: '强健',       icon: '🫀', rarity: 'common', max: 4, mods: { maxHp: 12, regenFlat: 0.25 }, desc: '最大生命 +12，每秒回复 0.25 生命。' },
+  { id: 'focus',    name: '专注',       icon: '🧘', rarity: 'common', max: 4, mods: { rate: 0.06, range: 0.06 }, desc: '攻击间隔 -6%，索敌范围 +6%。' },
+  { id: 'spark',    name: '火花',       icon: '✨', rarity: 'common', max: 4, mods: { crit: 0.04, critDmg: 0.15 }, desc: '暴击率 +4%，暴击伤害 +15%。' },
+  { id: 'whetstone',name: '磨刀石',     icon: '🪒', rarity: 'common', max: 4, mods: { bulletDmg: 0.10, crit: 0.03 }, desc: '子弹伤害 +10%，暴击率 +3%。' },
+  { id: 'cannon',   name: '重炮',       icon: '🔩', rarity: 'common', max: 3, mods: { bulletSize: 0.12, bulletDmg: 0.10 }, desc: '弹丸体积 +12%，子弹伤害 +10%。' },
+  { id: 'elemental',name: '元素弹',     icon: '🧪', rarity: 'common', max: 4, mods: { chill: 0.06, burn: 0.15 }, desc: '子弹冻缓概率 +6%，灼烧每秒 +0.15 倍弹伤。' },
+  { id: 'observer', name: '学者之眼',   icon: '🔎', rarity: 'common', max: 4, mods: { xp: 0.10, range: 0.10 }, desc: '经验 +10%，索敌范围 +10%。' },
+  { id: 'bounty',   name: '赏金猎人',   icon: '💰', rarity: 'common', max: 3, mods: { luck: 0.2, pickup: 0.15 }, desc: '幸运 +20%，拾取范围 +15%。' },
+  { id: 'bulwark',  name: '铁壁',       icon: '🔰', rarity: 'common', max: 4, mods: { maxHp: 15, armor: 0.04 }, desc: '最大生命 +15，减伤 +4%。' },
+  { id: 'breeze',   name: '灵风',       icon: '🍃', rarity: 'common', max: 4, mods: { speed: 0.07, dodge: 0.03 }, desc: '移速 +7%，闪避 +3%。' },
+  { id: 'spellfocus',name: '专注施法',  icon: '🪄', rarity: 'common', max: 4, mods: { skillDmg: 0.12, rate: 0.04 }, desc: '技能伤害 +12%，攻击间隔 -4%。' },
+  { id: 'shock',    name: '冲击弹',     icon: '🌊', rarity: 'common', max: 3, mods: { knock: 40, bulletSize: 0.08 }, desc: '弹丸体积 +8%，并附带轻微击退。' },
+  { id: 'boxer',    name: '拳套',       icon: '🥊', rarity: 'common', max: 4, mods: { rate: 0.07, crit: 0.03 }, desc: '攻击间隔 -7%，暴击率 +3%。' },
+  { id: 'breath',   name: '深呼吸',     icon: '🌬️', rarity: 'common', max: 4, mods: { regenFlat: 0.3, maxHp: 8 }, desc: '每秒回复 0.3 生命，最大生命 +8。' },
+  { id: 'nightvision',name: '夜视',     icon: '🌙', rarity: 'common', max: 4, mods: { range: 0.12, crit: 0.03 }, desc: '索敌范围 +12%，暴击率 +3%。' },
+  { id: 'assault',  name: '强攻',       icon: '💢', rarity: 'common', max: 4, mods: { dmg: 0.12, bulletDmg: 0.08 }, desc: '所有伤害 +12%，子弹伤害再 +8%。' },
+  { id: 'combo',    name: '连击',       icon: '🤜', rarity: 'common', max: 4, mods: { rate: 0.05, dodge: 0.03, speed: 0.04 }, desc: '攻击间隔 -5%，闪避 +3%，移速 +4%。' },
+  { id: 'amulet',   name: '护符',       icon: '🧿', rarity: 'common', max: 4, mods: { armor: 0.04, regenFlat: 0.25 }, desc: '减伤 +4%，每秒回复 0.25 生命。' },
+  { id: 'runerune', name: '雷电符文',   icon: '🌩️', rarity: 'common', max: 4, mods: { skillDmg: 0.10, crit: 0.03 }, desc: '技能伤害 +10%，暴击率 +3%。' },
+  { id: 'archery',  name: '弓术精通',   icon: '🪶', rarity: 'common', max: 4, mods: { bulletDmg: 0.10, bulletSpeed: 0.10 }, desc: '子弹伤害 +10%，子弹速度 +10%。' },
+  { id: 'training', name: '体能训练',   icon: '🏃', rarity: 'common', max: 4, mods: { speed: 0.06, maxHp: 10 }, desc: '移速 +6%，最大生命 +10。' },
+  { id: 'powercell',name: '秘能核心',   icon: '🔋', rarity: 'common', max: 4, mods: { skillDmg: 0.12, range: 0.08 }, desc: '技能伤害 +12%，索敌范围 +8%。' },
+  { id: 'coin',     name: '幸运硬币',   icon: '🪙', rarity: 'common', max: 3, mods: { luck: 0.25, pickup: 0.10 }, desc: '幸运 +25%，拾取范围 +10%。' },
+  { id: 'glacier',  name: '冰河',       icon: '🧊', rarity: 'common', max: 4, mods: { chill: 0.08, skillDmg: 0.08 }, desc: '冻缓概率 +8%，技能伤害 +8%。' },
+
+  /* ===== 稀有 28 张 ===== */
+  { id: 'multi',    name: '连珠弹',     icon: '✴️', rarity: 'rare', max: 4, mods: { multi: 1 }, desc: '每次攻击额外发射 1 枚弹丸。' },
+  { id: 'burst',    name: '爆裂弹',     icon: '💥', rarity: 'rare', max: 3, mods: { burst: 1 }, desc: '弹丸命中时引发小范围爆炸（50% 弹伤）。' },
+  { id: 'nova',     name: '冰霜新星',   icon: '❄️', rarity: 'rare', max: 3, mods: { nova: 1 }, desc: '每 6 秒冻结周围敌人 1.5 秒并造成伤害。' },
+  { id: 'trail',    name: '烈焰轨迹',   icon: '🔥', rarity: 'rare', max: 3, mods: { trail: 1 }, desc: '移动时留下燃烧地面，持续灼烧敌人。' },
+  { id: 'shield',   name: '护盾发生器', icon: '🔵', rarity: 'rare', max: 3, mods: { shield: 1 }, desc: '每 8 秒生成 1 层护盾，抵挡一次伤害，最多叠到层数上限。' },
+  { id: 'totem',    name: '治疗图腾',   icon: '🌿', rarity: 'rare', max: 3, mods: { totem: 1 }, desc: '每 5 秒回复 2% 最大生命。' },
+  { id: 'pierce',   name: '穿甲弹',     icon: '🔪', rarity: 'rare', max: 3, mods: { pierce: 1 }, desc: '弹丸额外穿透 1 个敌人后继续飞行。' },
+  { id: 'deadly',   name: '致命一击',   icon: '💀', rarity: 'rare', max: 4, mods: { critDmg: 0.5 }, desc: '暴击伤害 +50%（基础为 150%）。' },
+  { id: 'deadeye',  name: '远狙',       icon: '🦅', rarity: 'rare', max: 3, mods: { crit: 0.08, critDmg: 0.35, range: 0.10 }, desc: '暴击率 +8%，暴击伤害 +35%，索敌范围 +10%。' },
+  { id: 'napalm',   name: '燃烧弹',     icon: '🧨', rarity: 'rare', max: 3, mods: { burn: 0.5, bulletDmg: 0.10 }, desc: '灼烧每秒 +0.5 倍弹伤，子弹伤害 +10%。' },
+  { id: 'frostarrow',name: '寒冰箭',    icon: '🌨️', rarity: 'rare', max: 3, mods: { chill: 0.18, bulletDmg: 0.08 }, desc: '冻缓概率 +18%，子弹伤害 +8%。' },
+  { id: 'crusher',  name: '钝器大师',   icon: '🗜️', rarity: 'rare', max: 3, mods: { knock: 120, bulletDmg: 0.12 }, desc: '击退力度大幅提升，子弹伤害 +12%。' },
+  { id: 'poison',   name: '剧毒沼泽',   icon: '🦠', rarity: 'rare', max: 3, mods: { poison: 1 }, desc: '每 4 秒在脚下留下毒沼（持续 3 秒），毒伤范围内的敌人。' },
+  { id: 'spike',    name: '地刺',       icon: '🗿', rarity: 'rare', max: 3, mods: { spike: 1 }, desc: '每 3.2 秒在周围爆出地刺，伤害并震退附近敌人。' },
+  { id: 'swordcraft',name: '剑术精通',  icon: '⚔️', rarity: 'rare', max: 3, mods: { swordDmg: 0.25 }, desc: '飞剑伤害 +25%。' },
+  { id: 'flyrate',  name: '御剑术',     icon: '💨', rarity: 'rare', max: 3, mods: { swordRate: 0.12 }, desc: '飞剑攻击间隔 -12%。' },
+  { id: 'swordheart',name: '剑心通明',  icon: '💛', rarity: 'rare', max: 3, mods: { eleChance: 0.03 }, desc: '飞剑触发「元素剑」的概率 +3%（基础 5%）。' },
+  { id: 'amplify',  name: '秘法强化',   icon: '📿', rarity: 'rare', max: 3, mods: { skillDmg: 0.20, aoe: 0.08 }, desc: '技能伤害 +20%，范围技能半径 +8%。' },
+  { id: 'haste',    name: '冷却缩减',   icon: '⏱️', rarity: 'rare', max: 3, mods: { cd: 0.08 }, desc: '所有技能冷却时间 -8%。' },
+  { id: 'reach',    name: '范围扩张',   icon: '🌐', rarity: 'rare', max: 3, mods: { aoe: 0.12 }, desc: '范围技能半径 +12%。' },
+  { id: 'mechanism',name: '连发机括',   icon: '🔧', rarity: 'rare', max: 3, mods: { rate: 0.10, bulletSpeed: 0.10 }, desc: '攻击间隔 -10%，子弹速度 +10%。' },
+  { id: 'berserk',  name: '狂战士',     icon: '🗯️', rarity: 'rare', max: 3, mods: { dmg: 0.15, rate: 0.05 }, desc: '所有伤害 +15%，攻击间隔 -5%。' },
+  { id: 'warlord',  name: '铁血战士',   icon: '🎖️', rarity: 'rare', max: 3, mods: { maxHp: 30, armor: 0.05 }, desc: '最大生命 +30，减伤 +5%。' },
+  { id: 'evasion',  name: '闪避大师',   icon: '🕶️', rarity: 'rare', max: 3, mods: { dodge: 0.08, speed: 0.06 }, desc: '闪避 +8%，移速 +6%。' },
+  { id: 'fortune',  name: '神眷',       icon: '🍀', rarity: 'rare', max: 3, mods: { luck: 0.5, xp: 0.10 }, desc: '幸运 +50%，经验 +10%。' },
+  { id: 'affinity', name: '元素亲和',   icon: '🎨', rarity: 'rare', max: 3, mods: { chill: 0.06, burn: 0.2, skillDmg: 0.10 }, desc: '冻缓 +6%，灼烧 +0.2 倍弹伤，技能伤害 +10%。' },
+  { id: 'renewal',  name: '回春',       icon: '🌱', rarity: 'rare', max: 3, mods: { regenFlat: 1.0, maxHp: 15 }, desc: '每秒回复 1 点生命，最大生命 +15。' },
+  { id: 'fury',     name: '狂怒',       icon: '😤', rarity: 'rare', max: 4, mods: { crit: 0.06, critDmg: 0.40 }, desc: '暴击率 +6%，暴击伤害 +40%。' },
+
+  /* ===== 史诗 16 张 ===== */
+  { id: 'chain',    name: '连锁闪电',   icon: '⚡', rarity: 'epic', max: 3, mods: { chain: 1 }, desc: '每 4 秒释放闪电链，最多弹射 4 个敌人。' },
+  { id: 'homing',   name: '追踪飞弹',   icon: '🎯', rarity: 'epic', max: 2, mods: { homing: 1 }, desc: '弹丸自动追踪最近的敌人，层数越高转向越灵敏。' },
+  { id: 'leech',    name: '吸血獠牙',   icon: '🩸', rarity: 'epic', max: 3, mods: { leech: 1 }, desc: '每击杀一个敌人回复 4 点生命。' },
+  { id: 'hourglass',name: '时之沙漏',   icon: '⏳', rarity: 'epic', max: 2, mods: { hourglass: 1 }, desc: '全场敌人移速 -15%，你的弹丸飞行速度 +15%。' },
+  { id: 'blade',    name: '回旋双刃',   icon: '🪃', rarity: 'epic', max: 3, mods: { blade: 1 }, desc: '每 3 秒掷出回旋刃，来回贯穿路径上的敌人。' },
+  { id: 'laser',    name: '湮灭射线',   icon: '🔆', rarity: 'epic', max: 3, mods: { laser: 1 }, desc: '每 3.4 秒射出一道湮灭激光，贯穿直线上的所有敌人。' },
+  { id: 'holy',     name: '圣光裁决',   icon: '🕊️', rarity: 'epic', max: 2, mods: { holy: 1 }, desc: '每 7 秒爆发圣光：回复生命并灼伤周围敌人。' },
+  { id: 'barrage',  name: '弹幕风暴',   icon: '🌪️', rarity: 'epic', max: 2, mods: { multi: 1, rate: 0.08 }, desc: '每次攻击额外 +1 枚弹丸，攻击间隔 -8%。' },
+  { id: 'titanslayer',name: '巨人杀手', icon: '🦣', rarity: 'epic', max: 2, mods: { eliteDmg: 0.5 }, desc: '对金色精英与 BOSS 的伤害 +50%。' },
+  { id: 'bloodthirst',name: '血怒',     icon: '🧛', rarity: 'epic', max: 2, mods: { leech: 2, dmg: 0.15 }, desc: '击杀回复 +8 生命，所有伤害 +15%。' },
+  { id: 'powercore',name: '聚能核心',   icon: '💎', rarity: 'epic', max: 3, mods: { skillDmg: 0.25, crit: 0.05 }, desc: '技能伤害 +25%，暴击率 +5%。' },
+  { id: 'timewarp', name: '时空凝滞',   icon: '🕰️', rarity: 'epic', max: 2, mods: { hourglass: 1, cd: 0.12 }, desc: '敌人移速再 -15%，技能冷却 -12%。' },
+  { id: 'aegis',    name: '绝对防御',   icon: '🏯', rarity: 'epic', max: 3, mods: { armor: 0.08, dodge: 0.05, maxHp: 20 }, desc: '减伤 +8%，闪避 +5%，最大生命 +20。' },
+  { id: 'swordmaster',name: '万剑归宗', icon: '🌠', rarity: 'epic', max: 2, mods: { swordDmg: 0.35, swordRate: 0.15, eleChance: 0.02 }, desc: '飞剑伤害 +35%，攻击间隔 -15%，元素剑触发 +2%。' },
+  { id: 'ballista', name: '神机连弩',   icon: '⚙️', rarity: 'epic', max: 2, mods: { rate: 0.10, pierce: 1, bulletDmg: 0.15 }, desc: '攻速 +10%，穿透 +1，子弹伤害 +15%。' },
+  { id: 'frostaura',name: '霜冻领域',   icon: '🥶', rarity: 'epic', max: 2, mods: { frostAura: 1 }, desc: '身周形成寒气领域：持续冻缓并伤害范围内的敌人。' },
+
+  /* ===== 传说 10 张 ===== */
+  { id: 'guard',    name: '召唤守卫',   icon: '🤖', rarity: 'legend', max: 3, mods: { guard: 1 }, desc: '召唤 1 名守卫环绕你，自动射击附近的敌人。' },
+  { id: 'swords',   name: '飞剑',       icon: '🗡️', rarity: 'legend', max: 4, mods: { swords: 1 }, boost: 12, desc: '金色传说：每升 1 星，身边多 1 把飞剑环绕并自动斩击敌人；飞剑攻击有 5% 触发「元素剑」，金木水火土五行同时爆发！' },
+  { id: 'deathnova',name: '死亡新星',   icon: '☠️', rarity: 'legend', max: 2, mods: { deathnova: 1 }, desc: '敌人死亡时有 20% 概率爆炸，波及周围敌人。' },
+  { id: 'meteor',   name: '天罚陨石',   icon: '☄️', rarity: 'legend', max: 2, mods: { meteor: 1 }, desc: '每 7 秒召唤陨石砸向敌人，造成大范围伤害。' },
+  { id: 'blackhole',name: '黑洞',       icon: '⚫', rarity: 'legend', max: 2, mods: { blackhole: 1 }, desc: '每 12 秒召唤黑洞吸附并撕裂周围敌人，结束时炸开。' },
+  { id: 'thunderstorm',name: '雷神之怒', icon: '⛈️', rarity: 'legend', max: 2, mods: { thunder: 1 }, desc: '每 5.5 秒连环落雷，轰击附近多个敌人。' },
+  { id: 'phoenix',  name: '凤凰涅槃',   icon: '💫', rarity: 'legend', max: 2, mods: { phoenix: 1 }, desc: '受到致命伤害时免疫一次并回复 50% 生命、震爆四周（冷却 45 秒）。' },
+  { id: 'swordgod', name: '剑神下凡',   icon: '🔱', rarity: 'legend', max: 2, mods: { swordDmg: 0.5, swordRate: 0.20, eleChance: 0.05 }, desc: '飞剑伤害 +50%，攻击间隔 -20%，元素剑触发概率 +5%。' },
+  { id: 'bulletking',name: '弹幕之王',  icon: '👑', rarity: 'legend', max: 2, mods: { multi: 1, pierce: 1, crit: 0.10, rate: 0.08 }, desc: '弹丸 +1、穿透 +1、暴击 +10%、攻击间隔 -8%。' },
+  { id: 'chosen',   name: '天选之人',   icon: '🌈', rarity: 'legend', max: 2, mods: { luck: 0.8, xp: 0.30, crit: 0.10, critDmg: 0.5 }, desc: '幸运 +80%，经验 +30%，暴击 +10%，暴击伤害 +50%。' }
 ];
 const CARD_MAP = {};
 CARDS.forEach(c => { CARD_MAP[c.id] = c; });
@@ -457,7 +549,7 @@ const G = {
   cards: {}, rerolls: 1, pendingChoices: 0, wantCards: false, choices: [],
   player: null,
   enemies: [], bullets: [], ebullets: [], gems: [], zones: [], blades: [], guards: [], swords: [],
-  slashes: [], fiveBursts: [],
+  slashes: [], fiveBursts: [], beams: [], holes: [],
   warnings: [], lights: [], rings: [], particles: [], texts: [],
   spawnTimer: 0, nextId: 1, shake: 0, moveMag: 0,
   stats: { maxTime: 0, wins: 0, bestLevel: 1, bestKills: 0 }
@@ -575,25 +667,62 @@ const xpForLevel = lv => Math.floor(4 + (lv - 1) * 2.4 + Math.pow(lv, 1.35) * 0.
 
 function computeStats(){
   const p = G.player;
-  const L = id => G.cards[id] || 0;
+  // 把所有已拥有卡牌的 mods 累加起来（每层按数值相加）
+  const M = {};
+  for(const id in G.cards){
+    const n = G.cards[id]; if(!n) continue;
+    const c = CARD_MAP[id]; if(!c || !c.mods) continue;
+    for(const k in c.mods) M[k] = (M[k] || 0) + c.mods[k] * n;
+  }
+  const m = k => M[k] || 0;
+  // 等级成长：每升 1 级基础伤害 +2%、最大生命 +6、攻速 +0.4%（100 张卡池里选牌被稀释，靠成长托底）
+  const lv = (p && p.level) || 1;
+  const dmgBase = Math.max(0.2, 1 + m('dmg') + 0.02 * (lv - 1));
   S = {
-    dmgMul: 1 + 0.25 * L('sharp'),
-    speedMul: 1 + 0.10 * L('wind'),
-    maxHp: 100 + 25 * L('armor'),
-    rateMul: Math.max(0.4, 1 - 0.12 * L('swift')),
-    pickupMul: 1 + 0.35 * L('magnet'),
-    thorns: L('thorns'), multi: L('multi'), burst: L('burst'), nova: L('nova'),
-    trail: L('trail'), shieldMax: L('shield'), regen: L('totem'), chain: L('chain'),
-    homing: L('homing'), leech: L('leech'), hourglass: L('hourglass'), blade: L('blade'),
-    guard: L('guard'), deathnova: L('deathnova'), meteor: L('meteor'), swords: L('swords')
+    dmgMul: dmgBase,
+    bulletMul: dmgBase * (1 + m('bulletDmg')),
+    skillMul: dmgBase * (1 + m('skillDmg')),
+    swordMul: dmgBase * (1 + m('swordDmg')),
+    speedMul: 1 + m('speed'),
+    maxHp: Math.round(100 + m('maxHp') + 6 * (lv - 1)),
+    rateMul: Math.max(0.22, 1 - m('rate') - 0.004 * (lv - 1)),
+    pickupMul: 1 + m('pickup'),
+    crit: Math.min(0.9, m('crit')),
+    critDmg: 1.5 + m('critDmg'),
+    pierce: Math.floor(m('pierce')),
+    bulletSize: 1 + m('bulletSize'),
+    bulletSpeedMul: 1 + m('bulletSpeed') + 0.15 * m('hourglass'),
+    rangeMul: 1 + m('range'),
+    xpMul: 1 + m('xp'),
+    luck: m('luck'),
+    armor: Math.min(0.65, m('armor')),
+    dodge: Math.min(0.5, m('dodge')),
+    knock: m('knock'),
+    chill: Math.min(0.9, m('chill')),
+    burn: m('burn'),
+    aoeMul: Math.max(0.5, 1 + m('aoe')),
+    cdMul: Math.max(0.35, 1 - m('cd')),
+    regenFlat: m('regenFlat'),
+    eliteDmg: m('eliteDmg'),
+    swordRate: Math.min(0.6, m('swordRate')),
+    eleChance: 0.05 + m('eleChance'),
+    thorns: Math.floor(m('thorns')), multi: Math.floor(m('multi')), burst: Math.floor(m('burst')),
+    nova: Math.floor(m('nova')), trail: Math.floor(m('trail')), shieldMax: Math.floor(m('shield')),
+    regen: m('totem'), chain: Math.floor(m('chain')), homing: Math.floor(m('homing')),
+    leech: m('leech'), hourglass: Math.floor(m('hourglass')), blade: Math.floor(m('blade')),
+    guard: Math.floor(m('guard')), deathnova: Math.floor(m('deathnova')), meteor: Math.floor(m('meteor')),
+    swords: Math.floor(m('swords')),
+    poison: Math.floor(m('poison')), spike: Math.floor(m('spike')), laser: Math.floor(m('laser')),
+    holy: Math.floor(m('holy')), frostAura: Math.floor(m('frostAura')),
+    blackhole: Math.floor(m('blackhole')), thunder: Math.floor(m('thunder')), phoenix: Math.floor(m('phoenix'))
   };
   p.maxHp = S.maxHp;
   if(p.hp > p.maxHp) p.hp = p.maxHp;
   p.speed = 185 * S.speedMul;
   p.fireInterval = 0.5 * S.rateMul;
-  p.dmg = 12 * S.dmgMul;
+  p.dmg = 12 * S.bulletMul;
   p.pickup = 72 * S.pickupMul;
-  p.bulletSpeed = 470 * (1 + 0.15 * S.hourglass);
+  p.bulletSpeed = 470 * S.bulletSpeedMul;
   syncGuards();
   syncSwords();
 }
@@ -730,10 +859,11 @@ function spawnBoss(){
 }
 
 /* ---------- 伤害 ---------- */
-const DMG_COLOR = { bullet: '#ffffff', aoe: '#fdba74', ice: '#a5f3fc', chain: '#ddd6fe', meteor: '#fca5a5', guard: '#bae6fd', blade: '#f5d0fe', thorns: '#86efac', sword: '#fde047', gold: '#fde047', wood: '#4ade80', water: '#38bdf8', fire: '#fb923c', earth: '#d6a35c' };
+const DMG_COLOR = { crit: '#fde047', bullet: '#ffffff', aoe: '#fdba74', ice: '#a5f3fc', chain: '#ddd6fe', meteor: '#fca5a5', guard: '#bae6fd', blade: '#f5d0fe', thorns: '#86efac', sword: '#fde047', gold: '#fde047', wood: '#4ade80', water: '#38bdf8', fire: '#fb923c', earth: '#d6a35c' };
 
 function hitEnemy(e, amount, kind){
   if(e.dead || G.mode !== 'playing') return;
+  if(S.eliteDmg && (e.elite || e.isBoss)) amount *= 1 + S.eliteDmg;
   e.hp -= amount; e.flash = 0.08;
   addText(e.x + rand(-6, 6), e.y - e.r - 8, Math.max(1, Math.round(amount)), DMG_COLOR[kind] || '#fff');
   if(e.hp <= 0) killEnemy(e);
@@ -741,6 +871,7 @@ function hitEnemy(e, amount, kind){
 
 function aoe(x, y, r, dmg, opts){
   opts = opts || {};
+  r *= S.aoeMul;
   addRing(x, y, opts.color || '#fb923c', r, 0.3);
   for(let i = 0; i < G.enemies.length; i++){
     const e = G.enemies[i];
@@ -778,7 +909,7 @@ function killEnemy(e, noBoom){
     G.gems.push({ x: e.x + rand(-16, 16), y: e.y + rand(-16, 16), v: gv, r: 5, mag: false, vx: rand(-60, 60), vy: rand(-60, 60), dead: false, heart: false });
   }
   // 红心掉落
-  if(!e.isBoss && Math.random() < 0.06){
+  if(!e.isBoss && Math.random() < 0.06 * (1 + S.luck)){
     G.gems.push({ x: e.x, y: e.y, v: 0, r: 8, mag: false, vx: 0, vy: 0, dead: false, heart: true });
   }
   // 吸血獠牙
@@ -786,7 +917,7 @@ function killEnemy(e, noBoom){
   // 死亡新星
   if(S.deathnova > 0 && chainDepth < 2 && Math.random() < 0.20 * S.deathnova){
     chainDepth++;
-    aoe(e.x, e.y, 72 + 10 * S.deathnova, 25 * S.deathnova * S.dmgMul, { color: '#f472b6', kind: 'aoe' });
+    aoe(e.x, e.y, 72 + 10 * S.deathnova, 25 * S.deathnova * S.skillMul, { color: '#f472b6', kind: 'aoe' });
     chainDepth--;
   }
   // BOSS 击杀 → 通关
@@ -811,7 +942,7 @@ function bomberBoom(e){
 /* ---------- 飞剑：元素剑 · 五行同时爆发 ---------- */
 function elementalBurst(cx, cy){
   if(G.mode !== 'playing') return;
-  const base = 26 * S.dmgMul;
+  const base = 26 * S.skillMul;
   G.fiveBursts.push({ x: cx, y: cy, t: 0, dur: 0.95 });
   addText(cx, cy - 54, '五行剑阵 · 五灵爆发！', '#fde047');
   G.shake = Math.max(G.shake, 0.42);
@@ -839,7 +970,7 @@ function elementalBurst(cx, cy){
 
   // 火 · 炎爆：伤害 + 留下灼烧地面
   aoe(cx, cy, 142, base, { color: '#fb923c', kind: 'fire' });
-  G.zones.push({ x: cx, y: cy, r: 92, life: 2.6, maxLife: 2.6, dps: 9 * S.dmgMul });
+  G.zones.push({ x: cx, y: cy, r: 92 * S.aoeMul, life: 2.6, maxLife: 2.6, dps: 9 * S.skillMul });
   if(G.zones.length > 70) G.zones.shift();
 
   // 土 · 地裂：伤害 + 震退
@@ -881,19 +1012,37 @@ function hurtPlayer(dmg, src){
     addText(p.x, p.y - 28, '护盾抵挡', '#38bdf8');
     return;
   }
+  if(S.dodge > 0 && Math.random() < S.dodge){
+    p.iframe = 0.35;
+    addText(p.x, p.y - 28, '闪避', '#a5f3fc');
+    addRing(p.x, p.y, '#a5f3fc', 36, 0.22);
+    return;
+  }
+  if(S.armor > 0) dmg *= (1 - S.armor);
   dmg = Math.max(1, Math.round(dmg));
   p.hp -= dmg; p.iframe = 0.65; G.shake = Math.max(G.shake, 0.22);
   addText(p.x, p.y - 28, '-' + dmg, '#f87171');
   burstParticles(p.x, p.y, '#f87171', 6);
-  if(S.thorns > 0) aoe(p.x, p.y, 96 + 16 * S.thorns, 10 * S.thorns * S.dmgMul, { color: '#86efac', kind: 'thorns' });
-  if(p.hp <= 0){ p.hp = 0; gameOver(false); }
+  if(S.thorns > 0) aoe(p.x, p.y, 96 + 16 * S.thorns, 10 * S.thorns * S.skillMul, { color: '#86efac', kind: 'thorns' });
+  if(p.hp <= 0){
+    // 凤凰涅槃：致命伤害免疫一次并回血震爆
+    if(S.phoenix > 0 && p.phoenixCd <= 0){
+      p.phoenixCd = Math.max(25, 45 - 8 * (S.phoenix - 1));
+      p.hp = Math.round(p.maxHp * 0.5); p.iframe = 1.5; G.shake = 0.65;
+      addText(p.x, p.y - 48, '💫 凤凰涅槃！', '#f97316');
+      addRing(p.x, p.y, '#f97316', 280, 0.7);
+      aoe(p.x, p.y, 230, 90 * S.skillMul, { color: '#f97316', kind: 'meteor' });
+      return;
+    }
+    p.hp = 0; gameOver(false);
+  }
 }
 
 /* ---------- 经验 ---------- */
 function addXp(v){
   if(G.mode !== 'playing') return;
   const p = G.player;
-  p.xp += v;
+  p.xp += v * S.xpMul;
   while(p.xp >= p.xpNext){
     p.xp -= p.xpNext; p.level++;
     p.xpNext = xpForLevel(p.level);
@@ -913,7 +1062,8 @@ function rollCards(n){
   const picks = [];
   while(picks.length < n && avail.length){
     // boost：已经拿到过的卡，后续出现权重提高（方便把核心卡叠满星）
-    const wOf = c => RARITY[c.rarity].w * (c.boost && (G.cards[c.id] || 0) > 0 ? c.boost : 1);
+    const luckMul = 1 + ((S && S.luck) || 0) * 0.6;
+    const wOf = c => RARITY[c.rarity].w * (G.cards[c.id] ? (c.boost || 1.5) : 1) * (c.rarity === 'common' ? 1 : luckMul);
     let total = 0;
     for(let i = 0; i < avail.length; i++) total += wOf(avail[i]);
     let r = Math.random() * total, idx = avail.length - 1;
@@ -965,8 +1115,8 @@ function pickCard(i){
   } else {
     G.cards[c.id] = (G.cards[c.id] || 0) + 1;
     computeStats();
-    if(c.id === 'armor') p.hp = Math.min(p.maxHp, p.hp + 25);
-    if(c.id === 'shield') p.shield = Math.min(S.shieldMax, p.shield + 1);
+    if(c.mods && c.mods.maxHp > 0) p.hp = Math.min(p.maxHp, p.hp + c.mods.maxHp);
+    if(c.mods && c.mods.shield > 0) p.shield = Math.min(S.shieldMax, p.shield + 1);
   }
   computeStats();
   renderOwned();
@@ -1008,6 +1158,7 @@ function resetRun(){
   G.scoreSubmitted = false;
   G.enemies.length = 0; G.bullets.length = 0; G.ebullets.length = 0; G.gems.length = 0; G.zones.length = 0;
   G.blades.length = 0; G.guards.length = 0; G.swords.length = 0; G.slashes.length = 0; G.fiveBursts.length = 0;
+  G.beams.length = 0; G.holes.length = 0;
   G.warnings.length = 0; G.lights.length = 0;
   G.rings.length = 0; G.particles.length = 0; G.texts.length = 0;
   G.spawnTimer = 0.9; G.nextId = 1; G.shake = 0; G.moveMag = 0; chainDepth = 0;
@@ -1016,7 +1167,8 @@ function resetRun(){
     hp: 100, maxHp: 100, level: 1, xp: 0, xpNext: xpForLevel(1),
     fireTimer: 0.2, fireInterval: 0.5, speed: 185, dmg: 12, pickup: 72, bulletSpeed: 470,
     shield: 0, shieldTimer: 0, healTimer: 0,
-    novaTimer: 0, chainTimer: 0, bladeTimer: 0, meteorTimer: 0, trailTimer: 0, iframe: 0
+    novaTimer: 0, chainTimer: 0, bladeTimer: 0, meteorTimer: 0, trailTimer: 0, iframe: 0,
+    poisonTimer: 0, spikeTimer: 0, laserTimer: 0, holyTimer: 0, holeTimer: 0, thunderTimer: 0, phoenixCd: 0
   };
   computeStats();
 }
@@ -1161,22 +1313,25 @@ function updatePlayer(dt){
   // 自动开火
   p.fireTimer -= dt;
   if(p.fireTimer <= 0){
-    const target = nearestEnemy(p.x, p.y, 650);
+    const target = nearestEnemy(p.x, p.y, 650 * S.rangeMul);
     if(target){
       fireAt(target);
       p.fireTimer = p.fireInterval;
     } else p.fireTimer = 0;
   }
 
+  // 每秒回血 / 凤凰冷却
+  if(S.regenFlat > 0) healPlayer(S.regenFlat * dt);
+  if(p.phoenixCd > 0) p.phoenixCd -= dt;
   // 治疗图腾
   if(S.regen > 0){
     p.healTimer += dt;
-    if(p.healTimer >= 5){ p.healTimer = 0; healPlayer(p.maxHp * 0.02 * S.regen); }
+    if(p.healTimer >= 5 * S.cdMul){ p.healTimer = 0; healPlayer(p.maxHp * 0.02 * S.regen); }
   }
   // 护盾发生器
   if(S.shieldMax > 0){
     p.shieldTimer += dt;
-    if(p.shieldTimer >= 8){
+    if(p.shieldTimer >= 8 * S.cdMul){
       p.shieldTimer = 0;
       if(p.shield < S.shieldMax){ p.shield++; addRing(p.x, p.y, '#38bdf8', 44, 0.35); }
     }
@@ -1186,7 +1341,7 @@ function updatePlayer(dt){
     p.trailTimer += dt;
     if(p.trailTimer >= 0.22){
       p.trailTimer = 0;
-      G.zones.push({ x: p.x, y: p.y, r: 26 + 4 * S.trail, life: 2.0, maxLife: 2.0, dps: 7 * S.trail * S.dmgMul });
+      G.zones.push({ x: p.x, y: p.y, r: 26 + 4 * S.trail, life: 2.0, maxLife: 2.0, dps: 7 * S.trail * S.skillMul });
       if(G.zones.length > 60) G.zones.shift();
     }
   } else p.trailTimer = 0.14;
@@ -1198,10 +1353,12 @@ function fireAt(target){
   const base = Math.atan2(target.y - p.y, target.x - p.x);
   for(let k = 0; k < n; k++){
     const a = base + (k - (n - 1) / 2) * 0.13 + rand(-0.02, 0.02);
+    const crit = S.crit > 0 && Math.random() < S.crit;
     G.bullets.push({
       x: p.x + Math.cos(a) * 16, y: p.y + Math.sin(a) * 16,
       vx: Math.cos(a) * p.bulletSpeed, vy: Math.sin(a) * p.bulletSpeed,
-      r: 5, dmg: p.dmg, life: 1.35, homing: S.homing, kind: 'bullet', color: '#7dd3fc', dead: false
+      r: 5 * S.bulletSize, dmg: p.dmg * (crit ? S.critDmg : 1), crit: crit, pierce: S.pierce, hitIds: null,
+      life: 1.35, homing: S.homing, kind: 'bullet', color: crit ? '#fde047' : '#7dd3fc', dead: false
     });
   }
   if(G.bullets.length > 260) G.bullets.splice(0, G.bullets.length - 260);
@@ -1234,10 +1391,23 @@ function updateBullets(dt){
       const rr = b.r + e.r;
       if(dist2(b.x, b.y, e.x, e.y) > rr * rr) continue;
       if(b.kind === 'bullet'){
-        hitEnemy(e, b.dmg, 'bullet');
+        if(b.hitIds){ if(b.hitIds.has(e.id)) continue; b.hitIds.add(e.id); } else b.hitIds = new Set([e.id]);
+        hitEnemy(e, b.dmg, b.crit ? 'crit' : 'bullet');
+        // 击退 / 冻缓 / 灼烧
+        if(S.knock > 0){
+          const ks = Math.hypot(b.vx, b.vy) || 1, kf = e.isBoss ? 0.25 : 1;
+          e.kx += b.vx / ks * S.knock * kf; e.ky += b.vy / ks * S.knock * kf;
+        }
+        if(S.chill > 0 && !e.isBoss && Math.random() < S.chill) e.frozen = Math.max(e.frozen, 0.6);
+        if(S.burn > 0 && !e.dead){
+          const bd = b.dmg * S.burn;
+          if(e.poison) e.poison = { t: Math.max(e.poison.t, 3), dps: Math.max(e.poison.dps, bd) };
+          else e.poison = { t: 3, dps: bd };
+        }
         if(S.burst > 0 && b.life > 0){
           aoe(b.x, b.y, 50 + 8 * S.burst, b.dmg * 0.5, { color: '#fb923c', kind: 'aoe' });
         }
+        if(b.pierce > 0){ b.pierce--; continue; }
       } else {
         hitEnemy(e, b.dmg, 'guard');
       }
@@ -1285,6 +1455,7 @@ function updateEnemies(dt){
     if(e.root > 0) e.root -= dt;
     let spd = e.spd * slowMul;
     if(e.frozen > 0){ e.frozen -= dt; spd *= 0.12; }
+    if(e.slowT > 0){ e.slowT -= dt; spd *= 0.7; }
     if(e.root > 0) spd = 0;
 
     const dx = p.x - e.x, dy = p.y - e.y;
@@ -1376,10 +1547,10 @@ function updateAbilities(dt){
   // 冰霜新星
   if(S.nova > 0){
     p.novaTimer += dt;
-    const cd = Math.max(3.6, 6 - 0.6 * (S.nova - 1));
+    const cd = Math.max(3.6, 6 - 0.6 * (S.nova - 1)) * S.cdMul;
     if(p.novaTimer >= cd){
       p.novaTimer = 0;
-      const R = 150 + 22 * S.nova;
+      const R = (150 + 22 * S.nova) * S.aoeMul;
       addRing(p.x, p.y, '#67e8f9', R, 0.45);
       for(let i = 0; i < G.enemies.length; i++){
         const e = G.enemies[i];
@@ -1387,7 +1558,7 @@ function updateAbilities(dt){
         const rr = R + e.r;
         if(dist2(p.x, p.y, e.x, e.y) <= rr * rr){
           e.frozen = 1.5;
-          hitEnemy(e, 9 * S.nova * S.dmgMul, 'ice');
+          hitEnemy(e, 9 * S.nova * S.skillMul, 'ice');
         }
       }
     }
@@ -1396,13 +1567,13 @@ function updateAbilities(dt){
   // 连锁闪电
   if(S.chain > 0){
     p.chainTimer += dt;
-    if(p.chainTimer >= 4){
+    if(p.chainTimer >= 4 * S.cdMul){
       p.chainTimer = 0;
       let cur = nearestEnemy(p.x, p.y, 560);
       if(cur){
         const hitSet = new Set();
         const totalHits = 3 + S.chain;   // Lv.1 → 4 个目标
-        let hits = 0, dmg = 14 * S.chain * S.dmgMul, fx = p.x, fy = p.y;
+        let hits = 0, dmg = 14 * S.chain * S.skillMul, fx = p.x, fy = p.y;
         while(cur && hits < totalHits){
           hits++;
           hitSet.add(cur.id);
@@ -1425,13 +1596,13 @@ function updateAbilities(dt){
   // 回旋双刃
   if(S.blade > 0){
     p.bladeTimer += dt;
-    if(p.bladeTimer >= 3){
+    if(p.bladeTimer >= 3 * S.cdMul){
       p.bladeTimer = 0;
       const tgt = nearestEnemy(p.x, p.y, 600);
       const baseA = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : p.face;
       for(let i = 0; i < S.blade; i++){
         const a = baseA + i * TAU / S.blade;
-        G.blades.push({ x: p.x, y: p.y, angle: a, dist: 0, dir: 1, speed: 540, maxDist: 230, r: 14, dmg: 12 * S.dmgMul, id: G.nextId++, hit: new Set(), dead: false });
+        G.blades.push({ x: p.x, y: p.y, angle: a, dist: 0, dir: 1, speed: 540, maxDist: 230, r: 14, dmg: 12 * S.skillMul, id: G.nextId++, hit: new Set(), dead: false });
       }
       if(G.blades.length > 24) G.blades.splice(0, G.blades.length - 24);
     }
@@ -1440,14 +1611,14 @@ function updateAbilities(dt){
   // 天罚陨石
   if(S.meteor > 0){
     p.meteorTimer += dt;
-    const cd = Math.max(4.8, 7 - 0.9 * (S.meteor - 1));
+    const cd = Math.max(4.8, 7 - 0.9 * (S.meteor - 1)) * S.cdMul;
     if(p.meteorTimer >= cd){
       p.meteorTimer = 0;
       const tg = randomEnemyNear(p.x, p.y, 540) || nearestEnemy(p.x, p.y, 960);
       let tx, ty;
       if(tg){ tx = tg.x + rand(-16, 16); ty = tg.y + rand(-16, 16); }
       else { tx = clamp(p.x + rand(-220, 220), 70, WORLD_W - 70); ty = clamp(p.y + rand(-220, 220), 70, WORLD_H - 70); }
-      G.warnings.push({ x: tx, y: ty, r: 86, delay: 0.7, maxDelay: 0.7, dmg: 45 * S.meteor * S.dmgMul });
+      G.warnings.push({ x: tx, y: ty, r: 86 * S.aoeMul, delay: 0.7, maxDelay: 0.7, dmg: 45 * S.meteor * S.skillMul });
     }
   }
 
@@ -1498,16 +1669,16 @@ function updateAbilities(dt){
       if(sw.cd <= 0){
         const tgt = nearestEnemy(sw.x, sw.y, 150);
         if(tgt){
-          sw.cd = 0.85;
+          sw.cd = 0.85 * (1 - S.swordRate);
           const ang = Math.atan2(tgt.y - sw.y, tgt.x - sw.x);
           sw.lx = Math.cos(ang) * 30; sw.ly = Math.sin(ang) * 30;
           sw.rot = ang; sw.rotLock = 0.28;
           G.slashes.push({ x1: sw.x, y1: sw.y, x2: tgt.x, y2: tgt.y, life: 0.16, max: 0.16 });
           if(G.slashes.length > 24) G.slashes.shift();
           const tx = tgt.x, ty = tgt.y;
-          hitEnemy(tgt, 18 * S.dmgMul, 'sword');
-          // 剑攻击时 5% 触发元素剑：金木水火土五行同时爆发
-          if(Math.random() < 0.05) elementalBurst(tx, ty);
+          hitEnemy(tgt, 18 * S.swordMul, 'sword');
+          // 剑攻击时触发元素剑：金木水火土五行同时爆发（基础 5%，可被剑心/剑神/万剑归宗提升）
+          if(Math.random() < S.eleChance) elementalBurst(tx, ty);
         } else sw.cd = 0.06;
       }
     }
@@ -1525,9 +1696,148 @@ function updateAbilities(dt){
       const tg = nearestEnemy(g.x, g.y, 330);
       if(tg){
         const ang = Math.atan2(tg.y - g.y, tg.x - g.x);
-        G.bullets.push({ x: g.x, y: g.y, vx: Math.cos(ang) * 420, vy: Math.sin(ang) * 420, r: 4, dmg: 7 * S.dmgMul, life: 1.0, homing: 0, kind: 'guard', color: '#a5f3fc', dead: false });
-        g.cd = 0.9;
+        G.bullets.push({ x: g.x, y: g.y, vx: Math.cos(ang) * 420, vy: Math.sin(ang) * 420, r: 4, dmg: 7 * S.bulletMul, life: 1.0, homing: 0, kind: 'guard', color: '#a5f3fc', dead: false });
+        g.cd = 0.9 * S.cdMul;
       } else g.cd = 0.2;
+    }
+  }
+
+  // 剧毒沼泽（稀有）
+  if(S.poison > 0){
+    p.poisonTimer += dt;
+    if(p.poisonTimer >= 4 * S.cdMul){
+      p.poisonTimer = 0;
+      G.zones.push({ x: p.x, y: p.y, r: (86 + 14 * S.poison) * S.aoeMul, life: 3.2, maxLife: 3.2, dps: 10 * S.poison * S.skillMul, col: '#22c55e' });
+      if(G.zones.length > 90) G.zones.shift();
+    }
+  }
+
+  // 地刺（稀有）
+  if(S.spike > 0){
+    p.spikeTimer += dt;
+    if(p.spikeTimer >= 3.2 * S.cdMul){
+      p.spikeTimer = 0;
+      const R = (116 + 14 * S.spike) * S.aoeMul;
+      addRing(p.x, p.y, '#d6a35c', R, 0.34);
+      burstParticles(p.x, p.y, '#d6a35c', 10);
+      for(let i = 0; i < G.enemies.length; i++){
+        const e = G.enemies[i];
+        if(e.dead) continue;
+        const rr = R + e.r;
+        if(dist2(p.x, p.y, e.x, e.y) <= rr * rr){
+          const dx = e.x - p.x, dy = e.y - p.y, dd = Math.hypot(dx, dy) || 1;
+          const kb = e.isBoss ? 50 : 220;
+          e.kx += dx / dd * kb; e.ky += dy / dd * kb;
+          hitEnemy(e, 22 * S.spike * S.skillMul, 'earth');
+        }
+      }
+    }
+  }
+
+  // 湮灭射线（史诗）
+  if(S.laser > 0){
+    p.laserTimer += dt;
+    if(p.laserTimer >= 3.4 * S.cdMul){
+      const tgt = nearestEnemy(p.x, p.y, 640 * S.rangeMul);
+      if(tgt){
+        p.laserTimer = 0;
+        const ang = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+        const len = 700;
+        const x2 = p.x + Math.cos(ang) * len, y2 = p.y + Math.sin(ang) * len;
+        G.beams.push({ x1: p.x, y1: p.y, x2, y2, life: 0.2, max: 0.2, w: 12 + 5 * S.laser });
+        if(G.beams.length > 12) G.beams.shift();
+        const dx = x2 - p.x, dy = y2 - p.y, L2 = dx * dx + dy * dy;
+        const dmg = 26 * S.laser * S.skillMul;
+        for(let i = 0; i < G.enemies.length; i++){
+          const e = G.enemies[i];
+          if(e.dead) continue;
+          const tt = clamp(((e.x - p.x) * dx + (e.y - p.y) * dy) / L2, 0, 1);
+          const px2 = p.x + dx * tt, py2 = p.y + dy * tt;
+          if(dist2(e.x, e.y, px2, py2) <= (e.r + 16) * (e.r + 16)) hitEnemy(e, dmg, 'chain');
+        }
+      } else p.laserTimer = 0.05;
+    }
+  }
+
+  // 圣光裁决（史诗）
+  if(S.holy > 0){
+    p.holyTimer += dt;
+    if(p.holyTimer >= 7 * S.cdMul){
+      p.holyTimer = 0;
+      healPlayer(p.maxHp * 0.06 * S.holy);
+      aoe(p.x, p.y, (150 + 20 * S.holy) * S.aoeMul, 20 * S.holy * S.skillMul, { color: '#fef08a', kind: 'aoe' });
+      addRing(p.x, p.y, '#fef9c3', 120 * S.aoeMul, 0.4);
+    }
+  }
+
+  // 霜冻领域（史诗）：持续寒气
+  if(S.frostAura > 0){
+    const R = (108 + 26 * S.frostAura) * S.aoeMul;
+    for(let i = 0; i < G.enemies.length; i++){
+      const e = G.enemies[i];
+      if(e.dead) continue;
+      const rr = R + e.r;
+      if(dist2(p.x, p.y, e.x, e.y) <= rr * rr){
+        e.slowT = Math.max(e.slowT || 0, 0.25);
+        e.hp -= 7 * S.frostAura * S.skillMul * dt;
+        if(e.hp <= 0){ e.hp = 0; killEnemy(e); }
+      }
+    }
+  }
+
+  // 黑洞（传说）
+  if(S.blackhole > 0){
+    p.holeTimer += dt;
+    if(p.holeTimer >= 12 * S.cdMul){
+      const tg = randomEnemyNear(p.x, p.y, 460 * S.rangeMul) || nearestEnemy(p.x, p.y, 900);
+      if(tg){
+        p.holeTimer = 0;
+        G.holes.push({ x: tg.x, y: tg.y, r: (150 + 30 * S.blackhole) * S.aoeMul, t: 0, dur: 3, dps: 10 * S.blackhole * S.skillMul });
+        if(G.holes.length > 4) G.holes.shift();
+      } else p.holeTimer = 0.5;
+    }
+  }
+  for(let i = G.holes.length - 1; i >= 0; i--){
+    const h = G.holes[i];
+    h.t += dt;
+    const pullR = h.r * 1.9;
+    for(let j = 0; j < G.enemies.length; j++){
+      const e = G.enemies[j];
+      if(e.dead) continue;
+      const dx = h.x - e.x, dy = h.y - e.y, dd = Math.hypot(dx, dy) || 1;
+      if(dd < pullR && dd > 4){
+        const kf = e.isBoss ? 0.25 : 1;
+        e.x += dx / dd * 190 * kf * dt; e.y += dy / dd * 190 * kf * dt;
+      }
+      if(dd < h.r + e.r){
+        e.hp -= h.dps * dt;
+        if(e.hp <= 0){ e.hp = 0; killEnemy(e); }
+      }
+    }
+    if(h.t >= h.dur){
+      G.holes.splice(i, 1);
+      aoe(h.x, h.y, h.r * 0.9, 55 * S.blackhole * S.skillMul, { color: '#a78bfa', kind: 'meteor' });
+      addRing(h.x, h.y, '#c4b5fd', h.r * 1.2, 0.4);
+    }
+  }
+
+  // 雷神之怒（传说）
+  if(S.thunder > 0){
+    p.thunderTimer += dt;
+    if(p.thunderTimer >= 5.5 * S.cdMul){
+      const n = 3 + 2 * S.thunder;
+      const cand = [];
+      for(let i = 0; i < G.enemies.length; i++){ const e = G.enemies[i]; if(!e.dead && dist2(p.x, p.y, e.x, e.y) < 560 * 560) cand.push(e); }
+      if(cand.length){
+        p.thunderTimer = 0;
+        for(let k = 0; k < n && cand.length; k++){
+          const idx = Math.floor(Math.random() * cand.length);
+          const e = cand.splice(idx, 1)[0];
+          G.lights.push({ x1: e.x, y1: e.y - 240, x2: e.x, y2: e.y, life: 0.26, max: 0.26, seed: Math.random() * 100 });
+          addRing(e.x, e.y, '#a5b4fc', 40, 0.22);
+          hitEnemy(e, 24 * S.thunder * S.skillMul, 'chain');
+        }
+      } else p.thunderTimer = 0.3;
     }
   }
 }
@@ -1590,6 +1900,10 @@ function updateWarnings(dt){
 }
 
 function updateFx(dt){
+  for(let i = G.beams.length - 1; i >= 0; i--){
+    G.beams[i].life -= dt;
+    if(G.beams[i].life <= 0) G.beams.splice(i, 1);
+  }
   for(let i = G.slashes.length - 1; i >= 0; i--){
     G.slashes[i].life -= dt;
     if(G.slashes[i].life <= 0) G.slashes.splice(i, 1);
@@ -1700,11 +2014,35 @@ function render(){
     const z = G.zones[i];
     const a = Math.max(0, z.life / z.maxLife);
     const g = ctx.createRadialGradient(z.x, z.y, 0, z.x, z.y, z.r);
-    g.addColorStop(0, 'rgba(251,146,60,' + (0.42 * a).toFixed(3) + ')');
-    g.addColorStop(0.6, 'rgba(239,68,68,' + (0.22 * a).toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(239,68,68,0)');
+    if(z.col === '#22c55e'){
+      g.addColorStop(0, 'rgba(34,197,94,' + (0.42 * a).toFixed(3) + ')');
+      g.addColorStop(0.6, 'rgba(21,128,61,' + (0.26 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(21,128,61,0)');
+    } else {
+      g.addColorStop(0, 'rgba(251,146,60,' + (0.42 * a).toFixed(3) + ')');
+      g.addColorStop(0.6, 'rgba(239,68,68,' + (0.22 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(239,68,68,0)');
+    }
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(z.x, z.y, z.r, 0, TAU); ctx.fill();
+  }
+
+  // ---- 黑洞 ----
+  for(let i = 0; i < G.holes.length; i++){
+    const h = G.holes[i];
+    const k = Math.min(1, h.t / 0.4) * Math.min(1, (h.dur - h.t) / 0.3);
+    const hg = ctx.createRadialGradient(h.x, h.y, h.r * 0.1, h.x, h.y, h.r * 1.6);
+    hg.addColorStop(0, 'rgba(2,6,23,' + (0.95 * k).toFixed(3) + ')');
+    hg.addColorStop(0.45, 'rgba(76,29,149,' + (0.55 * k).toFixed(3) + ')');
+    hg.addColorStop(1, 'rgba(76,29,149,0)');
+    ctx.fillStyle = hg;
+    ctx.beginPath(); ctx.arc(h.x, h.y, h.r * 1.6, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(196,181,253,' + (0.75 * k).toFixed(3) + ')';
+    ctx.lineWidth = 3;
+    for(let s = 0; s < 3; s++){
+      const a0 = h.t * 3 + s * TAU / 3;
+      ctx.beginPath(); ctx.arc(h.x, h.y, h.r * (0.45 + s * 0.18), a0, a0 + 1.1); ctx.stroke();
+    }
   }
 
   // ---- 陨石预警圈 ----
@@ -1808,6 +2146,20 @@ function render(){
     ctx.shadowBlur = 0;
   }
 
+  // ---- 霜冻领域 ----
+  if(S.frostAura > 0){
+    const R = (108 + 26 * S.frostAura) * S.aoeMul;
+    const fg = ctx.createRadialGradient(p.x, p.y, R * 0.5, p.x, p.y, R);
+    fg.addColorStop(0, 'rgba(103,232,249,0)');
+    fg.addColorStop(0.8, 'rgba(103,232,249,.10)');
+    fg.addColorStop(1, 'rgba(103,232,249,.22)');
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(165,243,252,.35)'; ctx.lineWidth = 2; ctx.setLineDash([8, 10]);
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, G.t * 0.4, G.t * 0.4 + TAU); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
   // ---- 玩家 ----
   drawPlayer(p);
 
@@ -1869,6 +2221,19 @@ function render(){
     ctx.strokeStyle = 'rgba(224,242,254,' + a.toFixed(3) + ')';
     ctx.lineWidth = 2.5;
     strokeBolt(l, segs);
+  }
+
+  // ---- 湮灭射线 ----
+  for(let i = 0; i < G.beams.length; i++){
+    const bm = G.beams[i];
+    const ba = clamp(bm.life / bm.max, 0, 1);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(240,171,252,' + (0.35 * ba).toFixed(3) + ')';
+    ctx.lineWidth = bm.w * 1.9;
+    ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(250,232,255,' + ba.toFixed(3) + ')';
+    ctx.lineWidth = bm.w * 0.45;
+    ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
   }
 
   // ---- 扩散光环 ----
@@ -2337,9 +2702,12 @@ $('pauseHome').addEventListener('click', goHome);
 $('againBtn').addEventListener('click', startGame);
 $('contBtn').addEventListener('click', continueEndless);
 $('resHome').addEventListener('click', goHome);
-$('codexBtn').addEventListener('click', () => {
-  codexGrid.innerHTML = CARDS.map(c => {
+let codexRarity = 'all';
+function renderCodex(){
+  const list = codexRarity === 'all' ? CARDS : CARDS.filter(c => c.rarity === codexRarity);
+  codexGrid.innerHTML = list.map(c => {
     const r = RARITY[c.rarity];
+    const modTxt = c.mods ? Object.keys(c.mods).map(k => k).slice(0, 3).join(' / ') : '';
     return '<div class="cx" style="--rc:' + r.color + ';--rg:' + r.glow + '">' +
       '<div class="cicon">' + c.icon + '</div>' +
       '<div class="cbody">' +
@@ -2349,6 +2717,18 @@ $('codexBtn').addEventListener('click', () => {
       '</div>' +
     '</div>';
   }).join('');
+  const opts = [['all', '全部 ' + CARDS.length], ['common', '普通'], ['rare', '稀有'], ['epic', '史诗'], ['legend', '传说']];
+  $('codexFilter').innerHTML = opts.map(([k, label]) =>
+    '<button data-r="' + k + '" class="' + (codexRarity === k ? 'on' : '') + '">' + label + '</button>'
+  ).join('');
+}
+$('codexFilter').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-r]');
+  if(btn){ codexRarity = btn.dataset.r; renderCodex(); }
+});
+$('codexBtn').addEventListener('click', () => {
+  codexRarity = 'all';
+  renderCodex();
   codexModal.classList.add('show');
 });
 $('codexClose').addEventListener('click', () => codexModal.classList.remove('show'));

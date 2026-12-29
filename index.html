@@ -290,7 +290,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="home">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="home-inner">
-    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 1v1 联机 · 2v2 自动匹配</div>
+    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 268 张卡牌 · 1v1 联机 · 2v2 自动匹配</div>
     <h1 class="logo">三选一</h1>
     <div class="logo-sub">牌 斗 场</div>
     <div class="mentions">
@@ -312,7 +312,7 @@ body[data-screen="game"] #hud{display:block}
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.6.2 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
+    <div class="ver">v1.7.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 268 张卡牌 · 公共MQTT实时联机 · 1v1 联机 · 2v2 自动匹配</div>
   </div>
 </div>
 
@@ -544,16 +544,16 @@ const TS_CD = 10, TS_DUR = 4;   // 时缓（神话·特殊卡）：每 10 秒触
 
 /* ---------- 稀有度 ---------- */
 const RARITY = {
-  common: { name: '普通', color: '#9aa8bd', glow: 'rgba(154,168,189,.45)', w: 10 },
+  common: { name: '普通', color: '#9aa8bd', glow: 'rgba(154,168,189,.45)', w: 2.7 },
   rare:   { name: '稀有', color: '#38bdf8', glow: 'rgba(56,189,248,.5)',  w: 5.5 },
   epic:   { name: '史诗', color: '#c084fc', glow: 'rgba(192,132,252,.55)', w: 2.3 },
-  legend: { name: '传说', color: '#fbbf24', glow: 'rgba(251,191,36,.6)',  w: 0.85 },
-  mythic: { name: '神话', color: '#ff4d8d', glow: 'rgba(255,77,141,.65)', w: 0.28 }
+  legend: { name: '传说', color: '#fbbf24', glow: 'rgba(251,191,36,.6)',  w: 0.2 },
+  mythic: { name: '神话', color: '#ff4d8d', glow: 'rgba(255,77,141,.65)', w: 0.14 }
 };
 
-/* ---------- 100 张卡牌（mods 为每层的数值加成，由 computeStats 统一累加） ---------- */
+/* ---------- 268 张卡牌（mods 为每层的数值加成，由 computeStats 统一累加） ---------- */
 const CARDS = [
-  /* ===== 普通 46 张 ===== */
+  /* ===== 普通 170 张 ===== */
   { id: 'sharp',    name: '锋锐',       icon: '⚔️', rarity: 'common', max: 5, mods: { dmg: 0.25 }, desc: '所有伤害提升 25%。' },
   { id: 'wind',     name: '疾风步',     icon: '🌀', rarity: 'common', max: 5, mods: { speed: 0.10 }, desc: '移动速度提升 10%。' },
   { id: 'armor',    name: '铁甲',       icon: '🛡️', rarity: 'common', max: 5, mods: { maxHp: 25 }, desc: '最大生命 +25，并立即回复 25 点生命。' },
@@ -600,6 +600,131 @@ const CARDS = [
   { id: 'powercell',name: '秘能核心',   icon: '🔋', rarity: 'common', max: 4, mods: { skillDmg: 0.12, range: 0.08 }, desc: '技能伤害 +12%，索敌范围 +8%。' },
   { id: 'coin',     name: '幸运硬币',   icon: '🪙', rarity: 'common', max: 3, mods: { luck: 0.25, pickup: 0.10 }, desc: '幸运 +25%，拾取范围 +10%。' },
   { id: 'glacier',  name: '冰河',       icon: '🧊', rarity: 'common', max: 4, mods: { chill: 0.08, skillDmg: 0.08 }, desc: '冻缓概率 +8%，技能伤害 +8%。' },
+
+  { id: 'nc001', name: '沙暴火铳', icon: '🔫', rarity: 'common', max: 5, mods: {knock: 30, bulletSpeed: 0.15, bulletSize: 0.1}, desc: '击退力度 +30，弹丸飞行速度 +15%，弹丸体积 +10%。' },
+  { id: 'nc002', name: '铁木弹带', icon: '🪨', rarity: 'common', max: 4, mods: {rate: 0.05, knock: 60}, desc: '攻击间隔 -5%，击退力度 +60。' },
+  { id: 'nc003', name: '琥珀护符', icon: '🌟', rarity: 'common', max: 4, mods: {pickup: 0.2, maxHp: 18}, desc: '经验拾取范围 +20%，最大生命 +18。' },
+  { id: 'nc004', name: '翠玉护符', icon: '🧲', rarity: 'common', max: 4, mods: {speed: 0.05, pickup: 0.2}, desc: '移动速度 +5%，经验拾取范围 +20%。' },
+  { id: 'nc005', name: '星尘灯笼', icon: '🔮', rarity: 'common', max: 4, mods: {aoe: 0.1, xp: 0.1}, desc: '范围技能半径 +10%，获得的经验 +10%。' },
+  { id: 'nc006', name: '海潮弩机', icon: '🧲', rarity: 'common', max: 3, mods: {rate: 0.08, bulletSpeed: 0.08}, desc: '攻击间隔 -8%，弹丸飞行速度 +8%。' },
+  { id: 'nc007', name: '琥珀香囊', icon: '🌟', rarity: 'common', max: 5, mods: {xp: 0.12, pickup: 0.1}, desc: '获得的经验 +12%，经验拾取范围 +10%。' },
+  { id: 'nc008', name: '火云战鼓', icon: '🧨', rarity: 'common', max: 3, mods: {crit: 0.05, skillDmg: 0.15}, desc: '暴击率 +5%，技能伤害 +15%。' },
+  { id: 'nc009', name: '黄金钱袋', icon: '💰', rarity: 'common', max: 4, mods: {luck: 0.15, xp: 0.15}, desc: '幸运 +15%，获得的经验 +15%。' },
+  { id: 'nc010', name: '霜月剑穗', icon: '🏹', rarity: 'common', max: 5, mods: {swordDmg: 0.12, bulletSpeed: 0.1, crit: 0.02}, desc: '飞剑伤害 +12%，弹丸飞行速度 +10%，暴击率 +2%。' },
+  { id: 'nc011', name: '夜莺弩机', icon: '🌙', rarity: 'common', max: 4, mods: {bulletSize: 0.1, crit: 0.04}, desc: '弹丸体积 +10%，暴击率 +4%。' },
+  { id: 'nc012', name: '月影符纸', icon: '📘', rarity: 'common', max: 5, mods: {cd: 0.04, xp: 0.08}, desc: '技能冷却时间 -4%，获得的经验 +8%。' },
+  { id: 'nc013', name: '龙鳞胫甲', icon: '🫀', rarity: 'common', max: 4, mods: {armor: 0.05, regenFlat: 0.4}, desc: '受到的伤害 -5%（减伤上限 65%），每秒自动回复 0.4 点生命。' },
+  { id: 'nc014', name: '古木护腕', icon: '🫀', rarity: 'common', max: 3, mods: {armor: 0.05, regenFlat: 0.4}, desc: '受到的伤害 -5%（减伤上限 65%），每秒自动回复 0.4 点生命。' },
+  { id: 'nc015', name: '火云卷轴', icon: '💥', rarity: 'common', max: 4, mods: {burn: 0.1, dmg: 0.12}, desc: '灼烧每秒 +0.1 倍弹伤，所有伤害 +12%。' },
+  { id: 'nc016', name: '鹰羽怀表', icon: '🎯', rarity: 'common', max: 4, mods: {range: 0.12, bulletDmg: 0.14, bulletSize: 0.12}, desc: '索敌范围 +12%，子弹伤害 +14%，弹丸体积 +12%。' },
+  { id: 'nc017', name: '重铁弹匣', icon: '🌊', rarity: 'common', max: 4, mods: {bulletDmg: 0.15, knock: 30}, desc: '子弹伤害 +15%，击退力度 +30。' },
+  { id: 'nc018', name: '黑豹腰带', icon: '🥊', rarity: 'common', max: 3, mods: {regenFlat: 0.25, speed: 0.06}, desc: '每秒自动回复 0.25 点生命，移动速度 +6%。' },
+  { id: 'nc019', name: '青鸾手套', icon: '🥾', rarity: 'common', max: 3, mods: {speed: 0.05, swordRate: 0.05}, desc: '移动速度 +5%，飞剑攻击间隔 -5%。' },
+  { id: 'nc020', name: '霆光纹章', icon: '✨', rarity: 'common', max: 4, mods: {crit: 0.04, eleChance: 0.02}, desc: '暴击率 +4%，元素剑触发概率 +2%。' },
+  { id: 'nc021', name: '赤焰箭袋', icon: '🗡️', rarity: 'common', max: 3, mods: {bulletSpeed: 0.15, swordDmg: 0.12}, desc: '弹丸飞行速度 +15%，飞剑伤害 +12%。' },
+  { id: 'nc022', name: '雾隐手套', icon: '🌀', rarity: 'common', max: 5, mods: {speed: 0.05, rate: 0.07}, desc: '移动速度 +5%，攻击间隔 -7%。' },
+  { id: 'nc023', name: '疾风手套', icon: '🕊️', rarity: 'common', max: 3, mods: {dodge: 0.05, rate: 0.07}, desc: '闪避率 +5%，攻击间隔 -7%。' },
+  { id: 'nc024', name: '夜影护膝', icon: '📘', rarity: 'common', max: 4, mods: {luck: 0.3, skillDmg: 0.15}, desc: '幸运 +30%，技能伤害 +15%。' },
+  { id: 'nc025', name: '磐石护腕', icon: '🧿', rarity: 'common', max: 3, mods: {dodge: 0.02, maxHp: 12}, desc: '闪避率 +2%，最大生命 +12。' },
+  { id: 'nc026', name: '灰熊护腕', icon: '🫀', rarity: 'common', max: 5, mods: {dodge: 0.05, regenFlat: 0.3, maxHp: 10}, desc: '闪避率 +5%，每秒自动回复 0.3 点生命，最大生命 +10。' },
+  { id: 'nc027', name: '银霜吊坠', icon: '🔮', rarity: 'common', max: 3, mods: {regenFlat: 0.3, chill: 0.06}, desc: '每秒自动回复 0.3 点生命，子弹冻缓概率 +6%。' },
+  { id: 'nc028', name: '雨燕长靴', icon: '🕊️', rarity: 'common', max: 4, mods: {swordRate: 0.06, dodge: 0.03, rate: 0.05}, desc: '飞剑攻击间隔 -6%，闪避率 +3%，攻击间隔 -5%。' },
+  { id: 'nc029', name: '紫电铃铛', icon: '⚡', rarity: 'common', max: 3, mods: {skillDmg: 0.1, cd: 0.05}, desc: '技能伤害 +10%，技能冷却时间 -5%。' },
+  { id: 'nc030', name: '金雕罗盘', icon: '🔎', rarity: 'common', max: 4, mods: {range: 0.1, crit: 0.03}, desc: '索敌范围 +10%，暴击率 +3%。' },
+  { id: 'nc031', name: '黄金吊坠', icon: '🪙', rarity: 'common', max: 5, mods: {maxHp: 12, pickup: 0.08}, desc: '最大生命 +12，经验拾取范围 +8%。' },
+  { id: 'nc032', name: '白银香囊', icon: '🌟', rarity: 'common', max: 3, mods: {maxHp: 8, speed: 0.08}, desc: '最大生命 +8，移动速度 +8%。' },
+  { id: 'nc033', name: '青隼箭袋', icon: '🔭', rarity: 'common', max: 3, mods: {bulletSize: 0.08, bulletSpeed: 0.1, crit: 0.03}, desc: '弹丸体积 +8%，弹丸飞行速度 +10%，暴击率 +3%。' },
+  { id: 'nc034', name: '霜月钩爪', icon: '🗡️', rarity: 'common', max: 4, mods: {eliteDmg: 0.15, bulletSpeed: 0.08, rate: 0.04}, desc: '对精英与 BOSS 的伤害 +15%，弹丸飞行速度 +8%，攻击间隔 -4%。' },
+  { id: 'nc035', name: '紫晶吊坠', icon: '📘', rarity: 'common', max: 4, mods: {swordDmg: 0.12, eleChance: 0.01}, desc: '飞剑伤害 +12%，元素剑触发概率 +1%。' },
+  { id: 'nc036', name: '黑豹披风', icon: '💪', rarity: 'common', max: 4, mods: {maxHp: 10, regenFlat: 0.25, speed: 0.06}, desc: '最大生命 +10，每秒自动回复 0.25 点生命，移动速度 +6%。' },
+  { id: 'nc037', name: '灼日灯笼', icon: '🔥', rarity: 'common', max: 3, mods: {bulletSize: 0.08, dmg: 0.07}, desc: '弹丸体积 +8%，所有伤害 +7%。' },
+  { id: 'nc038', name: '古木护膝', icon: '🎒', rarity: 'common', max: 5, mods: {armor: 0.04, xp: 0.15, skillDmg: 0.1}, desc: '受到的伤害 -4%（减伤上限 65%），获得的经验 +15%，技能伤害 +10%。' },
+  { id: 'nc039', name: '玄铁短匕', icon: '🗡️', rarity: 'common', max: 3, mods: {bulletDmg: 0.15, crit: 0.02}, desc: '子弹伤害 +15%，暴击率 +2%。' },
+  { id: 'nc040', name: '铁木弩机', icon: '🔫', rarity: 'common', max: 4, mods: {rate: 0.04, bulletDmg: 0.08, crit: 0.02}, desc: '攻击间隔 -4%，子弹伤害 +8%，暴击率 +2%。' },
+  { id: 'nc041', name: '铁背护腕', icon: '💪', rarity: 'common', max: 4, mods: {dodge: 0.05, maxHp: 8}, desc: '闪避率 +5%，最大生命 +8。' },
+  { id: 'nc042', name: '金雕箭袋', icon: '🌙', rarity: 'common', max: 4, mods: {bulletSize: 0.1, bulletDmg: 0.12, crit: 0.03}, desc: '弹丸体积 +10%，子弹伤害 +12%，暴击率 +3%。' },
+  { id: 'nc043', name: '雪松药囊', icon: '🌨️', rarity: 'common', max: 3, mods: {armor: 0.05, chill: 0.05}, desc: '受到的伤害 -5%（减伤上限 65%），子弹冻缓概率 +5%。' },
+  { id: 'nc044', name: '赤焰剑穗', icon: '⚔️', rarity: 'common', max: 4, mods: {swordDmg: 0.15, crit: 0.04}, desc: '飞剑伤害 +15%，暴击率 +4%。' },
+  { id: 'nc045', name: '琉光挂坠', icon: '🎒', rarity: 'common', max: 4, mods: {bulletDmg: 0.1, maxHp: 18}, desc: '子弹伤害 +10%，最大生命 +18。' },
+  { id: 'nc046', name: '寒铁刀鞘', icon: '🏹', rarity: 'common', max: 5, mods: {eliteDmg: 0.2, dmg: 0.09}, desc: '对精英与 BOSS 的伤害 +20%，所有伤害 +9%。' },
+  { id: 'nc047', name: '白鹿兜帽', icon: '🌀', rarity: 'common', max: 3, mods: {pickup: 0.15, swordRate: 0.05}, desc: '经验拾取范围 +15%，飞剑攻击间隔 -5%。' },
+  { id: 'nc048', name: '寒铁磨石', icon: '⚔️', rarity: 'common', max: 5, mods: {swordDmg: 0.18, dmg: 0.07}, desc: '飞剑伤害 +18%，所有伤害 +7%。' },
+  { id: 'nc049', name: '黑豹手套', icon: '💚', rarity: 'common', max: 4, mods: {dodge: 0.03, knock: 30, armor: 0.03}, desc: '闪避率 +3%，击退力度 +30，受到的伤害 -3%（减伤上限 65%）。' },
+  { id: 'nc050', name: '金雕怀表', icon: '🎯', rarity: 'common', max: 5, mods: {crit: 0.05, range: 0.15}, desc: '暴击率 +5%，索敌范围 +15%。' },
+  { id: 'nc051', name: '灼日卷轴', icon: '💥', rarity: 'common', max: 4, mods: {dmg: 0.08, crit: 0.02, bulletDmg: 0.08}, desc: '所有伤害 +8%，暴击率 +2%，子弹伤害 +8%。' },
+  { id: 'nc052', name: '熔岩战鼓', icon: '💥', rarity: 'common', max: 4, mods: {crit: 0.04, burn: 0.1}, desc: '暴击率 +4%，灼烧每秒 +0.1 倍弹伤。' },
+  { id: 'nc053', name: '星辉罗盘', icon: '🌟', rarity: 'common', max: 3, mods: {swordDmg: 0.18, aoe: 0.08}, desc: '飞剑伤害 +18%，范围技能半径 +8%。' },
+  { id: 'nc054', name: '青铜挂坠', icon: '🧘', rarity: 'common', max: 5, mods: {armor: 0.04, range: 0.08}, desc: '受到的伤害 -4%（减伤上限 65%），索敌范围 +8%。' },
+  { id: 'nc055', name: '雨燕手套', icon: '🌀', rarity: 'common', max: 4, mods: {speed: 0.08, pickup: 0.2, swordRate: 0.1}, desc: '移动速度 +8%，经验拾取范围 +20%，飞剑攻击间隔 -10%。' },
+  { id: 'nc056', name: '虎纹护膝', icon: '🫀', rarity: 'common', max: 4, mods: {dodge: 0.05, regenFlat: 0.5}, desc: '闪避率 +5%，每秒自动回复 0.5 点生命。' },
+  { id: 'nc057', name: '幽影箭袋', icon: '🦅', rarity: 'common', max: 4, mods: {crit: 0.04, range: 0.15}, desc: '暴击率 +4%，索敌范围 +15%。' },
+  { id: 'nc058', name: '铁背长靴', icon: '💪', rarity: 'common', max: 5, mods: {knock: 50, regenFlat: 0.25}, desc: '击退力度 +50，每秒自动回复 0.25 点生命。' },
+  { id: 'nc059', name: '寒玉符纸', icon: '🌨️', rarity: 'common', max: 5, mods: {cd: 0.04, aoe: 0.1}, desc: '技能冷却时间 -4%，范围技能半径 +10%。' },
+  { id: 'nc060', name: '青铜腰带', icon: '🧪', rarity: 'common', max: 5, mods: {skillDmg: 0.1, range: 0.1}, desc: '技能伤害 +10%，索敌范围 +10%。' },
+  { id: 'nc061', name: '沙暴箭袋', icon: '🌊', rarity: 'common', max: 3, mods: {bulletSpeed: 0.08, rate: 0.07}, desc: '弹丸飞行速度 +8%，攻击间隔 -7%。' },
+  { id: 'nc062', name: '冷钢火铳', icon: '🔫', rarity: 'common', max: 4, mods: {rate: 0.05, bulletSize: 0.12, knock: 60}, desc: '攻击间隔 -5%，弹丸体积 +12%，击退力度 +60。' },
+  { id: 'nc063', name: '玉露硬币', icon: '🍀', rarity: 'common', max: 4, mods: {maxHp: 12, luck: 0.2}, desc: '最大生命 +12，幸运 +20%。' },
+  { id: 'nc064', name: '晨曦符纸', icon: '🪄', rarity: 'common', max: 4, mods: {xp: 0.08, aoe: 0.1}, desc: '获得的经验 +8%，范围技能半径 +10%。' },
+  { id: 'nc065', name: '赤焰刀鞘', icon: '🏹', rarity: 'common', max: 4, mods: {critDmg: 0.25, eliteDmg: 0.2}, desc: '暴击伤害 +25%，对精英与 BOSS 的伤害 +20%。' },
+  { id: 'nc066', name: '玄冰徽章', icon: '❄️', rarity: 'common', max: 4, mods: {regenFlat: 0.5, armor: 0.05}, desc: '每秒自动回复 0.5 点生命，受到的伤害 -5%（减伤上限 65%）。' },
+  { id: 'nc067', name: '琉璃吊坠', icon: '🔮', rarity: 'common', max: 3, mods: {swordDmg: 0.12, xp: 0.08, cd: 0.08}, desc: '飞剑伤害 +12%，获得的经验 +8%，技能冷却时间 -8%。' },
+  { id: 'nc068', name: '紫晶卷轴', icon: '🪄', rarity: 'common', max: 4, mods: {swordDmg: 0.2, xp: 0.1, swordRate: 0.05}, desc: '飞剑伤害 +20%，获得的经验 +10%，飞剑攻击间隔 -5%。' },
+  { id: 'nc069', name: '雨燕兜帽', icon: '🎒', rarity: 'common', max: 4, mods: {dodge: 0.04, bulletSpeed: 0.12}, desc: '闪避率 +4%，弹丸飞行速度 +12%。' },
+  { id: 'nc070', name: '月影吊坠', icon: '🪄', rarity: 'common', max: 4, mods: {swordDmg: 0.15, skillDmg: 0.08}, desc: '飞剑伤害 +15%，技能伤害 +8%。' },
+  { id: 'nc071', name: '熔岩卷轴', icon: '🕯️', rarity: 'common', max: 4, mods: {skillDmg: 0.12, burn: 0.1}, desc: '技能伤害 +12%，灼烧每秒 +0.1 倍弹伤。' },
+  { id: 'nc072', name: '熔岩徽章', icon: '🧨', rarity: 'common', max: 4, mods: {bulletDmg: 0.1, dmg: 0.07, burn: 0.25}, desc: '子弹伤害 +10%，所有伤害 +7%，灼烧每秒 +0.25 倍弹伤。' },
+  { id: 'nc073', name: '紫电战鼓', icon: '🌩️', rarity: 'common', max: 5, mods: {skillDmg: 0.1, rate: 0.06, crit: 0.04}, desc: '技能伤害 +10%，攻击间隔 -6%，暴击率 +4%。' },
+  { id: 'nc074', name: '古木挂坠', icon: '🧘', rarity: 'common', max: 4, mods: {dmg: 0.1, xp: 0.12}, desc: '所有伤害 +10%，获得的经验 +12%。' },
+  { id: 'nc075', name: '朱雀卷轴', icon: '🌋', rarity: 'common', max: 4, mods: {dmg: 0.12, crit: 0.05}, desc: '所有伤害 +12%，暴击率 +5%。' },
+  { id: 'nc076', name: '紫晶指环', icon: '🧿', rarity: 'common', max: 5, mods: {xp: 0.1, skillDmg: 0.14}, desc: '获得的经验 +10%，技能伤害 +14%。' },
+  { id: 'nc077', name: '雨燕腰带', icon: '🌀', rarity: 'common', max: 3, mods: {rate: 0.06, speed: 0.07}, desc: '攻击间隔 -6%，移动速度 +7%。' },
+  { id: 'nc078', name: '青铜护膝', icon: '🧪', rarity: 'common', max: 4, mods: {skillDmg: 0.14, armor: 0.04, maxHp: 12}, desc: '技能伤害 +14%，受到的伤害 -4%（减伤上限 65%），最大生命 +12。' },
+  { id: 'nc079', name: '霜月长矛', icon: '⚔️', rarity: 'common', max: 4, mods: {bulletDmg: 0.1, swordDmg: 0.12}, desc: '子弹伤害 +10%，飞剑伤害 +12%。' },
+  { id: 'nc080', name: '山岳胫甲', icon: '🔰', rarity: 'common', max: 5, mods: {armor: 0.04, regenFlat: 0.5}, desc: '受到的伤害 -4%（减伤上限 65%），每秒自动回复 0.5 点生命。' },
+  { id: 'nc081', name: '潮生香囊', icon: '🎒', rarity: 'common', max: 3, mods: {maxHp: 18, dmg: 0.09}, desc: '最大生命 +18，所有伤害 +9%。' },
+  { id: 'nc082', name: '玄铁箭袋', icon: '🏹', rarity: 'common', max: 4, mods: {bulletSpeed: 0.1, critDmg: 0.12}, desc: '弹丸飞行速度 +10%，暴击伤害 +12%。' },
+  { id: 'nc083', name: '潮生挂坠', icon: '🎒', rarity: 'common', max: 3, mods: {luck: 0.2, xp: 0.1}, desc: '幸运 +20%，获得的经验 +10%。' },
+  { id: 'nc084', name: '月影指环', icon: '🪄', rarity: 'common', max: 3, mods: {xp: 0.12, swordDmg: 0.15}, desc: '获得的经验 +12%，飞剑伤害 +15%。' },
+  { id: 'nc085', name: '青鸾披风', icon: '🌀', rarity: 'common', max: 5, mods: {rate: 0.08, dodge: 0.05}, desc: '攻击间隔 -8%，闪避率 +5%。' },
+  { id: 'nc086', name: '金雕镜片', icon: '🔎', rarity: 'common', max: 4, mods: {bulletSize: 0.18, bulletDmg: 0.1}, desc: '弹丸体积 +18%，子弹伤害 +10%。' },
+  { id: 'nc087', name: '雨燕披风', icon: '🕊️', rarity: 'common', max: 4, mods: {speed: 0.09, dodge: 0.02, rate: 0.06}, desc: '移动速度 +9%，闪避率 +2%，攻击间隔 -6%。' },
+  { id: 'nc088', name: '雪松符纸', icon: '🔮', rarity: 'common', max: 5, mods: {armor: 0.06, cd: 0.06}, desc: '受到的伤害 -6%（减伤上限 65%），技能冷却时间 -6%。' },
+  { id: 'nc089', name: '琉光香囊', icon: '🛡️', rarity: 'common', max: 4, mods: {range: 0.1, skillDmg: 0.14}, desc: '索敌范围 +10%，技能伤害 +14%。' },
+  { id: 'nc090', name: '苍雷纹章', icon: '✨', rarity: 'common', max: 4, mods: {cd: 0.04, crit: 0.02}, desc: '技能冷却时间 -4%，暴击率 +2%。' },
+  { id: 'nc091', name: '紫晶符纸', icon: '🧿', rarity: 'common', max: 4, mods: {skillDmg: 0.08, aoe: 0.08}, desc: '技能伤害 +8%，范围技能半径 +8%。' },
+  { id: 'nc092', name: '朱雀火铳', icon: '🕯️', rarity: 'common', max: 3, mods: {crit: 0.03, burn: 0.2}, desc: '暴击率 +3%，灼烧每秒 +0.2 倍弹伤。' },
+  { id: 'nc093', name: '白银吊坠', icon: '🍀', rarity: 'common', max: 3, mods: {maxHp: 15, pickup: 0.2, xp: 0.12}, desc: '最大生命 +15，经验拾取范围 +20%，获得的经验 +12%。' },
+  { id: 'nc094', name: '白鹿手套', icon: '🫀', rarity: 'common', max: 4, mods: {regenFlat: 0.4, maxHp: 18}, desc: '每秒自动回复 0.4 点生命，最大生命 +18。' },
+  { id: 'nc095', name: '灵狐头冠', icon: '🌀', rarity: 'common', max: 5, mods: {bulletSpeed: 0.1, speed: 0.08}, desc: '弹丸飞行速度 +10%，移动速度 +8%。' },
+  { id: 'nc096', name: '月影灯笼', icon: '🪄', rarity: 'common', max: 5, mods: {aoe: 0.05, xp: 0.15}, desc: '范围技能半径 +5%，获得的经验 +15%。' },
+  { id: 'nc097', name: '雪狼披风', icon: '💪', rarity: 'common', max: 4, mods: {knock: 60, speed: 0.08}, desc: '击退力度 +60，移动速度 +8%。' },
+  { id: 'nc098', name: '破晓长矛', icon: '🔪', rarity: 'common', max: 4, mods: {eliteDmg: 0.1, crit: 0.02, critDmg: 0.15}, desc: '对精英与 BOSS 的伤害 +10%，暴击率 +2%，暴击伤害 +15%。' },
+  { id: 'nc099', name: '潮生护膝', icon: '🧪', rarity: 'common', max: 4, mods: {skillDmg: 0.14, luck: 0.2}, desc: '技能伤害 +14%，幸运 +20%。' },
+  { id: 'nc100', name: '海潮弹匣', icon: '🔫', rarity: 'common', max: 4, mods: {bulletSpeed: 0.15, bulletDmg: 0.14, rate: 0.05}, desc: '弹丸飞行速度 +15%，子弹伤害 +14%，攻击间隔 -5%。' },
+  { id: 'nc101', name: '寒玉指环', icon: '🥶', rarity: 'common', max: 5, mods: {aoe: 0.08, chill: 0.05, skillDmg: 0.12}, desc: '范围技能半径 +8%，子弹冻缓概率 +5%，技能伤害 +12%。' },
+  { id: 'nc102', name: '重铁火铳', icon: '🧲', rarity: 'common', max: 4, mods: {bulletSpeed: 0.1, crit: 0.05, bulletSize: 0.12}, desc: '弹丸飞行速度 +10%，暴击率 +5%，弹丸体积 +12%。' },
+  { id: 'nc103', name: '沙暴弹匣', icon: '🌊', rarity: 'common', max: 4, mods: {bulletDmg: 0.14, crit: 0.02}, desc: '子弹伤害 +14%，暴击率 +2%。' },
+  { id: 'nc104', name: '冰晶吊坠', icon: '🧊', rarity: 'common', max: 4, mods: {skillDmg: 0.1, armor: 0.04}, desc: '技能伤害 +10%，受到的伤害 -4%（减伤上限 65%）。' },
+  { id: 'nc105', name: '玄铁飞镖', icon: '🗡️', rarity: 'common', max: 4, mods: {rate: 0.04, bulletDmg: 0.1, eliteDmg: 0.1}, desc: '攻击间隔 -4%，子弹伤害 +10%，对精英与 BOSS 的伤害 +10%。' },
+  { id: 'nc106', name: '灰熊重盾', icon: '🔰', rarity: 'common', max: 4, mods: {maxHp: 8, knock: 40}, desc: '最大生命 +8，击退力度 +40。' },
+  { id: 'nc107', name: '幽影罗盘', icon: '🌙', rarity: 'common', max: 3, mods: {crit: 0.04, range: 0.08, bulletSize: 0.08}, desc: '暴击率 +4%，索敌范围 +8%，弹丸体积 +8%。' },
+  { id: 'nc108', name: '熔岩灯笼', icon: '🕯️', rarity: 'common', max: 5, mods: {bulletDmg: 0.12, burn: 0.2}, desc: '子弹伤害 +12%，灼烧每秒 +0.2 倍弹伤。' },
+  { id: 'nc109', name: '星辉号角', icon: '🌩️', rarity: 'common', max: 5, mods: {swordDmg: 0.18, aoe: 0.05}, desc: '飞剑伤害 +18%，范围技能半径 +5%。' },
+  { id: 'nc110', name: '紫电罗盘', icon: '✨', rarity: 'common', max: 4, mods: {crit: 0.03, skillDmg: 0.12}, desc: '暴击率 +3%，技能伤害 +12%。' },
+  { id: 'nc111', name: '紫电纹章', icon: '⚡', rarity: 'common', max: 4, mods: {aoe: 0.08, eleChance: 0.01}, desc: '范围技能半径 +8%，元素剑触发概率 +1%。' },
+  { id: 'nc112', name: '青隼怀表', icon: '🎯', rarity: 'common', max: 4, mods: {bulletSize: 0.1, bulletSpeed: 0.12}, desc: '弹丸体积 +10%，弹丸飞行速度 +12%。' },
+  { id: 'nc113', name: '寒玉徽章', icon: '🔮', rarity: 'common', max: 4, mods: {regenFlat: 0.2, skillDmg: 0.1}, desc: '每秒自动回复 0.2 点生命，技能伤害 +10%。' },
+  { id: 'nc114', name: '雷纹战鼓', icon: '⚡', rarity: 'common', max: 4, mods: {skillDmg: 0.14, swordDmg: 0.12, aoe: 0.08}, desc: '技能伤害 +14%，飞剑伤害 +12%，范围技能半径 +8%。' },
+  { id: 'nc115', name: '晨曦吊坠', icon: '🪄', rarity: 'common', max: 4, mods: {xp: 0.08, aoe: 0.05}, desc: '获得的经验 +8%，范围技能半径 +5%。' },
+  { id: 'nc116', name: '灼日徽章', icon: '🧨', rarity: 'common', max: 4, mods: {crit: 0.04, skillDmg: 0.14}, desc: '暴击率 +4%，技能伤害 +14%。' },
+  { id: 'nc117', name: '铁背腰带', icon: '🫀', rarity: 'common', max: 3, mods: {knock: 30, armor: 0.04, regenFlat: 0.4}, desc: '击退力度 +30，受到的伤害 -4%（减伤上限 65%），每秒自动回复 0.4 点生命。' },
+  { id: 'nc118', name: '龙鳞护腕', icon: '🔰', rarity: 'common', max: 4, mods: {dodge: 0.04, knock: 60}, desc: '闪避率 +4%，击退力度 +60。' },
+  { id: 'nc119', name: '潮生腰带', icon: '🛡️', rarity: 'common', max: 4, mods: {dmg: 0.08, maxHp: 10}, desc: '所有伤害 +8%，最大生命 +10。' },
+  { id: 'nc120', name: '银霜徽章', icon: '🌨️', rarity: 'common', max: 4, mods: {chill: 0.08, cd: 0.05, armor: 0.06}, desc: '子弹冻缓概率 +8%，技能冷却时间 -5%，受到的伤害 -6%（减伤上限 65%）。' },
+  { id: 'nc121', name: '古木腰带', icon: '🧘', rarity: 'common', max: 4, mods: {xp: 0.08, range: 0.1, pickup: 0.15}, desc: '获得的经验 +8%，索敌范围 +10%，经验拾取范围 +15%。' },
+  { id: 'nc122', name: '磐石重盾', icon: '🔰', rarity: 'common', max: 4, mods: {regenFlat: 0.3, knock: 30}, desc: '每秒自动回复 0.3 点生命，击退力度 +30。' },
+  { id: 'nc123', name: '古木护肩', icon: '🧿', rarity: 'common', max: 3, mods: {maxHp: 12, knock: 50}, desc: '最大生命 +12，击退力度 +50。' },
+  { id: 'nc124', name: '白银钱袋', icon: '🌟', rarity: 'common', max: 4, mods: {speed: 0.08, luck: 0.3}, desc: '移动速度 +8%，幸运 +30%。' },
 
   /* ===== 稀有 28 张 ===== */
   { id: 'multi',    name: '连珠弹',     icon: '✴️', rarity: 'rare', max: 4, mods: { multi: 1 }, desc: '每次攻击额外发射 1 枚弹丸。' },
@@ -649,7 +774,7 @@ const CARDS = [
   { id: 'ballista', name: '神机连弩',   icon: '⚙️', rarity: 'epic', max: 2, mods: { rate: 0.10, pierce: 1, bulletDmg: 0.15 }, desc: '攻速 +10%，穿透 +1，子弹伤害 +15%。' },
   { id: 'frostaura',name: '霜冻领域',   icon: '🥶', rarity: 'epic', max: 2, mods: { frostAura: 1 }, desc: '身周形成寒气领域：持续冻缓并伤害范围内的敌人。' },
 
-  /* ===== 传说 10 张 ===== */
+  /* ===== 传说 42 张（金色） ===== */
   { id: 'guard',    name: '召唤守卫',   icon: '🤖', rarity: 'legend', max: 3, mods: { guard: 1 }, desc: '召唤 1 名守卫环绕你，自动射击附近的敌人。' },
   { id: 'swords',   name: '飞剑',       icon: '🗡️', rarity: 'legend', max: 4, mods: { swords: 1 }, boost: 12, desc: '金色传说：每升 1 星，身边多 1 把飞剑环绕并自动斩击敌人；飞剑攻击有 5% 触发「元素剑」，金木水火土五行同时爆发！' },
   { id: 'deathnova',name: '死亡新星',   icon: '☠️', rarity: 'legend', max: 2, mods: { deathnova: 1 }, desc: '敌人死亡时有 20% 概率爆炸，波及周围敌人。' },
@@ -661,13 +786,51 @@ const CARDS = [
   { id: 'bulletking',name: '弹幕之王',  icon: '👑', rarity: 'legend', max: 2, mods: { multi: 1, pierce: 1, crit: 0.10, rate: 0.08 }, desc: '弹丸 +1、穿透 +1、暴击 +10%、攻击间隔 -8%。' },
   { id: 'chosen',   name: '天选之人',   icon: '🌈', rarity: 'legend', max: 2, mods: { luck: 0.8, xp: 0.30, crit: 0.10, critDmg: 0.5 }, desc: '幸运 +80%，经验 +30%，暴击 +10%，暴击伤害 +50%。' },
 
-  /* ===== 神话 6 张（v1.3.0 新增稀有度，比传说更稀有，卡框粉色流光） ===== */
+  { id: 'nl01', name: '破军', icon: '⚔️', rarity: 'legend', max: 2, mods: {dmg: 0.28, eliteDmg: 0.35}, desc: '所有伤害 +28%，对精英与 BOSS 的伤害 +35%。' },
+  { id: 'nl02', name: '疾风之王', icon: '🌪️', rarity: 'legend', max: 2, mods: {speed: 0.25, rate: 0.15, dodge: 0.08}, desc: '移动速度 +25%，攻击间隔 -15%，闪避率 +8%。' },
+  { id: 'nl03', name: '不死鸟之羽', icon: '🪶', rarity: 'legend', max: 2, mods: {regenFlat: 3, maxHp: 60}, desc: '每秒自动回复 3 点生命，最大生命 +60。' },
+  { id: 'nl04', name: '泰坦壁垒', icon: '🛡️', rarity: 'legend', max: 2, mods: {armor: 0.15, maxHp: 70}, desc: '受到的伤害 -15%（减伤上限 65%），最大生命 +70。' },
+  { id: 'nl05', name: '虚空猎手', icon: '🏹', rarity: 'legend', max: 2, mods: {crit: 0.15, critDmg: 0.7, range: 0.2}, desc: '暴击率 +15%，暴击伤害 +70%，索敌范围 +20%。' },
+  { id: 'nl06', name: '神箭', icon: '🎯', rarity: 'legend', max: 2, mods: {bulletDmg: 0.35, bulletSpeed: 0.3, pierce: 1}, desc: '子弹伤害 +35%，弹丸飞行速度 +30%，弹丸额外穿透 +1 个敌人。' },
+  { id: 'nl07', name: '冰霜女皇', icon: '❄️', rarity: 'legend', max: 2, mods: {chill: 0.3, skillDmg: 0.3}, desc: '子弹冻缓概率 +30%，技能伤害 +30%。' },
+  { id: 'nl08', name: '炎魔领主', icon: '🔥', rarity: 'legend', max: 2, mods: {burn: 0.8, bulletDmg: 0.25}, desc: '灼烧每秒 +0.8 倍弹伤，子弹伤害 +25%。' },
+  { id: 'nl09', name: '雷帝', icon: '⚡', rarity: 'legend', max: 2, mods: {skillDmg: 0.4, crit: 0.1, cd: 0.15}, desc: '技能伤害 +40%，暴击率 +10%，技能冷却时间 -15%。' },
+  { id: 'nl10', name: '剑魂附体', icon: '🗡️', rarity: 'legend', max: 2, mods: {swordDmg: 0.45, swordRate: 0.18}, desc: '飞剑伤害 +45%，飞剑攻击间隔 -18%。' },
+  { id: 'nl11', name: '万钧之力', icon: '💥', rarity: 'legend', max: 2, mods: {knock: 200, bulletSize: 0.3, dmg: 0.15}, desc: '击退力度 +200，弹丸体积 +30%，所有伤害 +15%。' },
+  { id: 'nl12', name: '碎甲专精', icon: '🪓', rarity: 'legend', max: 2, mods: {eliteDmg: 0.6, dmg: 0.12}, desc: '对精英与 BOSS 的伤害 +60%，所有伤害 +12%。' },
+  { id: 'nl13', name: '时间旅者', icon: '⏳', rarity: 'legend', max: 2, mods: {cd: 0.2, rate: 0.12, speed: 0.1}, desc: '技能冷却时间 -20%，攻击间隔 -12%，移动速度 +10%。' },
+  { id: 'nl14', name: '元素大师', icon: '🎨', rarity: 'legend', max: 2, mods: {chill: 0.1, burn: 0.35, skillDmg: 0.25, aoe: 0.15}, desc: '子弹冻缓概率 +10%，灼烧每秒 +0.35 倍弹伤，技能伤害 +25%，范围技能半径 +15%。' },
+  { id: 'nl15', name: '荆棘之王', icon: '🌵', rarity: 'legend', max: 2, mods: {thorns: 2, armor: 0.1, maxHp: 40}, desc: '荆棘反击层数 +2，受到的伤害 -10%（减伤上限 65%），最大生命 +40。' },
+  { id: 'nl16', name: '幸运女神', icon: '🍀', rarity: 'legend', max: 2, mods: {luck: 1.2, xp: 0.4, crit: 0.06}, desc: '幸运 +120%，获得的经验 +40%，暴击率 +6%。' },
+  { id: 'nl17', name: '学者王冠', icon: '📚', rarity: 'legend', max: 2, mods: {xp: 0.6, skillDmg: 0.2, cd: 0.1}, desc: '获得的经验 +60%，技能伤害 +20%，技能冷却时间 -10%。' },
+  { id: 'nl18', name: '收藏家', icon: '💰', rarity: 'legend', max: 2, mods: {luck: 0.6, pickup: 0.5, maxHp: 30}, desc: '幸运 +60%，经验拾取范围 +50%，最大生命 +30。' },
+  { id: 'nl19', name: '神射之翼', icon: '🪁', rarity: 'legend', max: 2, mods: {bulletSpeed: 0.35, bulletSize: 0.2, rate: 0.12}, desc: '弹丸飞行速度 +35%，弹丸体积 +20%，攻击间隔 -12%。' },
+  { id: 'nl20', name: '金刚不坏', icon: '🏆', rarity: 'legend', max: 2, mods: {armor: 0.18, regenFlat: 1.5}, desc: '受到的伤害 -18%（减伤上限 65%），每秒自动回复 1.5 点生命。' },
+  { id: 'nl21', name: '鬼影步', icon: '👻', rarity: 'legend', max: 2, mods: {dodge: 0.15, speed: 0.18, pickup: 0.2}, desc: '闪避率 +15%，移动速度 +18%，经验拾取范围 +20%。' },
+  { id: 'nl22', name: '战意沸腾', icon: '🗯️', rarity: 'legend', max: 2, mods: {dmg: 0.2, rate: 0.18, critDmg: 0.3}, desc: '所有伤害 +20%，攻击间隔 -18%，暴击伤害 +30%。' },
+  { id: 'nl23', name: '巨炮专精', icon: '🎆', rarity: 'legend', max: 2, mods: {bulletSize: 0.35, bulletDmg: 0.3, knock: 120}, desc: '弹丸体积 +35%，子弹伤害 +30%，击退力度 +120。' },
+  { id: 'nl24', name: '冰心诀', icon: '🧊', rarity: 'legend', max: 2, mods: {chill: 0.25, cd: 0.12, aoe: 0.12}, desc: '子弹冻缓概率 +25%，技能冷却时间 -12%，范围技能半径 +12%。' },
+  { id: 'nl25', name: '圣骑士誓约', icon: '⚜️', rarity: 'legend', max: 2, mods: {maxHp: 80, armor: 0.1, regenFlat: 1.0}, desc: '最大生命 +80，受到的伤害 -10%（减伤上限 65%），每秒自动回复 1 点生命。' },
+  { id: 'nl26', name: '龙之力', icon: '🐉', rarity: 'legend', max: 2, mods: {dmg: 0.3, maxHp: 50}, desc: '所有伤害 +30%，最大生命 +50。' },
+  { id: 'nl27', name: '神速连射', icon: '💨', rarity: 'legend', max: 2, mods: {rate: 0.22, bulletSpeed: 0.2}, desc: '攻击间隔 -22%，弹丸飞行速度 +20%。' },
+  { id: 'nl28', name: '嗜战者', icon: '💢', rarity: 'legend', max: 2, mods: {dmg: 0.18, crit: 0.1, critDmg: 0.5}, desc: '所有伤害 +18%，暴击率 +10%，暴击伤害 +50%。' },
+  { id: 'nl29', name: '守望者', icon: '👁️', rarity: 'legend', max: 2, mods: {range: 0.35, crit: 0.08, bulletDmg: 0.18}, desc: '索敌范围 +35%，暴击率 +8%，子弹伤害 +18%。' },
+  { id: 'nl30', name: '大地之护', icon: '🪨', rarity: 'legend', max: 2, mods: {maxHp: 90, armor: 0.12, knock: 80}, desc: '最大生命 +90，受到的伤害 -12%（减伤上限 65%），击退力度 +80。' },
+  { id: 'nl31', name: '星辰祝福', icon: '🌌', rarity: 'legend', max: 2, mods: {skillDmg: 0.35, cd: 0.15, xp: 0.25}, desc: '技能伤害 +35%，技能冷却时间 -15%，获得的经验 +25%。' },
+  { id: 'nl32', name: '混沌赌徒', icon: '🎲', rarity: 'legend', max: 2, mods: {crit: 0.2, critDmg: 1.0}, desc: '暴击率 +20%，暴击伤害 +100%。' },
+
+  /* ===== 神话 11 张 + 特殊 1 张（v1.3.0 新增稀有度；v1.7.0 扩充到 11+1） ===== */
   { id: 'myriadswords', name: '万剑朝宗', icon: '🌌', rarity: 'mythic', max: 2, mods: { swords: 2, swordDmg: 0.45, swordRate: 0.22, eleChance: 0.08 }, boost: 4, desc: '神话：飞剑 +2 把，飞剑伤害 +45%、攻速 +22%，元素剑触发概率 +8%（五星剑阵，毁天灭地）。' },
   { id: 'chronolord',   name: '时空主宰', icon: '⌛', rarity: 'mythic', max: 1, mods: { hourglass: 2, cd: 0.25, rate: 0.20 }, desc: '神话：全场敌人移速再 -30%，所有技能冷却 -25%，攻击间隔 -20%。' },
   { id: 'eternalbody',  name: '不朽金身', icon: '💠', rarity: 'mythic', max: 1, mods: { armor: 0.25, dodge: 0.12, maxHp: 80, regenFlat: 2 }, desc: '神话：减伤 +25%，闪避 +12%，最大生命 +80，每秒回复 2 点生命。' },
   { id: 'singularity',  name: '湮灭奇点', icon: '🌀', rarity: 'mythic', max: 1, mods: { blackhole: 1, laser: 1, meteor: 1, skillDmg: 0.35 }, desc: '神话：同时获得黑洞、湮灭射线与天罚陨石，技能伤害 +35%。' },
   { id: 'wargod',       name: '战争之神', icon: '⚔️', rarity: 'mythic', max: 1, mods: { multi: 3, pierce: 3, crit: 0.20, critDmg: 0.8, bulletDmg: 0.30, rate: 0.12 }, desc: '神话：每次攻击 +3 弹丸、穿透 +3、暴击 +20%、暴击伤害 +80%、子弹伤害 +30%、攻击间隔 -12%。' },
   { id: 'genesis',      name: '创世神格', icon: '👁️', rarity: 'mythic', max: 1, mods: { dmg: 0.40, skillDmg: 0.30, xp: 0.50, luck: 1.0, aoe: 0.20, cd: 0.10 }, desc: '神话：所有伤害 +40%，技能伤害 +30%，经验 +50%，幸运 +100%，技能范围 +20%，冷却 -10%。' },
+  { id: 'nm01', name: '万法归一', icon: '🪄', rarity: 'mythic', max: 1, mods: {skillDmg: 0.6, cd: 0.3, aoe: 0.35}, desc: '神话：技能伤害 +60%，技能冷却时间 -30%，范围技能半径 +35%。' },
+  { id: 'nm02', name: '不败战神', icon: '🛡️', rarity: 'mythic', max: 1, mods: {armor: 0.3, maxHp: 150, regenFlat: 4, dodge: 0.1}, desc: '神话：受到的伤害 -30%（减伤上限 65%），最大生命 +150，每秒自动回复 4 点生命，闪避率 +10%。' },
+  { id: 'nm03', name: '混沌之眼', icon: '🔮', rarity: 'mythic', max: 1, mods: {crit: 0.25, critDmg: 1.2, luck: 1.5}, desc: '神话：暴击率 +25%，暴击伤害 +120%，幸运 +150%。' },
+  { id: 'nm04', name: '疾影神行', icon: '🌊', rarity: 'mythic', max: 1, mods: {speed: 0.35, rate: 0.3, dodge: 0.2}, desc: '神话：移动速度 +35%，攻击间隔 -30%，闪避率 +20%。' },
+  { id: 'nm05', name: '天罚神枪', icon: '🔱', rarity: 'mythic', max: 1, mods: {bulletDmg: 0.8, bulletSpeed: 0.5, bulletSize: 0.4, knock: 200, crit: 0.15}, desc: '神话：子弹伤害 +80%，弹丸飞行速度 +50%，弹丸体积 +40%，击退力度 +200，暴击率 +15%。' },
   { id: 'timestop',     name: '时缓',     icon: '⏱️', rarity: 'mythic', max: 1, special: true, mods: { timestop: 1 }, desc: '神话·时停领域：每 10 秒触发一次、持续 4 秒——进入范围的僵尸全部暂停；期间你的攻击范围收缩为时停范围，子弹发射间隔变为 0.01 秒！不参与普通抽卡，每张卡位只有 2% 概率抽到。' }
 ];
 const CARD_MAP = {};
@@ -3105,7 +3268,7 @@ function doChatSend(){
 }
 
 /* =====================================================================
- *  联机对抗（PVP v1.6.2）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
+ *  联机对抗（PVP v1.7.0）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战；实时同步走公共 MQTT，kvdb HTTP 仅兜底
  *  数据键（kvdb.io 同一个桶）：
  *   - pvp_room_<CODE>           房间：{ code, mode:'1v1'|'2v2', ts, status, startAt, players:[{pid,nick,team}], host, guest }
  *   - pvp_room_<CODE>_<pid>     玩家状态：{ x,y,hp,mx,lv,n,alive,d:{对手pid:累计伤害},ph,ts }（各写各的键，互不覆盖）
@@ -3404,6 +3567,7 @@ function startPvpMatch(room){
   p.y = myTeamList.length > 1 ? WORLD_H * (slot === 0 ? 0.35 : 0.65) : WORLD_H * 0.5;
   const opps = players.filter(x => x.pid !== pid && x.team !== me.team);
   const allies = players.filter(x => x.team === me.team && x.pid !== pid);
+  if(G.pvp && G.pvp.mq){ try { G.pvp.mq.close(); } catch(e){} }
   G.pvp = {
     code: room.code, mode, pid, myNick: me.nick, myTeam: me.team, isHost: players[0].pid === pid,
     players, oppList: opps, allyList: allies, oppNick: opps.map(o => o.nick).join('、') || '对手',
@@ -3425,95 +3589,199 @@ function startPvpMatch(room){
   }
   G.boss = null; G.bossSpawned = true;   // 联机对局不出单机 BOSS
   if(G.pvpTimer) clearInterval(G.pvpTimer);
-  G.pvpTimer = setInterval(pvpNetTick, 150);
+  G.pvpTimer = setInterval(pvpNetTick, 70);    // v1.7.0：MQTT 实时通道下 tick 提速到 70ms（约 14 帧/秒）
   pvpBusyW = false; pvpBusyR = false;
+  // v1.7.0：公共 MQTT 实时通道——连上后状态按 110ms/帧广播，连不上自动轮换 broker，期间走 kvdb 兜底
+  G.pvp.mq = null; G.pvp.mqLastPub = 0;
+  try { G.pvp.mq = new MqttLink(PVP_MQ_TOPIC(G.pvp.code), mqttOnState); } catch(e){ G.pvp.mq = null; }
   pvpNetTick();
   toast('⚔️ ' + (mode === '2v2' ? '2v2 团队对抗' : '联机对抗') + '开始！2 分钟发育时间，之后决战！', 3.2);
 }
 
+
+/* ================= v1.7.0：公共 MQTT over WebSocket 实时通道（免注册、免密钥） =================
+   - 公共 broker：EMQX（broker.emqx.io:8084/mqtt），连不上自动轮换备用 broker 重连
+   - 房间内所有玩家的状态都往同一个 topic「tripick/pvp/v1/<房间码>」广播；
+   - 消息体 = 原状态 JSON + pid 字段（x/y/hp/d/ph/ts…）
+   - kvdb HTTP 接口继续保留做「兜底对账」：MQTT 在线时只低频读写，断线时自动回到旧轮询 */
+const PVP_MQ_BROKERS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt'
+];
+const PVP_MQ_TOPIC = function(code){ return 'tripick/pvp/v1/' + code; };
+const PVP_MQ_ENC = new TextEncoder(), PVP_MQ_DEC = new TextDecoder();
+function mqEncLen(n){ const o = []; do { let d = n % 128; n = Math.floor(n / 128); if(n > 0) d |= 128; o.push(d); } while(n > 0); return o; }
+function mqBytes(str){ const b = PVP_MQ_ENC.encode(str); return [b.length >> 8, b.length & 255].concat(Array.from(b)); }
+function mqFrame(type, body){ return new Uint8Array([type].concat(mqEncLen(body.length), body)); }
+function mqConnectPkt(cid){ return mqFrame(0x10, [0, 4, 77, 81, 84, 84, 4, 0x02, 0, 30].concat(mqBytes(cid))); }   // MQTT 3.1.1 · clean session · keepalive 30s
+function mqSubPkt(topic, pid){ return mqFrame(0x82, [pid >> 8, pid & 255].concat(mqBytes(topic), [0])); }
+function mqPubPkt(topic, payload){ return mqFrame(0x30, mqBytes(topic).concat(Array.from(payload))); }
+
+function MqttLink(topic, onMsg){
+  this.topic = topic; this.onMsg = onMsg;
+  this.idx = 0; this.ws = null; this.ready = false; this.closed = false; this.buf = new Uint8Array(0);
+  this.open();
+}
+MqttLink.prototype.open = function(){
+  if(this.closed) return;
+  const self = this, url = PVP_MQ_BROKERS[this.idx % PVP_MQ_BROKERS.length];
+  let ws;
+  try { ws = new WebSocket(url, 'mqtt'); } catch(e){ this.retryLater(); return; }
+  ws.binaryType = 'arraybuffer';
+  this.ws = ws; this.ready = false; this.buf = new Uint8Array(0);
+  const guard = setTimeout(function(){ if(self.ws === ws && !self.ready){ try { ws.close(); } catch(e){} } }, 7000);
+  ws.onopen = function(){ try { ws.send(mqConnectPkt('tp_' + Math.random().toString(36).slice(2, 10))); } catch(e){} };
+  ws.onmessage = function(ev){
+    if(self.ws !== ws) return;
+    const chunk = new Uint8Array(ev.data);
+    const nb = new Uint8Array(self.buf.length + chunk.length); nb.set(self.buf); nb.set(chunk, self.buf.length); self.buf = nb;
+    while(self.buf.length >= 2){
+      let mult = 1, rem = 0, i = 1, digit;
+      do { if(i >= self.buf.length) return; digit = self.buf[i]; rem += (digit & 127) * mult; mult *= 128; i++; } while(digit & 128);
+      if(self.buf.length < i + rem) return;
+      const pkt = self.buf.slice(0, i + rem); self.buf = self.buf.slice(i + rem);
+      self.handle(pkt, i);
+    }
+  };
+  ws.onerror = function(){};
+  ws.onclose = function(){
+    if(self.ws !== ws) return;
+    self.ready = false; clearTimeout(guard); clearInterval(self._ping);
+    if(!self.closed){ self.idx++; self.retryLater(); }
+  };
+};
+MqttLink.prototype.retryLater = function(){
+  const self = this; if(this.closed) return;
+  clearTimeout(this._rt);
+  this._rt = setTimeout(function(){ self.open(); }, 1200 + Math.random() * 1800);
+};
+MqttLink.prototype.handle = function(pkt, hdrLen){
+  const type = pkt[0] >> 4;
+  if(type === 2){   // CONNACK
+    if(pkt[hdrLen + 1] !== 0){ try { this.ws.close(); } catch(e){} return; }
+    this.ready = true;
+    try { this.ws.send(mqSubPkt(this.topic, 1)); } catch(e){}
+    const self = this; clearInterval(this._ping);
+    this._ping = setInterval(function(){ if(self.ready && self.ws && self.ws.readyState === 1){ try { self.ws.send(new Uint8Array([0xC0, 0])); } catch(e){} } }, 20000);
+  } else if(type === 3){   // PUBLISH（QoS0）
+    let q = hdrLen;
+    const tl = (pkt[q] << 8) | pkt[q + 1]; q += 2;
+    q += tl;                      // 跳过 topic
+    if(((pkt[0] >> 1) & 3) > 0) q += 2;
+    try { const msg = JSON.parse(PVP_MQ_DEC.decode(pkt.slice(q))); this.onMsg(msg); } catch(e){}
+  }
+};
+MqttLink.prototype.pub = function(obj){
+  if(!this.ready || !this.ws || this.ws.readyState !== 1) return false;
+  try { this.ws.send(mqPubPkt(this.topic, PVP_MQ_ENC.encode(JSON.stringify(obj)))); return true; } catch(e){ return false; }
+};
+MqttLink.prototype.close = function(){
+  this.closed = true; this.ready = false; clearTimeout(this._rt); clearInterval(this._ping);
+  try { if(this.ws) this.ws.close(); } catch(e){}
+};
+
 /* ---------------- 对局同步 ---------------- */
+function buildPvpState(pv, now){
+  const p = G.player;
+  const d = {};
+  Object.keys(pv.dealtMap).forEach(k => { if(pv.dealtMap[k] > 0) d[k] = Math.round(pv.dealtMap[k] * 10) / 10; });
+  return {
+    pid: pv.pid, x: Math.round(p.x), y: Math.round(p.y), hp: Math.max(0, Math.round(p.hp)), mx: p.maxHp, lv: p.level, n: pv.myNick,
+    alive: !pv.died && p.hp > 0, d, ph: pv.ended ? 'over' : pv.phase, ts: now
+  };
+}
+// 收到（或读到）某位玩家的新状态：按 ts 去重、估算速度（用于幽灵外推）、刷新「最后在线时间」
+function applyRemoteState(pv, op, st, tnow){
+  if(!st || !(+st.ts) || op === pv.pid) return false;
+  const prev = pv.states[op];
+  if(prev && +prev.ts && +st.ts <= +prev.ts) return false;   // 旧帧/重复帧丢弃（MQTT 与 HTTP 双路以 ts 最新的为准）
+  if(prev && +prev.ts && typeof prev.x === 'number' && typeof st.x === 'number'){
+    const dtv = Math.min(1.2, (+st.ts - +prev.ts) / 1000);
+    if(dtv > 0.05){
+      let vx = (st.x - prev.x) / dtv, vy = (st.y - prev.y) / dtv;
+      const sp = Math.hypot(vx, vy), CAP = 620;
+      if(sp > CAP){ vx = vx / sp * CAP; vy = vy / sp * CAP; }
+      pv.vel[op] = { vx, vy };
+    }
+  } else {
+    pv.vel[op] = { vx: 0, vy: 0 };
+  }
+  pv.states[op] = st;
+  if(pv.lastTs[op] !== +st.ts){ pv.lastTs[op] = +st.ts; pv.lastSeen[op] = tnow || Date.now(); }
+  return true;
+}
+// 结算：对手状态里的 d[我的pid] = 对手对我造成的累计伤害 → 差值扣血；同时清理已阵亡幽灵、判胜负、刷顶栏
+function settlePvp(pv){
+  if(G.pvp !== pv || pv.ended) return;
+  if(pv.phase !== 'farm' && G.mode === 'playing' && !pv.died && !pv.inSettle){
+    for(let i = 0; i < pv.oppList.length; i++){
+      const o = pv.oppList[i], st = pv.states[o.pid];
+      if(!st || !st.d) continue;
+      const cum = +st.d[pv.pid] || 0, prev = pv.incoming[o.pid] || 0;
+      if(cum > prev){
+        pv.incoming[o.pid] = cum;
+        pv.inSettle = true;
+        applyPvpDamage(cum - prev);
+        pv.inSettle = false;
+        if(G.mode !== 'playing' || pv.ended) break;
+      }
+    }
+  }
+  for(let i = 0; i < pv.ghosts.length; i++){
+    const g = pv.ghosts[i], st = pv.states[g.ownerPid];
+    if(st && st.alive === false && !g.dead){ g.dead = true; burstParticles(g.x, g.y, '#f43f5e', 14); }
+  }
+  pvpEvaluate();
+  updatePvpBar();
+}
+// MQTT 推送回调：房间 topic 上任何人的帧都会进来
+function mqttOnState(msg){
+  const pv = G.pvp;
+  if(!pv || pv.ended || !msg || !msg.pid || msg.pid === pv.pid) return;
+  applyRemoteState(pv, String(msg.pid), msg, Date.now());
+  settlePvp(pv);
+}
 function pvpNetTick(){
   const pv = G.pvp;
   if(!pv || pv.ended){ if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; } return; }
   const active = (G.mode === 'playing' || G.mode === 'card' || G.mode === 'paused' || G.mode === 'spectate');
-  if(!active || Date.now() < pvpBackoffUntil) return;
+  if(!active) return;
+  const mqOn = !!(pv.mq && pv.mq.ready);
+  if(Date.now() < pvpBackoffUntil && !mqOn) return;     // HTTP 被 429 限流时只停 HTTP 那一路，MQTT 照常跑
   if(pv.phase === 'farm' && !pv.died && (Date.now() - pv.startAt) / 1000 >= PVP_FARM) enterFight();
   const now = Date.now();
 
   const isFight = pv.phase === 'fight';
-  const writeGap = isFight ? PVP_POLL_FIGHT * 2 : PVP_POLL_FARM;
-  const readGap  = isFight ? PVP_POLL_FIGHT : PVP_POLL_FARM;
+  const mqOnNow = !!(pv.mq && pv.mq.ready);
 
-  // ---- 写：上传自己的状态（独立节流，不等读回来）----
-  if(!pvpBusyW && now - pv.lastWrite >= writeGap){
-    pvpBusyW = true; pv.lastWrite = now;
-    const p = G.player;
-    const d = {};
-    Object.keys(pv.dealtMap).forEach(k => { if(pv.dealtMap[k] > 0) d[k] = Math.round(pv.dealtMap[k] * 10) / 10; });
-    const mine = {
-      x: Math.round(p.x), y: Math.round(p.y), hp: Math.max(0, Math.round(p.hp)), mx: p.maxHp, lv: p.level, n: pv.myNick,
-      alive: !pv.died && p.hp > 0, d, ph: pv.ended ? 'over' : pv.phase, ts: now
-    };
-    pvpPutJSON(pvpStateKey(pv.code, pv.pid), mine).catch(() => null).then(() => { pvpBusyW = false; });
+  // ---- 写（A 路 · 主通道）：MQTT 实时广播：决战期 60ms 节流（约 14 帧/秒），发育期 350ms 一帧 ----
+  if(mqOnNow){
+    const mqGap = isFight ? 60 : 350;
+    if(!pv.mqLastPub || now - pv.mqLastPub >= mqGap){
+      const me = buildPvpState(pv, now);
+      if(pv.mq.pub(me)) pv.mqLastPub = now;
+    }
   }
 
-  // ---- 读：并行拉其他玩家状态（独立节流）----
-  //  v1.6.2：决战期每 420ms 读一次对手（走位需要实时位置）；队友状态每 6 次读一次；发育期/观战期每 4 次读一次全员省额度
-  if(!pvpBusyR && now - pv.lastRead >= readGap){
+  // ---- 写（B 路 · 兜底）：kvdb HTTP：MQTT 在线时 6 秒写一次；断线时按旧节流 ----
+  const httpWriteGap = mqOnNow ? 6000 : (isFight ? PVP_POLL_FIGHT * 2 : PVP_POLL_FARM);
+  if(!pvpBusyW && now - pv.lastWrite >= httpWriteGap && now >= pvpBackoffUntil){
+    pvpBusyW = true; pv.lastWrite = now;
+    pvpPutJSON(pvpStateKey(pv.code, pv.pid), buildPvpState(pv, now)).catch(() => null).then(() => { pvpBusyW = false; });
+  }
+
+  // ---- 读（兜底）：MQTT 在线时 8 秒对账一次；断线时回到 HTTP 轮询（决战 420ms / 发育 2600ms）----
+  const readGap = mqOnNow ? 8000 : (isFight ? PVP_POLL_FIGHT : PVP_POLL_FARM);
+  if(!pvpBusyR && now - pv.lastRead >= readGap && now >= pvpBackoffUntil){
     pvpBusyR = true; pv.lastRead = now;
-    pv.rdTick = (pv.rdTick || 0) + 1;
-    let others;
-    if(isFight && G.mode !== 'spectate'){
-      const oppIds = pv.oppList.map(x => x.pid);
-      const allyIds = pv.allyList.map(x => x.pid);
-      others = oppIds.concat(pv.rdTick % 6 === 0 ? allyIds : []);
-    } else {
-      others = (pv.rdTick % 4 === 0) ? pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid) : [];
-    }
+    const others = pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid);
     Promise.all(others.map(op => pvpGetJSON(pvpStateKey(pv.code, op)).then(st => ({ op, st })).catch(() => ({ op, st: null }))))
       .then(list => {
         pvpBusyR = false;
         if(G.pvp !== pv || pv.ended) return;
-        const tnow = Date.now();
-        for(let i = 0; i < list.length; i++){
-          const op = list[i].op, st = list[i].st;
-          if(st && +st.ts){
-            const prev = pv.states[op];
-            if(prev && +prev.ts && +st.ts > +prev.ts && typeof prev.x === 'number' && typeof st.x === 'number'){
-              const dtv = Math.min(1.2, (+st.ts - +prev.ts) / 1000);
-              if(dtv > 0.05){
-                let vx = (st.x - prev.x) / dtv, vy = (st.y - prev.y) / dtv;
-                const sp = Math.hypot(vx, vy), CAP = 560;
-                if(sp > CAP){ vx = vx / sp * CAP; vy = vy / sp * CAP; }
-                pv.vel[op] = { vx, vy };
-              }
-            } else {
-              pv.vel[op] = { vx: 0, vy: 0 };
-            }
-            pv.states[op] = st;
-            if(pv.lastTs[op] !== +st.ts){ pv.lastTs[op] = +st.ts; pv.lastSeen[op] = tnow; }   // 对手/队友状态有更新才算“在线”
-          }
-        }
-        // 伤害结算：每个对手状态里的 d[我的pid] = 对手对我造成的累计伤害
-        if(pv.phase !== 'farm' && G.mode === 'playing' && !pv.died){
-          for(let i = 0; i < pv.oppList.length; i++){
-            const o = pv.oppList[i], st = pv.states[o.pid];
-            if(!st || !st.d) continue;
-            const cum = +st.d[pv.pid] || 0, prev = pv.incoming[o.pid] || 0;
-            if(cum > prev){
-              pv.incoming[o.pid] = cum;
-              applyPvpDamage(cum - prev);
-              if(G.mode !== 'playing') break;
-            }
-          }
-        }
-        // 已阵亡/已结束的对手：把他的幽灵从我的世界里去掉
-        for(let i = 0; i < pv.ghosts.length; i++){
-          const g = pv.ghosts[i], st = pv.states[g.ownerPid];
-          if(st && st.alive === false && !g.dead){ g.dead = true; burstParticles(g.x, g.y, '#f43f5e', 14); }
-        }
-        pvpEvaluate();
-        updatePvpBar();
+        for(let i = 0; i < list.length; i++) applyRemoteState(pv, list[i].op, list[i].st, Date.now());
+        settlePvp(pv);
       }).catch(() => { pvpBusyR = false; });
   }
 }
@@ -3618,6 +3886,13 @@ function pvpEnd(win, reason){
   pvpPutJSON(finalKey, finalPayload).catch(() => null);
   setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 1300);
   setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 2800);
+  // v1.7.0：MQTT 通道把「终局状态」再广播两次（对端立刻结算），几秒后关掉连接
+  if(pv.mq){
+    const overMsg = Object.assign({ pid: pv.pid }, finalPayload);
+    try { pv.mq.pub(overMsg); } catch(e){}
+    setTimeout(() => { try { if(pv.mq) pv.mq.pub(overMsg); } catch(e){} }, 500);
+    setTimeout(() => { try { if(pv.mq) pv.mq.close(); } catch(e){} }, 4000);
+  }
   const code = pv.code, myPid = pv.pid, isHost = pv.isHost, allPids = pv.players.map(x => x.pid);
   setTimeout(() => {
     pvpDel(pvpStateKey(code, myPid));
@@ -3662,6 +3937,7 @@ function pvpEnd(win, reason){
 function pvpLeave(){
   pvpStopLobby(true);
   const pv = G.pvp;
+  if(pv && pv.mq){ try { pv.mq.close(); } catch(e){} }
   G.pvp = null;
   if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; }
   pvpBusyW = false; pvpBusyR = false; pvpLobbyBusy = false;
@@ -3694,11 +3970,12 @@ function updatePvpBar(){
   const alliesTxt = pv.allyList.length ? (' ｜ 队友：' + pv.allyList.map(a => pvpPlayerTxt(pv, a)).join(' · ')) : '';
   if(pv.ended){ el.textContent = pv.result === 'win' ? '🏆 你赢了！' : '💀 你输了'; return; }
   if(pv.died){ el.textContent = '💀 你已阵亡 · 观战中' + alliesTxt + ' ｜ 敌方：' + enemiesTxt; return; }
+  const netTxt = (pv.mq && pv.mq.ready) ? ' ｜ ⚡实时' : ' ｜ 🐢兜底';
   if(pv.phase === 'farm'){
     const left = Math.max(0, PVP_FARM - (Date.now() - pv.startAt) / 1000);
-    el.textContent = '🌱 发育 ' + fmtTime(left) + ' 后开战 ｜ 敌方：' + enemiesTxt + alliesTxt;
+    el.textContent = '🌱 发育 ' + fmtTime(left) + ' 后开战' + netTxt + ' ｜ 敌方：' + enemiesTxt + alliesTxt;
   } else {
-    el.textContent = '⚔️ 决战中！敌方：' + enemiesTxt + alliesTxt + ' ｜ 已造成 ' + totalDealt + ' 伤害';
+    el.textContent = '⚔️ 决战中！' + netTxt + ' ｜ 敌方：' + enemiesTxt + alliesTxt + ' ｜ 已造成 ' + totalDealt + ' 伤害';
   }
 }
 

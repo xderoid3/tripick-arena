@@ -312,7 +312,7 @@ body[data-screen="game"] #hud{display:block}
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.6.1 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
+    <div class="ver">v1.6.2 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
   </div>
 </div>
 
@@ -1623,10 +1623,18 @@ function updateEnemies(dt){
     if(e.flash > 0) e.flash -= dt;
     // 联机对手幽灵：位置跟随网络快照，不吃怪物 AI / 不接触伤害；累计受到的伤害上报给对手
     if(e.isGhost){
-      const st = G.pvp && G.pvp.states[e.ownerPid];
+      const pvg = G.pvp, st = pvg && pvg.states[e.ownerPid];
       if(st && typeof st.x === 'number'){
-        const k = Math.min(1, dt * 9);
-        e.x += (st.x - e.x) * k; e.y += (st.y - e.y) * k;
+        let gx = st.x, gy = st.y;
+        // v1.6.2：两次快照之间按速度外推（最多 0.5 秒），让幽灵走位连续、不再一跳一跳
+        const v = pvg.vel && pvg.vel[e.ownerPid];
+        if(v && pvg.phase === 'fight'){
+          const ex = Math.min(0.5, Math.max(0, (Date.now() - (+st.ts || Date.now())) / 1000));
+          gx = clamp(gx + v.vx * ex, 20, WORLD_W - 20);
+          gy = clamp(gy + v.vy * ex, 20, WORLD_H - 20);
+        }
+        const k = Math.min(1, dt * 12);
+        e.x += (gx - e.x) * k; e.y += (gy - e.y) * k;
       }
       if(e.poison){ e.poison.t -= dt; e.hp -= e.poison.dps * dt; if(e.poison.t <= 0) e.poison = null; }
       if(e.hp < 1e9){
@@ -3097,7 +3105,7 @@ function doChatSend(){
 }
 
 /* =====================================================================
- *  联机对抗（PVP v1.6.1）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
+ *  联机对抗（PVP v1.6.2）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
  *  数据键（kvdb.io 同一个桶）：
  *   - pvp_room_<CODE>           房间：{ code, mode:'1v1'|'2v2', ts, status, startAt, players:[{pid,nick,team}], host, guest }
  *   - pvp_room_<CODE>_<pid>     玩家状态：{ x,y,hp,mx,lv,n,alive,d:{对手pid:累计伤害},ph,ts }（各写各的键，互不覆盖）
@@ -3107,7 +3115,9 @@ function doChatSend(){
  *        → 一队全部倒下或一队对手全部倒下 → 团队胜负
  * ===================================================================== */
 const PVP_FARM = 120;               // 发育时间（秒），结束进入决战
-const PVP_POLL = 1300;              // 对局状态同步间隔（毫秒，v1.6.1 起放宽以省 kvdb 1000 次/小时额度）
+const PVP_POLL = 1300;              // （旧值，保留兼容）
+const PVP_POLL_FARM = 2600;         // 发育期：自己状态每 2.6 秒写一次（互不干扰，省 kvdb 额度）
+const PVP_POLL_FIGHT = 420;         // 决战期：状态同步间隔（毫秒），要能走位躲攻击
 const PVP_MM_POLL = 2000;           // 匹配轮询间隔（毫秒）
 let pvpBackoffUntil = 0;            // 遇到 429 限流时的全局退避截止时间
 const PVP_MM_SIZE = 4;              // 2v2 需要的人数
@@ -3398,7 +3408,7 @@ function startPvpMatch(room){
     code: room.code, mode, pid, myNick: me.nick, myTeam: me.team, isHost: players[0].pid === pid,
     players, oppList: opps, allyList: allies, oppNick: opps.map(o => o.nick).join('、') || '对手',
     phase: 'farm', startAt: +room.startAt || (Date.now() + 4000), ended: false, died: false, result: null,
-    states: {}, lastTs: {}, lastSeen: {}, incoming: {}, dealtMap: {}, ghosts: [],
+    states: {}, lastTs: {}, lastSeen: {}, incoming: {}, dealtMap: {}, ghosts: [], vel: {},
     lastWrite: 0, lastRead: 0
   };
   const now0 = Date.now();
@@ -3430,8 +3440,12 @@ function pvpNetTick(){
   if(pv.phase === 'farm' && !pv.died && (Date.now() - pv.startAt) / 1000 >= PVP_FARM) enterFight();
   const now = Date.now();
 
+  const isFight = pv.phase === 'fight';
+  const writeGap = isFight ? PVP_POLL_FIGHT * 2 : PVP_POLL_FARM;
+  const readGap  = isFight ? PVP_POLL_FIGHT : PVP_POLL_FARM;
+
   // ---- 写：上传自己的状态（独立节流，不等读回来）----
-  if(!pvpBusyW && now - pv.lastWrite >= PVP_POLL){
+  if(!pvpBusyW && now - pv.lastWrite >= writeGap){
     pvpBusyW = true; pv.lastWrite = now;
     const p = G.player;
     const d = {};
@@ -3443,14 +3457,18 @@ function pvpNetTick(){
     pvpPutJSON(pvpStateKey(pv.code, pv.pid), mine).catch(() => null).then(() => { pvpBusyW = false; });
   }
 
-  // ---- 读：并行拉所有其他玩家（对手 + 队友）的状态（独立节流）----
-  if(!pvpBusyR && now - pv.lastRead >= PVP_POLL){
+  // ---- 读：并行拉其他玩家状态（独立节流）----
+  //  v1.6.2：决战期每 420ms 读一次对手（走位需要实时位置）；队友状态每 6 次读一次；发育期/观战期每 4 次读一次全员省额度
+  if(!pvpBusyR && now - pv.lastRead >= readGap){
     pvpBusyR = true; pv.lastRead = now;
-    let others = pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid);
-    // v1.6.1 省额度：发育期/观战期没必要高频读对手，每 5 个节流周期（约 6.5 秒）读一次全员；决战期每周期都读
-    if(pv.phase !== 'fight' || G.mode === 'spectate'){
-      pv.rdTick = (pv.rdTick || 0) + 1;
-      if(pv.rdTick % 5 !== 1) others = [];
+    pv.rdTick = (pv.rdTick || 0) + 1;
+    let others;
+    if(isFight && G.mode !== 'spectate'){
+      const oppIds = pv.oppList.map(x => x.pid);
+      const allyIds = pv.allyList.map(x => x.pid);
+      others = oppIds.concat(pv.rdTick % 6 === 0 ? allyIds : []);
+    } else {
+      others = (pv.rdTick % 4 === 0) ? pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid) : [];
     }
     Promise.all(others.map(op => pvpGetJSON(pvpStateKey(pv.code, op)).then(st => ({ op, st })).catch(() => ({ op, st: null }))))
       .then(list => {
@@ -3460,6 +3478,18 @@ function pvpNetTick(){
         for(let i = 0; i < list.length; i++){
           const op = list[i].op, st = list[i].st;
           if(st && +st.ts){
+            const prev = pv.states[op];
+            if(prev && +prev.ts && +st.ts > +prev.ts && typeof prev.x === 'number' && typeof st.x === 'number'){
+              const dtv = Math.min(1.2, (+st.ts - +prev.ts) / 1000);
+              if(dtv > 0.05){
+                let vx = (st.x - prev.x) / dtv, vy = (st.y - prev.y) / dtv;
+                const sp = Math.hypot(vx, vy), CAP = 560;
+                if(sp > CAP){ vx = vx / sp * CAP; vy = vy / sp * CAP; }
+                pv.vel[op] = { vx, vy };
+              }
+            } else {
+              pv.vel[op] = { vx: 0, vy: 0 };
+            }
             pv.states[op] = st;
             if(pv.lastTs[op] !== +st.ts){ pv.lastTs[op] = +st.ts; pv.lastSeen[op] = tnow; }   // 对手/队友状态有更新才算“在线”
           }

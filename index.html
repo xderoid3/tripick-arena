@@ -256,6 +256,24 @@ body[data-screen="game"] #hud{display:block}
 .chat-input{flex:1 1 auto}
 .chat-send{flex:0 0 auto;padding:11px 18px;font-size:14px}
 @media (max-width:640px){ .chat-list{max-height:36vh} }
+
+/* ================= 联机对抗（PVP） ================= */
+.btn.pvpbig{margin-top:0;font-size:16px;padding:13px 32px;background:linear-gradient(135deg,#be123c,#e11d48 45%,#f97316);color:#fff;box-shadow:0 10px 30px -10px rgba(244,63,94,.75);letter-spacing:.05em}
+.pvp-body{display:flex;flex-direction:column;gap:12px}
+.pvp-rule{font-size:12.5px;line-height:1.7;color:#cbd5e1;background:rgba(15,23,42,.62);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px 13px}
+.pvp-rule b{color:#fca5a5}
+.pvp-nick-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#a5b4fc}
+.pvp-nick-row input{flex:1 1 auto}
+.pvp-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pvp-actions .btn{padding:11px 18px;font-size:14px}
+.pvp-or{font-size:12px;color:#64748b}
+.pvp-code{flex:0 0 116px;text-align:center;letter-spacing:.3em;text-transform:uppercase;font-weight:900}
+.pvp-status{font-size:13px;color:#fca5a5;min-height:18px;font-weight:700}
+.pvp-wait{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0}
+.pvp-codewrap{display:flex;align-items:center;gap:10px;font-size:13px;color:#94a3b8}
+.pvp-codewrap b{font-size:28px;letter-spacing:.3em;color:#fde047;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(253,224,71,.5)}
+.pvp-waittxt{font-size:14px;font-weight:800;color:#c7d2fe;text-align:center;line-height:1.6}
+#pvpBar{font-size:11px;font-weight:800;color:#fecdd3;letter-spacing:.04em;margin-top:3px;display:none;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 </style>
 </head>
 <body data-screen="home">
@@ -264,7 +282,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="home">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="home-inner">
-    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 神话「时缓」时停领域</div>
+    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 联机对抗</div>
     <h1 class="logo">三选一</h1>
     <div class="logo-sub">牌 斗 场</div>
     <div class="mentions">
@@ -279,13 +297,14 @@ body[data-screen="game"] #hud{display:block}
       <div><b id="stWins">0 次</b><span>通关次数</span></div>
     </div>
     <button id="startBtn" class="btn primary big">⚔️ 开始游戏</button>
+    <button id="pvpBtn" class="btn pvpbig">🔴 联机对抗（2 分钟发育 → 决斗）</button>
     <div class="home-links">
       <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">107</em></button>
       <button id="rankBtn" class="btn ghost">🏆 排行榜</button>
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.4.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌（含神话·时缓）· 全服排行榜 · 全服聊天</div>
+    <div class="ver">v1.5.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 联机对抗</div>
   </div>
 </div>
 
@@ -302,6 +321,7 @@ body[data-screen="game"] #hud{display:block}
   <div class="hud-tc">
     <div id="hTime">00:00</div>
     <div id="hWave">第 1 波</div>
+    <div id="pvpBar"></div>
   </div>
   <div class="hud-tr"><button id="chatBtn" class="iconbtn chat-hud-btn" aria-label="全服聊天">💬<span id="chatRem">50</span></button><button id="pauseBtn" class="iconbtn" aria-label="暂停">⏸</button></div>
   <div id="hKills">☠️ 0</div>
@@ -384,6 +404,7 @@ body[data-screen="game"] #hud{display:block}
       <li>🃏 <b>卡牌：</b>共 107 张（普通 46 / 稀有 28 / 史诗 16 / 传说 10 / <b style="color:#ff4d8d">神话 7</b>），同一张可以叠层，效果越滚越强。已拥有的卡后续出现权重更高，方便把核心卡叠满。</li>
       <li>🌈 <b>神话稀有度：</b>比传说更稀有、卡框带粉色流光呼吸——万剑朝宗、时空主宰、不朽金身、湮灭奇点、战争之神、创世神格、时缓，抽到基本等于起飞。</li>
       <li>⏱️ <b>时缓（神话·特殊卡 · 抽到概率 2%）：</b>不进普通卡池，三选一每张卡位只有 2% 概率变成它。效果：每 10 秒触发一次、持续 4 秒时停领域——<b>进入范围的僵尸全部暂停</b>（不走动、不攻击，连箭矢都停在半空）；时缓期间你的<b>攻击范围收缩为时停范围</b>（220 像素，随范围扩张卡增加），<b>子弹发射间隔变为 0.01 秒</b>，对着圈内靶子疯狂倾泻；结束后冷却 10 秒再来一轮。</li>
+      <li>🔴 <b>联机对抗（1v1）：</b>主页点「联机对抗」→ 创建房间，把 4 位房间码发给朋友，朋友输入房间码加入，双方自动开局。前 <b>2 分钟发育</b>：各自打怪、升级、三选一叠卡（联机对局不出 BOSS、互不干扰）；<b>2 分钟一到立刻决战</b>：场上小怪清空，对手出现在你的世界里和你互相攻击——你所有的子弹、飞剑、时缓、黑洞、陨石、射线都能打到对手，先用技能把对方血量打空的一方获胜。倒下即败（凤凰涅槃和护盾照样能救命）。</li>
       <li>💬 <b>全服聊天：</b>游戏里右上角点 💬（主页也有入口），全服玩家共用一个公屏。每天全网合计只能发 50 条，剩余次数所有人可见；次日 00:00 自动清空并删除昨日服务器消息；单条 ≤ 22 字、6 秒冷却，违规词/链接会被拦截。</li>
       <li>🎯 <b>新机制：</b>暴击（金色数字）、穿透、击退、冻缓、灼烧、闪避、减伤、技能冷却缩减、范围扩张；以及 7 个新主动技能：剧毒沼泽、地刺、湮灭射线、圣光裁决、霜冻领域、黑洞、雷神之怒，还有能免死一次的「凤凰涅槃」。</li>
       <li>🗡️ <b>飞剑（金色传说 · 最高 4 星）：</b>每升 1 星，身边多 1 把飞剑环绕并自动斩击附近敌人；飞剑攻击有 5% 触发「元素剑」——金木水火土五行同时爆发（锐金剑雨 / 玄水冻结 / 青木定身中毒 / 炎爆灼地 / 地裂震退）。</li>
@@ -406,6 +427,45 @@ body[data-screen="game"] #hud{display:block}
       </div>
     </div>
     <div id="rankBody" class="rank-body">正在连接排行榜服务器…</div>
+  </div>
+</div>
+
+<!-- ================= 弹窗：联机对抗大厅 ================= -->
+<div id="pvpModal" class="modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title">🔴 联机对抗<small>2 分钟发育 → 决斗</small></div>
+      <div class="sheet-acts"><button id="pvpClose" class="closebtn">关闭</button></div>
+    </div>
+    <div class="pvp-body">
+      <div class="pvp-rule">⚔️ <b>玩法：</b>两人同时开局，各自打怪升级、三选一叠卡；<b>2 分钟发育时间</b>结束后立刻进入<b>决战</b>——双方互相攻击，先倒下的一方输。你的子弹、飞剑、时缓、黑洞、陨石……全部卡牌技能在决战里都能打到对手！<br>创建房间 → 把 4 位房间码发给朋友 → 朋友输入房间码加入，双方自动开局。</div>
+      <div class="pvp-nick-row"><span>昵称</span><input id="pvpNick" class="nameinput" maxlength="8" placeholder="最多 8 字（和排行榜共用）" autocomplete="off"></div>
+      <div id="pvpActions" class="pvp-actions">
+        <button id="pvpCreate" class="btn primary">🏠 创建房间</button>
+        <span class="pvp-or">或</span>
+        <input id="pvpCodeInput" class="nameinput pvp-code" maxlength="4" placeholder="房间码" autocomplete="off">
+        <button id="pvpJoin" class="btn ghost">➡️ 加入房间</button>
+      </div>
+      <div id="pvpStatus" class="pvp-status"></div>
+      <div id="pvpWait" class="pvp-wait" style="display:none">
+        <div class="pvp-codewrap"><span>房间码</span><b id="pvpCodeShow">----</b><button id="pvpCopy" class="closebtn">复制</button></div>
+        <div id="pvpWaitTxt" class="pvp-waittxt">等待对手加入…把房间码发给朋友</div>
+        <button id="pvpCancel" class="btn ghost small">取消 / 解散房间</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 弹层：联机对抗结算 ================= -->
+<div id="pvpResult" class="overlay">
+  <div class="panel">
+    <h2 class="ptitle" id="pvpResTitle">🏆 决斗胜利！</h2>
+    <p class="psub" id="pvpResSub"></p>
+    <div class="res-stats" id="pvpResStats"></div>
+    <div class="pbtns">
+      <button id="pvpAgain" class="btn primary">⚔️ 返回大厅再来一局</button>
+      <button id="pvpHome" class="btn ghost">🏠 返回主页</button>
+    </div>
   </div>
 </div>
 
@@ -619,7 +679,8 @@ const G = {
   slashes: [], fiveBursts: [], beams: [], holes: [],
   warnings: [], lights: [], rings: [], particles: [], texts: [],
   spawnTimer: 0, nextId: 1, shake: 0, moveMag: 0,
-  stats: { maxTime: 0, wins: 0, bestLevel: 1, bestKills: 0 }
+  stats: { maxTime: 0, wins: 0, bestLevel: 1, bestKills: 0 },
+  pvp: null, pvpTimer: null
 };
 let S = {};
 let chainDepth = 0;
@@ -1258,8 +1319,11 @@ function hideAllOverlays(){
   resultOverlay.classList.remove('show');
   codexModal.classList.remove('show');
   helpModal.classList.remove('show');
+  $('pvpModal').classList.remove('show');
+  $('pvpResult').classList.remove('show');
 }
 function startGame(){
+  if(G.pvp) pvpLeave();
   hideAllOverlays();
   resetRun();
   G.mode = 'playing';
@@ -1278,6 +1342,7 @@ function startGame(){
   toast('⚔️ 活下去！击杀怪物升级，三选一强化自己');
 }
 function goHome(){
+  pvpLeave();
   G.mode = 'home';
   document.body.dataset.screen = 'home';
   hideAllOverlays();
@@ -1298,6 +1363,8 @@ function resumeGame(){
 }
 function gameOver(win){
   if(G.mode === 'over' || G.mode === 'home') return;
+  // 联机对抗中倒下 = 决斗落败（不弹单机结算）
+  if(G.pvp && !G.pvp.ended){ pvpEnd(false, ''); return; }
   G.mode = 'over';
   G.lastWin = win;
   resetInput();
@@ -1365,6 +1432,7 @@ function pickEnemyType(t){
 }
 
 function updateSpawn(dt){
+  if(G.pvp && G.pvp.phase !== 'farm') return;   // 联机决战阶段不再刷怪
   G.spawnTimer -= dt;
   if(G.spawnTimer > 0) return;
   const t = G.t;
@@ -1532,6 +1600,18 @@ function updateEnemies(dt){
     if(e.dead) continue;
     e.tsHold = false;
     if(e.flash > 0) e.flash -= dt;
+    // 联机对手幽灵：位置跟随网络快照，不吃怪物 AI / 不接触伤害；累计受到的伤害上报给对手
+    if(e.isGhost){
+      const opp = G.pvp && G.pvp.opp;
+      if(opp && typeof opp.x === 'number'){
+        const k = Math.min(1, dt * 9);
+        e.x += (opp.x - e.x) * k; e.y += (opp.y - e.y) * k;
+      }
+      if(e.poison){ e.poison.t -= dt; e.hp -= e.poison.dps * dt; if(e.poison.t <= 0) e.poison = null; }
+      if(e.hp < 1e9){ if(G.pvp) G.pvp.dealt += (1e9 - e.hp); e.hp = 1e9; }
+      e.wob += dt * 6;
+      continue;
+    }
     // 时缓领域：进入范围的僵尸被完全暂停（不走动、不攻击，引信/蓄力/冲刺/射击计时全停）
     if(tsOn){
       const rr = tsR + e.r;
@@ -1619,7 +1699,7 @@ function updateEnemies(dt){
       for(let j = i + 1; j < n; j++){
         const b = es[j];
         if(b.dead) continue;
-        if(a.tsHold || b.tsHold) continue;   // 被时停的僵尸不被挤动
+        if(a.tsHold || b.tsHold || a.isGhost || b.isGhost) continue;   // 被时停的僵尸/联机幽灵不被挤动
         const dx = b.x - a.x, dy = b.y - a.y;
         const min = a.r + b.r;
         const d2v = dx * dx + dy * dy;
@@ -2055,8 +2135,13 @@ function update(dt){
   G.t += dt;
   const p = G.player;
 
-  // 波次提示 & BOSS
-  if(!G.bossSpawned){
+  // 联机对抗：2 分钟发育时间到 → 进入决战（按真实时间算，不依赖网络回调）
+  if(G.pvp && !G.pvp.ended && G.pvp.phase === 'farm' && (Date.now() - G.pvp.startAt) / 1000 >= PVP_FARM){
+    enterFight();
+  }
+
+  // 波次提示 & BOSS（联机对局不刷 BOSS）
+  if(!G.bossSpawned && !G.pvp){
     const wave = Math.min(3, 1 + Math.floor(G.t / WAVE_LEN));
     if(wave > G.wave){ G.wave = wave; toast('🌊 第 ' + wave + ' 波来袭！'); }
     if(G.t >= BOSS_TIME) spawnBoss();
@@ -2208,6 +2293,7 @@ function render(){
   for(let i = 0; i < G.enemies.length; i++){
     const e = G.enemies[i];
     if(e.dead) continue;
+    if(e.isGhost){ drawGhostPvp(e); continue; }
     drawEnemy(e);
     if(e.tsHold){
       // 被时缓暂停的僵尸：虚线时钟环 + ⏸ 标记
@@ -2477,6 +2563,31 @@ function drawPlayer(p){
   ctx.globalAlpha = 1;
 }
 
+// 联机对手幽灵（红色玩家替身）：位置/血量来自对端状态快照
+function drawGhostPvp(e){
+  const pv = G.pvp, opp = pv && pv.opp;
+  const bob = Math.sin(e.wob) * 1.4;
+  const gg = ctx.createRadialGradient(e.x, e.y, 2, e.x, e.y, 36);
+  gg.addColorStop(0, 'rgba(244,63,94,.55)'); gg.addColorStop(1, 'rgba(244,63,94,0)');
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(e.x, e.y, 36, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.35)';
+  ctx.beginPath(); ctx.ellipse(e.x, e.y + e.r * 0.85, e.r * 0.9, e.r * 0.34, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(e.x, e.y + e.r * 0.7, e.r * 0.78, 0, TAU); ctx.fill();
+  ctx.fillStyle = e.flash > 0 ? '#ffffff' : '#f43f5e';
+  ctx.beginPath(); ctx.arc(e.x, e.y + bob * 0.4, e.r, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fff1f2';
+  ctx.beginPath(); ctx.arc(e.x - 5, e.y - 3 + bob * 0.4, 3.4, 0, TAU); ctx.arc(e.x + 5, e.y - 3 + bob * 0.4, 3.4, 0, TAU); ctx.fill();
+  // 名字 + 血条
+  const hp = opp ? Math.max(0, +opp.hp || 0) : 0, mx = opp ? Math.max(1, +opp.mx || 1) : 1;
+  ctx.font = 'bold 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fecdd3';
+  ctx.fillText('⚔ ' + ((opp && opp.n) || (pv && pv.oppNick) || '对手'), e.x, e.y - e.r - 27);
+  const bw = 58, bh = 6, bx = e.x - bw / 2, by = e.y - e.r - 19;
+  ctx.fillStyle = 'rgba(2,6,23,.82)'; ctx.fillRect(bx, by, bw, bh);
+  ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx + 1, by + 1, (bw - 2) * clamp(hp / mx, 0, 1), bh - 2);
+}
+
 function drawEnemy(e){
   const bob = Math.sin(e.wob) * 1.6;
   // 阴影
@@ -2675,7 +2786,8 @@ function updateHUD(){
   hXpFill.style.width = (clamp(p.xp / p.xpNext, 0, 1) * 100).toFixed(1) + '%';
   hXpText.textContent = Math.floor(p.xp) + ' / ' + p.xpNext;
   hTime.textContent = fmtTime(G.t);
-  hWave.textContent = (G.boss && !G.boss.dead) ? '👹 BOSS 战' : ('第 ' + G.wave + ' 波');
+  hWave.textContent = (G.pvp && !G.pvp.ended) ? (G.pvp.phase === 'farm' ? '🌱 发育阶段' : '⚔️ 决战') : ((G.boss && !G.boss.dead) ? '👹 BOSS 战' : ('第 ' + G.wave + ' 波'));
+  updatePvpBar();
   hKills.textContent = '☠️ ' + G.kills;
   if(G.boss && !G.boss.dead){
     bossBar.classList.add('show');
@@ -2959,6 +3071,338 @@ function doChatSend(){
   });
 }
 
+/* =====================================================================
+ *  联机对抗（PVP）：2 分钟发育 → 决战（复用 kvdb.io 桶做房间/状态同步）
+ *  - 房间号 4 位：pvp_room_<CODE>          存房间信息 { host, guest, status, startAt, ts }
+ *  - 各自状态：  pvp_room_<CODE>_<设备id>   存 { x,y,hp,mx,lv,n,alive,d(累计对对手伤害),ph,ts }
+ *  - 每 ~450ms 一次：读对手状态 + 写自己状态（各写各的键，不互相覆盖）
+ *  - 发育阶段（0~120s）：各打各的怪、正常三选一，互不干扰
+ *  - 决战阶段（120s 起）：清掉 PvE 怪，对手以「幽灵敌人」出现在自己的世界里，
+ *    自己的所有子弹/飞剑/技能都按普通敌人逻辑打它；伤害按帧汇总进 d 上报，
+ *    对手读到 d 的增量后在自己本地结算受伤（护盾/闪避/减伤/凤凰照样生效）
+ * ===================================================================== */
+const PVP_FARM = 120;               // 发育时间（秒），结束进入决战
+const PVP_POLL = 450;               // 同步间隔（毫秒）
+let pvpLobby = null;                // { code, role:'host'|'guest', nick, room, timer }
+let pvpBusyW = false, pvpBusyR = false, pvpLobbyBusy = false;
+
+function pvpRoomKey(code){ return 'pvp_room_' + code; }
+function pvpStateKey(code, pid){ return 'pvp_room_' + code + '_' + pid; }
+function pvpFetch(url, opts, ms){
+  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const tm = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) {} }, ms || 6000) : null;
+  const o = Object.assign({}, opts || {});
+  if(ctl) o.signal = ctl.signal;
+  return fetch(url, o).then(r => { if(tm) clearTimeout(tm); return r; }, e => { if(tm) clearTimeout(tm); throw e; });
+}
+function pvpGetJSON(key){
+  return pvpFetch(SERVER.api + '/' + key + '?t=' + Date.now(), { cache: 'no-store' }, 6000).then(r => {
+    if(r.status === 404) return null;
+    if(!r.ok) throw new Error('http ' + r.status);
+    return r.text().then(t => { try { return JSON.parse(t); } catch (e) { return null; } });
+  });
+}
+function pvpPutJSON(key, obj){
+  return pvpFetch(SERVER.api + '/' + key, { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(obj) }, 6000)
+    .then(r => { if(!r.ok) throw new Error('http ' + r.status); return true; });
+}
+function pvpDel(key){ return pvpFetch(SERVER.api + '/' + key, { method: 'DELETE' }, 6000).catch(() => null); }
+function pvpGenCode(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for(let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function pvpSetStatus(txt){ const el = $('pvpStatus'); if(el) el.textContent = txt || ''; }
+function pvpNickVal(){
+  const el = $('pvpNick');
+  let n = CHAT.cleanText(el ? el.value : '').slice(0, 8) || '无名剑客';
+  if(CHAT.hasBanned(n)) n = '无名剑客';
+  try { localStorage.setItem('tp_name', n); } catch (e) {}
+  return n;
+}
+function showPvpWait(txt){
+  $('pvpActions').style.display = 'none';
+  $('pvpWait').style.display = '';
+  $('pvpCodeShow').textContent = pvpLobby.code;
+  $('pvpWaitTxt').textContent = txt;
+  pvpSetStatus('');
+}
+function openPvpModal(){
+  $('pvpModal').classList.add('show');
+  const nickEl = $('pvpNick');
+  if(nickEl && !nickEl.value){ try { nickEl.value = localStorage.getItem('tp_name') || ''; } catch (e) {} }
+  if(!pvpLobby){
+    $('pvpActions').style.display = '';
+    $('pvpWait').style.display = 'none';
+    pvpSetStatus('');
+  }
+}
+function closePvpModal(){
+  $('pvpModal').classList.remove('show');
+  pvpStopLobby(true);
+}
+function pvpStopLobby(leave){
+  const L = pvpLobby;
+  if(!L) return;
+  if(L.timer){ clearInterval(L.timer); L.timer = null; }
+  pvpLobby = null;
+  if(leave){
+    const myPid = getUid();
+    pvpGetJSON(pvpRoomKey(L.code)).then(room => {
+      if(!room) return;
+      if(L.role === 'host') pvpDel(pvpRoomKey(L.code));
+      else if(room.guest && room.guest.pid === myPid){
+        room.guest = null; room.status = 'wait'; room.startAt = 0; room.ts = Date.now();
+        pvpPutJSON(pvpRoomKey(L.code), room).catch(() => null);
+      }
+    }).catch(() => null);
+  }
+}
+function pvpCreate(){
+  if(pvpLobby) return;
+  const nick = pvpNickVal(), pid = getUid();
+  pvpSetStatus('正在创建房间…');
+  const code = pvpGenCode();
+  const room = { code, ts: Date.now(), status: 'wait', host: { pid, nick }, guest: null, startAt: 0 };
+  pvpPutJSON(pvpRoomKey(code), room).then(() => {
+    pvpLobby = { code, role: 'host', nick, room };
+    showPvpWait('等待对手加入…把房间码发给朋友');
+    pvpLobbyStart();
+  }).catch(() => pvpSetStatus('❌ 连不上服务器，稍后再试'));
+}
+function pvpJoin(){
+  if(pvpLobby) return;
+  const nick = pvpNickVal(), pid = getUid();
+  const code = (($('pvpCodeInput').value || '').trim().toUpperCase());
+  if(code.length !== 4){ pvpSetStatus('请输入 4 位房间码'); return; }
+  pvpSetStatus('正在加入房间…');
+  pvpGetJSON(pvpRoomKey(code)).then(room => {
+    const now = Date.now();
+    if(!room || (now - (+room.ts || 0) > 20 * 60 * 1000)){ pvpSetStatus('❌ 房间不存在或已过期，检查房间码'); return; }
+    if(room.host && room.host.pid === pid){ pvpSetStatus('这是你自己创建的房间，把房间码发给朋友来加入'); return; }
+    if(room.status !== 'wait' || room.guest){ pvpSetStatus('❌ 房间已满或已开局'); return; }
+    room.guest = { pid, nick };
+    room.status = 'ready';
+    room.startAt = now + 4000;
+    room.ts = now;
+    return pvpPutJSON(pvpRoomKey(code), room).then(() => {
+      pvpLobby = { code, role: 'guest', nick, room };
+      showPvpWait('已加入房间！对手已就位，马上开战…');
+      pvpLobbyStart();
+    });
+  }).catch(() => pvpSetStatus('❌ 连不上服务器，稍后再试'));
+}
+function pvpLobbyStart(){
+  if(pvpLobby && pvpLobby.timer) clearInterval(pvpLobby.timer);
+  if(pvpLobby) pvpLobby.timer = setInterval(pvpLobbyPoll, 1000);
+  pvpLobbyPoll();
+}
+function pvpLobbyPoll(){
+  const L = pvpLobby;
+  if(!L || pvpLobbyBusy) return;
+  pvpLobbyBusy = true;
+  pvpGetJSON(pvpRoomKey(L.code)).then(room => {
+    pvpLobbyBusy = false;
+    if(!pvpLobby || pvpLobby.code !== L.code) return;
+    if(!room){ pvpSetStatus('房间已被解散'); pvpStopLobby(false); return; }
+    L.room = room;
+    const wtxt = $('pvpWaitTxt');
+    if(L.role === 'host'){
+      if(room.guest && room.status === 'ready' && room.startAt){
+        const wait = Math.ceil((room.startAt - Date.now()) / 1000);
+        wtxt.textContent = '对手「' + room.guest.nick + '」已加入！' + (wait > 0 ? wait + ' 秒后开战…' : '正在进入战场…');
+        if(Date.now() >= room.startAt) startPvpMatch(room);
+      }
+    } else if(room.startAt){
+      const wait = Math.ceil((room.startAt - Date.now()) / 1000);
+      wtxt.textContent = wait > 0 ? ('已就位！' + wait + ' 秒后开战…') : '正在进入战场…';
+      if(Date.now() >= room.startAt) startPvpMatch(room);
+    }
+  }).catch(() => { pvpLobbyBusy = false; });
+}
+function startPvpMatch(room){
+  if(pvpLobby && pvpLobby.timer) clearInterval(pvpLobby.timer);
+  pvpLobby = null;
+  $('pvpModal').classList.remove('show');
+  const pid = getUid();
+  const isHost = !!(room.host && room.host.pid === pid);
+  const opp = isHost ? room.guest : room.host;
+  if(!opp || !opp.pid) return;
+  hideAllOverlays();
+  resetRun();
+  const p = G.player;
+  if(isHost){ p.x = WORLD_W * 0.28; p.y = WORLD_H / 2; } else { p.x = WORLD_W * 0.72; p.y = WORLD_H / 2; }
+  G.pvp = {
+    code: room.code, role: isHost ? 'host' : 'guest', pid,
+    myNick: isHost ? room.host.nick : room.guest.nick, oppPid: opp.pid, oppNick: opp.nick || '对手',
+    phase: 'farm', startAt: +room.startAt || (Date.now() + 4000), ended: false,
+    opp: null, lastSeen: Date.now(), lastOppTs: 0, incoming: 0, dealt: 0, ghost: null, result: null,
+    lastWrite: 0, lastRead: 0
+  };
+  G.mode = 'playing';
+  document.body.dataset.screen = 'game';
+  resetInput(); renderOwned(); updateHUD();
+  const opening = ['slime', 'slime', 'bat', 'ghost'];
+  for(let i = 0; i < opening.length; i++){
+    const e = spawnEnemy(opening[i], true);
+    const a = i / opening.length * TAU + rand(-0.4, 0.4), d = 360;
+    e.x = clamp(p.x + Math.cos(a) * d, 40, WORLD_W - 40);
+    e.y = clamp(p.y + Math.sin(a) * d, 40, WORLD_H - 40);
+  }
+  G.boss = null; G.bossSpawned = true;   // 联机对局不出单机 BOSS
+  if(G.pvpTimer) clearInterval(G.pvpTimer);
+  G.pvpTimer = setInterval(pvpNetTick, 150);
+  pvpBusyW = false; pvpBusyR = false;
+  pvpNetTick();
+  toast('⚔️ 联机对抗开始！2 分钟发育时间，之后决战！', 3.2);
+}
+function pvpNetTick(){
+  const pv = G.pvp;
+  if(!pv || pv.ended){ if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; } return; }
+  if(G.mode !== 'playing' && G.mode !== 'card' && G.mode !== 'paused') return;
+  if(pv.phase === 'farm' && (Date.now() - pv.startAt) / 1000 >= PVP_FARM) enterFight();
+  const now = Date.now();
+
+  // ---- 写：上传自己的状态（独立节流，不等读回来）----
+  if(!pvpBusyW && now - pv.lastWrite >= PVP_POLL){
+    pvpBusyW = true;
+    pv.lastWrite = now;
+    const p = G.player;
+    const mine = {
+      x: Math.round(p.x), y: Math.round(p.y), hp: Math.round(p.hp), mx: p.maxHp, lv: p.level, n: pv.myNick,
+      alive: p.hp > 0 && !pv.ended, d: Math.round(pv.dealt * 10) / 10, ph: pv.phase, ts: now
+    };
+    pvpPutJSON(pvpStateKey(pv.code, pv.pid), mine).catch(() => null).then(() => { pvpBusyW = false; });
+  }
+
+  // ---- 读：拉对手状态（独立节流）----
+  if(!pvpBusyR && now - pv.lastRead >= PVP_POLL){
+    pvpBusyR = true;
+    pv.lastRead = now;
+    pvpGetJSON(pvpStateKey(pv.code, pv.oppPid)).then(opp => {
+      pvpBusyR = false;
+      const pv2 = G.pvp;
+      if(!pv2 || pv2 !== pv || pv2.ended) return;
+      if(opp && +opp.ts){
+        pv.opp = opp;
+        if(pv.lastOppTs !== +opp.ts){ pv.lastOppTs = +opp.ts; pv.lastSeen = Date.now(); }   // 对手状态有更新才算“在线”
+        if(pv.phase === 'fight' && G.mode === 'playing'){
+          if(opp.alive === false || opp.ph === 'over'){ pvpEnd(true, ''); return; }
+          const od = +opp.d || 0;
+          if(od > pv.incoming){
+            const delta = od - pv.incoming;
+            pv.incoming = od;
+            applyPvpDamage(delta);
+          }
+        }
+      }
+      // 决战阶段对手 15 秒没有任何新状态 → 判定掉线，我方获胜
+      if(pv.phase === 'fight' && !pv.ended && Date.now() - pv.lastSeen > 15000){
+        pvpEnd(true, '对手掉线了');
+      }
+    }).catch(() => { pvpBusyR = false; });
+  }
+}
+function applyPvpDamage(delta){
+  const p = G.player;
+  if(!p || G.mode !== 'playing') return;
+  p.iframe = 0;   // 联机伤害按累计差值结算，不受无敌帧影响（护盾/闪避/减伤/凤凰仍生效）
+  hurtPlayer(delta, { pvp: true });
+}
+function enterFight(){
+  const pv = G.pvp;
+  if(!pv || pv.phase !== 'farm' || pv.ended) return;
+  pv.phase = 'fight';
+  // 清场：所有 PvE 怪物消散（不给经验），之后不再刷怪
+  for(let i = 0; i < G.enemies.length; i++){
+    const e = G.enemies[i];
+    if(!e.dead && !e.isGhost){ e.dead = true; burstParticles(e.x, e.y, e.color, 6); }
+  }
+  G.enemies = G.enemies.filter(e => !e.dead);
+  G.ebullets.length = 0; G.warnings.length = 0; G.holes.length = 0; G.zones.length = 0; G.gems.length = 0;
+  G.boss = null; G.bossSpawned = true; G.spawnTimer = 99999;
+  // 对手以「幽灵敌人」加入自己的世界：所有子弹/飞剑/技能都能按正常逻辑打它
+  const g = {
+    id: G.nextId++, isGhost: true, type: 'player', x: WORLD_W / 2, y: WORLD_H / 2, r: 16, hp: 1e9, maxHp: 1e9,
+    spd: 0, dmg: 0, xp: 0, color: '#f43f5e', frozen: 0, flash: 0, wob: 0, dead: false, isBoss: false, elite: false,
+    dash: 0, dashCd: 0, fuse: -1, shootCd: 0, charge: 0, windup: 0, chargeCd: 0, cdx: 0, cdy: 0, root: 0, poison: null, kx: 0, ky: 0, exploded: false
+  };
+  if(pv.opp && typeof pv.opp.x === 'number'){ g.x = pv.opp.x; g.y = pv.opp.y; }
+  G.enemies.push(g);
+  pv.ghost = g;
+  pv.incoming = pv.opp ? (+pv.opp.d || 0) : pv.incoming;
+  G.shake = Math.max(G.shake, 0.45);
+  addRing(G.player.x, G.player.y, '#f472b6', 190, 0.6);
+  toast('⚔️ 发育结束！决战开始——击败「' + pv.oppNick + '」！', 3.2);
+}
+function pvpEnd(win, reason){
+  const pv = G.pvp;
+  if(!pv || pv.ended) return;
+  if(G.mode === 'home'){ pvpLeave(); return; }
+  pv.ended = true; pv.phase = 'over'; pv.result = win ? 'win' : 'lose';
+  if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; }
+  G.mode = 'over';
+  resetInput();
+  const p = G.player;
+  // 最后一帧状态：告诉对手输赢（重复写 3 次，盖过可能还在路上的旧状态，避免对手读不到结果）
+  const finalKey = pvpStateKey(pv.code, pv.pid);
+  const finalPayload = {
+    x: Math.round(p.x), y: Math.round(p.y), hp: win ? Math.round(p.hp) : 0, mx: p.maxHp, lv: p.level,
+    n: pv.myNick, alive: !!win, d: Math.round(pv.dealt * 10) / 10, ph: 'over', ts: Date.now()
+  };
+  pvpPutJSON(finalKey, finalPayload).catch(() => null);
+  setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 1300);
+  setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 2800);
+  const code = pv.code, myPid = pv.pid, oppPid = pv.oppPid, role = pv.role;
+  setTimeout(() => {
+    pvpDel(pvpStateKey(code, myPid));
+    if(role === 'host'){ pvpDel(pvpRoomKey(code)); pvpDel(pvpStateKey(code, oppPid)); }
+  }, 12000);
+  const title = $('pvpResTitle'), sub = $('pvpResSub'), stats = $('pvpResStats');
+  title.textContent = win ? '🏆 决斗胜利！' : '💀 决斗落败';
+  title.className = 'ptitle ' + (win ? 'win' : 'lose');
+  sub.textContent = win
+    ? ('你击败了「' + pv.oppNick + '」' + (reason ? '（' + reason + '）' : '') + '！')
+    : ('被「' + pv.oppNick + '」击败了，下次叠卡再强一点！');
+  stats.innerHTML =
+    '<div><b>' + fmtTime(G.t) + '</b><span>对局时间</span></div>' +
+    '<div><b>Lv.' + p.level + '</b><span>你的等级</span></div>' +
+    '<div><b>' + Math.round(pv.dealt) + '</b><span>造成伤害</span></div>' +
+    '<div><b>' + Object.keys(G.cards).length + '</b><span>卡牌种类</span></div>';
+  $('pvpResult').classList.add('show');
+  updateHomeStats();
+}
+function pvpLeave(){
+  pvpStopLobby(true);
+  const pv = G.pvp;
+  G.pvp = null;
+  if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; }
+  pvpBusyW = false; pvpBusyR = false; pvpLobbyBusy = false;
+  const el = $('pvpBar'); if(el) el.style.display = 'none';
+  if(pv && !pv.ended){
+    pvpDel(pvpStateKey(pv.code, pv.pid));
+    if(pv.role === 'host') pvpDel(pvpRoomKey(pv.code));
+  }
+}
+function updatePvpBar(){
+  const el = $('pvpBar');
+  if(!el) return;
+  const pv = G.pvp;
+  if(!pv || document.body.dataset.screen !== 'game'){ el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  const o = pv.opp;
+  const oppTxt = pv.oppNick + ' ' + (o ? ('Lv.' + (o.lv || 1) + ' ❤' + Math.max(0, Math.round(+o.hp || 0)) + '/' + Math.round(+o.mx || 0)) : '连接中…');
+  if(pv.phase === 'farm'){
+    const left = Math.max(0, PVP_FARM - (Date.now() - pv.startAt) / 1000);
+    el.textContent = '🌱 发育阶段 ' + fmtTime(left) + ' 后开战 · 对手：' + oppTxt;
+  } else if(pv.phase === 'fight'){
+    el.textContent = '⚔️ 决战中！对手：' + oppTxt + ' · 已造成 ' + Math.round(pv.dealt) + ' 伤害';
+  } else {
+    el.textContent = pv.result === 'win' ? '🏆 你赢了！' : '💀 你输了';
+  }
+}
+
 let rankLoading = false;
 function escHTML(v){
   return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3126,6 +3570,23 @@ chatInput.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ e.preventDefault(); closeChat(); }
 });
 chatModal.addEventListener('click', e => { if(e.target === chatModal) closeChat(); });
+/* 联机对抗事件 */
+$('pvpBtn').addEventListener('click', openPvpModal);
+$('pvpClose').addEventListener('click', closePvpModal);
+$('pvpCreate').addEventListener('click', pvpCreate);
+$('pvpJoin').addEventListener('click', pvpJoin);
+$('pvpCancel').addEventListener('click', () => { pvpStopLobby(true); $('pvpActions').style.display = ''; $('pvpWait').style.display = 'none'; pvpSetStatus('已离开房间'); });
+$('pvpCodeInput').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); });
+$('pvpCodeInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); pvpJoin(); } });
+$('pvpNick').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); pvpCreate(); } });
+$('pvpCopy').addEventListener('click', () => {
+  const code = $('pvpCodeShow').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => toast('📋 房间码 ' + code + ' 已复制')).catch(() => toast('📋 房间码：' + code, 3));
+  else toast('📋 房间码：' + code, 3);
+});
+$('pvpModal').addEventListener('click', e => { if(e.target === $('pvpModal')) closePvpModal(); });
+$('pvpHome').addEventListener('click', goHome);
+$('pvpAgain').addEventListener('click', () => { goHome(); openPvpModal(); });
 
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', () => setTimeout(resize, 120));
@@ -3152,6 +3613,7 @@ window.__dbg = {
   get S(){ return S; },
   startGame, update, render, pickCard, openCardChoice, rollCards, spawnBoss, gameOver,
   spawnEnemy, elementalBurst, LB,
+  pvp: { openPvpModal, pvpCreate, pvpJoin, startPvpMatch, enterFight, pvpEnd, pvpNetTick, pvpLeave, pvpStopLobby, get lobby(){ return pvpLobby; } },
   CHAT, openChat, closeChat, refreshChat, doChatSend, CARDS, CARD_MAP,
   get chatState(){ return chatState; },
   addCard(id, n){

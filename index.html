@@ -312,7 +312,7 @@ body[data-screen="game"] #hud{display:block}
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.6.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
+    <div class="ver">v1.6.1 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
   </div>
 </div>
 
@@ -3097,7 +3097,7 @@ function doChatSend(){
 }
 
 /* =====================================================================
- *  联机对抗（PVP v1.6.0）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
+ *  联机对抗（PVP v1.6.1）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
  *  数据键（kvdb.io 同一个桶）：
  *   - pvp_room_<CODE>           房间：{ code, mode:'1v1'|'2v2', ts, status, startAt, players:[{pid,nick,team}], host, guest }
  *   - pvp_room_<CODE>_<pid>     玩家状态：{ x,y,hp,mx,lv,n,alive,d:{对手pid:累计伤害},ph,ts }（各写各的键，互不覆盖）
@@ -3107,7 +3107,7 @@ function doChatSend(){
  *        → 一队全部倒下或一队对手全部倒下 → 团队胜负
  * ===================================================================== */
 const PVP_FARM = 120;               // 发育时间（秒），结束进入决战
-const PVP_POLL = 450;               // 对局状态同步间隔（毫秒）
+const PVP_POLL = 1300;              // 对局状态同步间隔（毫秒，v1.6.1 起放宽以省 kvdb 1000 次/小时额度）
 const PVP_MM_POLL = 2000;           // 匹配轮询间隔（毫秒）
 let pvpBackoffUntil = 0;            // 遇到 429 限流时的全局退避截止时间
 const PVP_MM_SIZE = 4;              // 2v2 需要的人数
@@ -3446,7 +3446,12 @@ function pvpNetTick(){
   // ---- 读：并行拉所有其他玩家（对手 + 队友）的状态（独立节流）----
   if(!pvpBusyR && now - pv.lastRead >= PVP_POLL){
     pvpBusyR = true; pv.lastRead = now;
-    const others = pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid);
+    let others = pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid);
+    // v1.6.1 省额度：发育期/观战期没必要高频读对手，每 5 个节流周期（约 6.5 秒）读一次全员；决战期每周期都读
+    if(pv.phase !== 'fight' || G.mode === 'spectate'){
+      pv.rdTick = (pv.rdTick || 0) + 1;
+      if(pv.rdTick % 5 !== 1) others = [];
+    }
     Promise.all(others.map(op => pvpGetJSON(pvpStateKey(pv.code, op)).then(st => ({ op, st })).catch(() => ({ op, st: null }))))
       .then(list => {
         pvpBusyR = false;

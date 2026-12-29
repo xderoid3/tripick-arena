@@ -264,7 +264,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="home">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="home-inner">
-    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 106 张卡牌 · 新增神话稀有度</div>
+    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 神话「时缓」时停领域</div>
     <h1 class="logo">三选一</h1>
     <div class="logo-sub">牌 斗 场</div>
     <div class="mentions">
@@ -280,12 +280,12 @@ body[data-screen="game"] #hud{display:block}
     </div>
     <button id="startBtn" class="btn primary big">⚔️ 开始游戏</button>
     <div class="home-links">
-      <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">106</em></button>
+      <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">107</em></button>
       <button id="rankBtn" class="btn ghost">🏆 排行榜</button>
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.3.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 106 张卡牌（含神话）· 全服排行榜 · 全服聊天</div>
+    <div class="ver">v1.4.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌（含神话·时缓）· 全服排行榜 · 全服聊天</div>
   </div>
 </div>
 
@@ -362,7 +362,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="codexModal" class="modal">
   <div class="sheet">
     <div class="sheet-head">
-      <div class="sheet-title">📖 卡牌图鉴<small id="codexTotal">106 张</small></div>
+      <div class="sheet-title">📖 卡牌图鉴<small id="codexTotal">107 张</small></div>
       <button id="codexClose" class="closebtn">关闭</button>
     </div>
     <div id="codexFilter" class="cx-filter"></div>
@@ -381,8 +381,9 @@ body[data-screen="game"] #hud{display:block}
       <li>🕹️ <b>移动：</b>电脑用 WASD / 方向键；手机在屏幕上按住拖动，虚拟摇杆会出现在指尖。</li>
       <li>🎯 <b>攻击：</b>自动瞄准最近的敌人开火，你只管走位和捡经验。</li>
       <li>✨ <b>三选一：</b>击杀怪物掉落经验，升级后游戏暂停，弹出 3 张卡牌任选其一；每局有 1 次重抽机会。</li>
-      <li>🃏 <b>卡牌：</b>共 106 张（普通 46 / 稀有 28 / 史诗 16 / 传说 10 / <b style="color:#ff4d8d">神话 6</b>），同一张可以叠层，效果越滚越强。已拥有的卡后续出现权重更高，方便把核心卡叠满。</li>
-      <li>🌈 <b>神话稀有度（v1.3.0 新增）：</b>比传说更稀有、卡框带粉色流光呼吸——万剑朝宗、时空主宰、不朽金身、湮灭奇点、战争之神、创世神格，抽到基本等于起飞。</li>
+      <li>🃏 <b>卡牌：</b>共 107 张（普通 46 / 稀有 28 / 史诗 16 / 传说 10 / <b style="color:#ff4d8d">神话 7</b>），同一张可以叠层，效果越滚越强。已拥有的卡后续出现权重更高，方便把核心卡叠满。</li>
+      <li>🌈 <b>神话稀有度：</b>比传说更稀有、卡框带粉色流光呼吸——万剑朝宗、时空主宰、不朽金身、湮灭奇点、战争之神、创世神格、时缓，抽到基本等于起飞。</li>
+      <li>⏱️ <b>时缓（神话·特殊卡 · 抽到概率 2%）：</b>不进普通卡池，三选一每张卡位只有 2% 概率变成它。效果：每 10 秒触发一次、持续 4 秒时停领域——<b>进入范围的僵尸全部暂停</b>（不走动、不攻击，连箭矢都停在半空）；时缓期间你的<b>攻击范围收缩为时停范围</b>（220 像素，随范围扩张卡增加），<b>子弹发射间隔变为 0.01 秒</b>，对着圈内靶子疯狂倾泻；结束后冷却 10 秒再来一轮。</li>
       <li>💬 <b>全服聊天：</b>游戏里右上角点 💬（主页也有入口），全服玩家共用一个公屏。每天全网合计只能发 50 条，剩余次数所有人可见；次日 00:00 自动清空并删除昨日服务器消息；单条 ≤ 22 字、6 秒冷却，违规词/链接会被拦截。</li>
       <li>🎯 <b>新机制：</b>暴击（金色数字）、穿透、击退、冻缓、灼烧、闪避、减伤、技能冷却缩减、范围扩张；以及 7 个新主动技能：剧毒沼泽、地刺、湮灭射线、圣光裁决、霜冻领域、黑洞、雷神之怒，还有能免死一次的「凤凰涅槃」。</li>
       <li>🗡️ <b>飞剑（金色传说 · 最高 4 星）：</b>每升 1 星，身边多 1 把飞剑环绕并自动斩击附近敌人；飞剑攻击有 5% 触发「元素剑」——金木水火土五行同时爆发（锐金剑雨 / 玄水冻结 / 青木定身中毒 / 炎爆灼地 / 地裂震退）。</li>
@@ -459,6 +460,7 @@ const WORLD_W = 1600, WORLD_H = 1200;
 const MAX_ENEMIES = 120;
 const BOSS_TIME = 135;       // 2:15 深渊魔像降临
 const WAVE_LEN = 45;
+const TS_CD = 10, TS_DUR = 4;   // 时缓（神话·特殊卡）：每 10 秒触发一次时停领域，持续 4 秒
 
 /* ---------- 稀有度 ---------- */
 const RARITY = {
@@ -585,7 +587,8 @@ const CARDS = [
   { id: 'eternalbody',  name: '不朽金身', icon: '💠', rarity: 'mythic', max: 1, mods: { armor: 0.25, dodge: 0.12, maxHp: 80, regenFlat: 2 }, desc: '神话：减伤 +25%，闪避 +12%，最大生命 +80，每秒回复 2 点生命。' },
   { id: 'singularity',  name: '湮灭奇点', icon: '🌀', rarity: 'mythic', max: 1, mods: { blackhole: 1, laser: 1, meteor: 1, skillDmg: 0.35 }, desc: '神话：同时获得黑洞、湮灭射线与天罚陨石，技能伤害 +35%。' },
   { id: 'wargod',       name: '战争之神', icon: '⚔️', rarity: 'mythic', max: 1, mods: { multi: 3, pierce: 3, crit: 0.20, critDmg: 0.8, bulletDmg: 0.30, rate: 0.12 }, desc: '神话：每次攻击 +3 弹丸、穿透 +3、暴击 +20%、暴击伤害 +80%、子弹伤害 +30%、攻击间隔 -12%。' },
-  { id: 'genesis',      name: '创世神格', icon: '👁️', rarity: 'mythic', max: 1, mods: { dmg: 0.40, skillDmg: 0.30, xp: 0.50, luck: 1.0, aoe: 0.20, cd: 0.10 }, desc: '神话：所有伤害 +40%，技能伤害 +30%，经验 +50%，幸运 +100%，技能范围 +20%，冷却 -10%。' }
+  { id: 'genesis',      name: '创世神格', icon: '👁️', rarity: 'mythic', max: 1, mods: { dmg: 0.40, skillDmg: 0.30, xp: 0.50, luck: 1.0, aoe: 0.20, cd: 0.10 }, desc: '神话：所有伤害 +40%，技能伤害 +30%，经验 +50%，幸运 +100%，技能范围 +20%，冷却 -10%。' },
+  { id: 'timestop',     name: '时缓',     icon: '⏱️', rarity: 'mythic', max: 1, special: true, mods: { timestop: 1 }, desc: '神话·时停领域：每 10 秒触发一次、持续 4 秒——进入范围的僵尸全部暂停；期间你的攻击范围收缩为时停范围，子弹发射间隔变为 0.01 秒！不参与普通抽卡，每张卡位只有 2% 概率抽到。' }
 ];
 const CARD_MAP = {};
 CARDS.forEach(c => { CARD_MAP[c.id] = c; });
@@ -782,7 +785,8 @@ function computeStats(){
     swords: Math.floor(m('swords')),
     poison: Math.floor(m('poison')), spike: Math.floor(m('spike')), laser: Math.floor(m('laser')),
     holy: Math.floor(m('holy')), frostAura: Math.floor(m('frostAura')),
-    blackhole: Math.floor(m('blackhole')), thunder: Math.floor(m('thunder')), phoenix: Math.floor(m('phoenix'))
+    blackhole: Math.floor(m('blackhole')), thunder: Math.floor(m('thunder')), phoenix: Math.floor(m('phoenix')),
+    timestop: Math.floor(m('timestop')), tsR: 220 * Math.max(0.5, 1 + m('aoe'))
   };
   p.maxHp = S.maxHp;
   if(p.hp > p.maxHp) p.hp = p.maxHp;
@@ -1125,7 +1129,7 @@ function addXp(v){
  *  三选一
  * ===================================================================== */
 function rollCards(n){
-  const pool = CARDS.filter(c => (G.cards[c.id] || 0) < c.max);
+  const pool = CARDS.filter(c => !c.special && (G.cards[c.id] || 0) < c.max);
   const avail = pool.slice();
   const picks = [];
   while(picks.length < n && avail.length){
@@ -1142,6 +1146,13 @@ function rollCards(n){
     picks.push(avail.splice(idx, 1)[0]);
   }
   while(picks.length < n) picks.push(FALLBACK_CARD);
+  // 「时缓」特殊卡：不进常规权重池，三选一的每个卡位独立 2% 概率直接抽到
+  const tsCard = CARD_MAP['timestop'];
+  if(tsCard && (G.cards[tsCard.id] || 0) < tsCard.max){
+    for(let i = 0; i < picks.length; i++){
+      if(Math.random() < 0.02 && picks.every(c => c.id !== tsCard.id)) picks[i] = tsCard;
+    }
+  }
   return picks;
 }
 function cardHTML(c, i){
@@ -1236,7 +1247,8 @@ function resetRun(){
     fireTimer: 0.2, fireInterval: 0.5, speed: 185, dmg: 12, pickup: 72, bulletSpeed: 470,
     shield: 0, shieldTimer: 0, healTimer: 0,
     novaTimer: 0, chainTimer: 0, bladeTimer: 0, meteorTimer: 0, trailTimer: 0, iframe: 0,
-    poisonTimer: 0, spikeTimer: 0, laserTimer: 0, holyTimer: 0, holeTimer: 0, thunderTimer: 0, phoenixCd: 0
+    poisonTimer: 0, spikeTimer: 0, laserTimer: 0, holyTimer: 0, holeTimer: 0, thunderTimer: 0, phoenixCd: 0,
+    tsTimer: 0, tsDur: 0
   };
   computeStats();
 }
@@ -1379,12 +1391,15 @@ function updatePlayer(dt){
   if(p.iframe > 0) p.iframe -= dt;
 
   // 自动开火
+  // 时缓激活期间：攻击（索敌）范围收缩为时停范围，子弹发射间隔变为 0.01 秒
+  const tsOn = S.timestop > 0 && p.tsDur > 0;
+  const aimRange = tsOn ? S.tsR : 650 * S.rangeMul;
   p.fireTimer -= dt;
   if(p.fireTimer <= 0){
-    const target = nearestEnemy(p.x, p.y, 650 * S.rangeMul);
+    const target = nearestEnemy(p.x, p.y, aimRange);
     if(target){
       fireAt(target);
-      p.fireTimer = p.fireInterval;
+      p.fireTimer = tsOn ? 0.01 : p.fireInterval;
     } else p.fireTimer = 0;
   }
 
@@ -1491,10 +1506,12 @@ function updateBullets(dt){
 
 function updateEbullets(dt){
   const p = G.player;
+  const tsOn = S.timestop > 0 && p.tsDur > 0, tsR2 = (S.tsR || 0) * (S.tsR || 0);
   let anyDead = false;
   for(let i = 0; i < G.ebullets.length; i++){
     const b = G.ebullets[i];
     if(b.dead) continue;
+    if(tsOn && dist2(b.x, b.y, p.x, p.y) <= tsR2) continue;   // 时缓范围内的敌方箭矢也被定在半空
     b.x += b.vx * dt; b.y += b.vy * dt;
     b.life -= dt;
     if(b.life <= 0 || b.x < -30 || b.x > WORLD_W + 30 || b.y < -30 || b.y > WORLD_H + 30){ b.dead = true; anyDead = true; continue; }
@@ -1509,10 +1526,17 @@ function updateEbullets(dt){
 function updateEnemies(dt){
   const p = G.player;
   const slowMul = 1 - 0.15 * S.hourglass;
+  const tsOn = S.timestop > 0 && p.tsDur > 0, tsR = S.tsR || 0;
   for(let i = 0; i < G.enemies.length; i++){
     const e = G.enemies[i];
     if(e.dead) continue;
+    e.tsHold = false;
     if(e.flash > 0) e.flash -= dt;
+    // 时缓领域：进入范围的僵尸被完全暂停（不走动、不攻击，引信/蓄力/冲刺/射击计时全停）
+    if(tsOn){
+      const rr = tsR + e.r;
+      if(dist2(e.x, e.y, p.x, p.y) <= rr * rr){ e.tsHold = true; continue; }
+    }
     // 中毒（木元素剑）
     if(e.poison){
       e.poison.t -= dt;
@@ -1595,6 +1619,7 @@ function updateEnemies(dt){
       for(let j = i + 1; j < n; j++){
         const b = es[j];
         if(b.dead) continue;
+        if(a.tsHold || b.tsHold) continue;   // 被时停的僵尸不被挤动
         const dx = b.x - a.x, dy = b.y - a.y;
         const min = a.r + b.r;
         const d2v = dx * dx + dy * dy;
@@ -1908,6 +1933,27 @@ function updateAbilities(dt){
       } else p.thunderTimer = 0.3;
     }
   }
+
+  // 时缓（神话·特殊卡）：每 10 秒触发一次时停领域，持续 4 秒
+  // 激活期间：范围内的僵尸被暂停（updateEnemies 里处理）、你的攻击范围缩为时停范围、子弹间隔 0.01s（updatePlayer 里处理）
+  if(S.timestop > 0){
+    if(p.tsDur > 0){
+      p.tsDur -= dt;
+      if(p.tsDur <= 0){
+        p.tsDur = 0;
+        addRing(p.x, p.y, '#93c5fd', S.tsR, 0.35);
+      }
+    } else {
+      p.tsTimer += dt;
+      if(p.tsTimer >= TS_CD){
+        p.tsTimer = 0;
+        p.tsDur = TS_DUR;
+        addRing(p.x, p.y, '#bfdbfe', S.tsR, 0.55);
+        G.shake = Math.max(G.shake, 0.28);
+        addText(p.x, p.y - 46, '⏱ 时缓！', '#bfdbfe');
+      }
+    }
+  }
 }
 
 function updatePickups(dt){
@@ -2161,7 +2207,16 @@ function render(){
   // ---- 敌人 ----
   for(let i = 0; i < G.enemies.length; i++){
     const e = G.enemies[i];
-    if(!e.dead) drawEnemy(e);
+    if(e.dead) continue;
+    drawEnemy(e);
+    if(e.tsHold){
+      // 被时缓暂停的僵尸：虚线时钟环 + ⏸ 标记
+      ctx.strokeStyle = 'rgba(191,219,254,.92)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 7, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#dbeafe'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⏸', e.x, e.y - e.r - 13);
+    }
   }
 
   // ---- 守卫 ----
@@ -2226,6 +2281,31 @@ function render(){
     ctx.strokeStyle = 'rgba(165,243,252,.35)'; ctx.lineWidth = 2; ctx.setLineDash([8, 10]);
     ctx.beginPath(); ctx.arc(p.x, p.y, R, G.t * 0.4, G.t * 0.4 + TAU); ctx.stroke();
     ctx.setLineDash([]);
+  }
+
+  // ---- 时缓领域（神话·特殊卡） ----
+  if(S.timestop > 0 && p.tsDur > 0){
+    const R = S.tsR;
+    const tg = ctx.createRadialGradient(p.x, p.y, R * 0.2, p.x, p.y, R);
+    tg.addColorStop(0, 'rgba(147,197,253,.10)');
+    tg.addColorStop(0.72, 'rgba(96,165,250,.14)');
+    tg.addColorStop(1, 'rgba(191,219,254,.34)');
+    ctx.fillStyle = tg;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.fill();
+    // 旋转的时钟刻度
+    ctx.strokeStyle = 'rgba(219,234,254,.55)'; ctx.lineWidth = 2;
+    for(let k = 0; k < 12; k++){
+      const a = k / 12 * TAU - G.t * 0.9;
+      const r1 = R - (k % 3 === 0 ? 17 : 10), r2 = R - 3;
+      ctx.beginPath(); ctx.moveTo(p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1); ctx.lineTo(p.x + Math.cos(a) * r2, p.y + Math.sin(a) * r2); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(191,219,254,.9)'; ctx.lineWidth = 2.5; ctx.setLineDash([10, 9]);
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, -G.t * 0.9, -G.t * 0.9 + TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    // 剩余时停时间弧
+    const frac = clamp(p.tsDur / TS_DUR, 0, 1);
+    ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R + 6, -Math.PI / 2, -Math.PI / 2 + TAU * frac); ctx.stroke();
   }
 
   // ---- 玩家 ----

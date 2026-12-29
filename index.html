@@ -273,6 +273,14 @@ body[data-screen="game"] #hud{display:block}
 .pvp-codewrap{display:flex;align-items:center;gap:10px;font-size:13px;color:#94a3b8}
 .pvp-codewrap b{font-size:28px;letter-spacing:.3em;color:#fde047;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(253,224,71,.5)}
 .pvp-waittxt{font-size:14px;font-weight:800;color:#c7d2fe;text-align:center;line-height:1.6}
+.pvp-mode-row{display:flex}
+.btn.matchbtn{flex:1 1 auto;font-size:15px;padding:13px 14px;background:linear-gradient(135deg,#0e7490,#0284c7 50%,#6366f1);color:#fff;box-shadow:0 10px 26px -12px rgba(56,189,248,.8);letter-spacing:.03em}
+.pvp-tag{font-size:12px;font-weight:800;color:#94a3b8;flex:0 0 auto}
+.pvp-waitsub{font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;min-height:14px}
+.pvp-spectate{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:28;display:none;flex-direction:column;align-items:center;gap:6px;padding:12px 18px;border-radius:16px;background:rgba(30,7,15,.88);border:1px solid rgba(244,63,94,.55);box-shadow:0 14px 40px -14px rgba(244,63,94,.7);max-width:88vw;text-align:center;pointer-events:none}
+.pvp-spectate.show{display:flex}
+.pvp-spec-title{font-size:17px;font-weight:900;color:#fecdd3;letter-spacing:.06em}
+.pvp-spec-sub{font-size:12.5px;color:#cbd5e1;line-height:1.55}
 #pvpBar{font-size:11px;font-weight:800;color:#fecdd3;letter-spacing:.04em;margin-top:3px;display:none;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 </style>
 </head>
@@ -282,7 +290,7 @@ body[data-screen="game"] #hud{display:block}
 <div id="home">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="home-inner">
-    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 联机对抗</div>
+    <div class="kicker">2D 俯视 · 肉鸽卡牌 · 107 张卡牌 · 1v1 联机 · 2v2 自动匹配</div>
     <h1 class="logo">三选一</h1>
     <div class="logo-sub">牌 斗 场</div>
     <div class="mentions">
@@ -297,14 +305,14 @@ body[data-screen="game"] #hud{display:block}
       <div><b id="stWins">0 次</b><span>通关次数</span></div>
     </div>
     <button id="startBtn" class="btn primary big">⚔️ 开始游戏</button>
-    <button id="pvpBtn" class="btn pvpbig">🔴 联机对抗（2 分钟发育 → 决斗）</button>
+    <button id="pvpBtn" class="btn pvpbig">🔴 联机对抗（1v1 房间码 · 2v2 自动匹配）</button>
     <div class="home-links">
       <button id="codexBtn" class="btn ghost">📖 卡牌图鉴 <em id="codexCount">107</em></button>
       <button id="rankBtn" class="btn ghost">🏆 排行榜</button>
       <button id="chatHomeBtn" class="btn ghost">💬 全服聊天</button>
       <button id="helpBtn" class="btn ghost">❓ 玩法说明</button>
     </div>
-    <div class="ver">v1.5.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 联机对抗</div>
+    <div class="ver">v1.6.0 · 手机触屏拖动 / 电脑 WASD 移动 · 自动攻击 · 107 张卡牌 · 全服排行榜 · 全服聊天 · 1v1 联机 · 2v2 自动匹配</div>
   </div>
 </div>
 
@@ -404,7 +412,8 @@ body[data-screen="game"] #hud{display:block}
       <li>🃏 <b>卡牌：</b>共 107 张（普通 46 / 稀有 28 / 史诗 16 / 传说 10 / <b style="color:#ff4d8d">神话 7</b>），同一张可以叠层，效果越滚越强。已拥有的卡后续出现权重更高，方便把核心卡叠满。</li>
       <li>🌈 <b>神话稀有度：</b>比传说更稀有、卡框带粉色流光呼吸——万剑朝宗、时空主宰、不朽金身、湮灭奇点、战争之神、创世神格、时缓，抽到基本等于起飞。</li>
       <li>⏱️ <b>时缓（神话·特殊卡 · 抽到概率 2%）：</b>不进普通卡池，三选一每张卡位只有 2% 概率变成它。效果：每 10 秒触发一次、持续 4 秒时停领域——<b>进入范围的僵尸全部暂停</b>（不走动、不攻击，连箭矢都停在半空）；时缓期间你的<b>攻击范围收缩为时停范围</b>（220 像素，随范围扩张卡增加），<b>子弹发射间隔变为 0.01 秒</b>，对着圈内靶子疯狂倾泻；结束后冷却 10 秒再来一轮。</li>
-      <li>🔴 <b>联机对抗（1v1）：</b>主页点「联机对抗」→ 创建房间，把 4 位房间码发给朋友，朋友输入房间码加入，双方自动开局。前 <b>2 分钟发育</b>：各自打怪、升级、三选一叠卡（联机对局不出 BOSS、互不干扰）；<b>2 分钟一到立刻决战</b>：场上小怪清空，对手出现在你的世界里和你互相攻击——你所有的子弹、飞剑、时缓、黑洞、陨石、射线都能打到对手，先用技能把对方血量打空的一方获胜。倒下即败（凤凰涅槃和护盾照样能救命）。</li>
+      <li>⚡ <b>2v2 自动匹配：</b>大厅点「2v2 自动匹配」，全服玩家进同一个队列，凑齐 4 人自动分两队（队首玩家当队长建房，队伍按入队顺序 1/3 一队、2/4 一队），5 秒后同时开局；规则同 2 分钟发育 → 决战，<b>先把对面一队两人全部打倒的队伍获胜</b>；自己阵亡后队友还活着，可以观战等待团队结果；阵亡后掉线 15 秒或退出视为出局。</li>
+      <li>🔴 <b>联机对抗（1v1 房间码）：</b>主页点「联机对抗」→ 创建房间，把 4 位房间码发给朋友，朋友输入房间码加入，双方自动开局。前 <b>2 分钟发育</b>：各自打怪、升级、三选一叠卡（联机对局不出 BOSS、互不干扰）；<b>2 分钟一到立刻决战</b>：场上小怪清空，对手出现在你的世界里和你互相攻击——你所有的子弹、飞剑、时缓、黑洞、陨石、射线都能打到对手，先用技能把对方血量打空的一方获胜。倒下即败（凤凰涅槃和护盾照样能救命）。</li>
       <li>💬 <b>全服聊天：</b>游戏里右上角点 💬（主页也有入口），全服玩家共用一个公屏。每天全网合计只能发 50 条，剩余次数所有人可见；次日 00:00 自动清空并删除昨日服务器消息；单条 ≤ 22 字、6 秒冷却，违规词/链接会被拦截。</li>
       <li>🎯 <b>新机制：</b>暴击（金色数字）、穿透、击退、冻缓、灼烧、闪避、减伤、技能冷却缩减、范围扩张；以及 7 个新主动技能：剧毒沼泽、地刺、湮灭射线、圣光裁决、霜冻领域、黑洞、雷神之怒，还有能免死一次的「凤凰涅槃」。</li>
       <li>🗡️ <b>飞剑（金色传说 · 最高 4 星）：</b>每升 1 星，身边多 1 把飞剑环绕并自动斩击附近敌人；飞剑攻击有 5% 触发「元素剑」——金木水火土五行同时爆发（锐金剑雨 / 玄水冻结 / 青木定身中毒 / 炎爆灼地 / 地裂震退）。</li>
@@ -438,9 +447,13 @@ body[data-screen="game"] #hud{display:block}
       <div class="sheet-acts"><button id="pvpClose" class="closebtn">关闭</button></div>
     </div>
     <div class="pvp-body">
-      <div class="pvp-rule">⚔️ <b>玩法：</b>两人同时开局，各自打怪升级、三选一叠卡；<b>2 分钟发育时间</b>结束后立刻进入<b>决战</b>——双方互相攻击，先倒下的一方输。你的子弹、飞剑、时缓、黑洞、陨石……全部卡牌技能在决战里都能打到对手！<br>创建房间 → 把 4 位房间码发给朋友 → 朋友输入房间码加入，双方自动开局。</div>
+      <div class="pvp-rule">⚔️ <b>玩法：</b>开局后各自打怪升级、三选一叠卡；<b>2 分钟发育时间</b>结束后立刻进入<b>决战</b>——双方互相攻击，先把对方一队全部打倒的一方获胜。你的子弹、飞剑、时缓、黑洞、陨石……全部卡牌技能在决战里都能打到对手！<br>🔴 <b>1v1 邀请赛：</b>创建房间 → 把 4 位房间码发给朋友 → 朋友输入房间码加入。<br>⚡ <b>2v2 自动匹配：</b>点下方「2v2 自动匹配」，服务器凑齐 4 人自动分两队（队首为队长）并同时开局；阵亡后队友还活着可以观战等团队结果。</div>
       <div class="pvp-nick-row"><span>昵称</span><input id="pvpNick" class="nameinput" maxlength="8" placeholder="最多 8 字（和排行榜共用）" autocomplete="off"></div>
+      <div class="pvp-mode-row">
+        <button id="pvpMatch" class="btn matchbtn">⚡ 2v2 自动匹配（4 人凑齐自动分队开战）</button>
+      </div>
       <div id="pvpActions" class="pvp-actions">
+        <span class="pvp-tag">1v1 邀请赛</span>
         <button id="pvpCreate" class="btn primary">🏠 创建房间</button>
         <span class="pvp-or">或</span>
         <input id="pvpCodeInput" class="nameinput pvp-code" maxlength="4" placeholder="房间码" autocomplete="off">
@@ -448,12 +461,19 @@ body[data-screen="game"] #hud{display:block}
       </div>
       <div id="pvpStatus" class="pvp-status"></div>
       <div id="pvpWait" class="pvp-wait" style="display:none">
-        <div class="pvp-codewrap"><span>房间码</span><b id="pvpCodeShow">----</b><button id="pvpCopy" class="closebtn">复制</button></div>
+        <div id="pvpCodeWrap" class="pvp-codewrap"><span>房间码</span><b id="pvpCodeShow">----</b><button id="pvpCopy" class="closebtn">复制</button></div>
         <div id="pvpWaitTxt" class="pvp-waittxt">等待对手加入…把房间码发给朋友</div>
+        <div id="pvpWaitSub" class="pvp-waitsub"></div>
         <button id="pvpCancel" class="btn ghost small">取消 / 解散房间</button>
       </div>
     </div>
   </div>
+</div>
+
+<!-- ================= 联机对抗：阵亡观战条 ================= -->
+<div id="pvpSpectate" class="pvp-spectate">
+  <div class="pvp-spec-title" id="pvpSpecTitle">💀 你已阵亡…</div>
+  <div class="pvp-spec-sub" id="pvpSpecSub">等待团队结果…</div>
 </div>
 
 <!-- ================= 弹层：联机对抗结算 ================= -->
@@ -1321,6 +1341,7 @@ function hideAllOverlays(){
   helpModal.classList.remove('show');
   $('pvpModal').classList.remove('show');
   $('pvpResult').classList.remove('show');
+  const sp = $('pvpSpectate'); if(sp) sp.classList.remove('show');
 }
 function startGame(){
   if(G.pvp) pvpLeave();
@@ -1363,8 +1384,8 @@ function resumeGame(){
 }
 function gameOver(win){
   if(G.mode === 'over' || G.mode === 'home') return;
-  // 联机对抗中倒下 = 决斗落败（不弹单机结算）
-  if(G.pvp && !G.pvp.ended){ pvpEnd(false, ''); return; }
+  // 联机对抗中倒下：1v1 或队友全灭→判负；2v2 队友还活着→观战等团队结果
+  if(G.pvp && !G.pvp.ended){ pvpOnSelfDeath(); return; }
   G.mode = 'over';
   G.lastWin = win;
   resetInput();
@@ -1602,13 +1623,16 @@ function updateEnemies(dt){
     if(e.flash > 0) e.flash -= dt;
     // 联机对手幽灵：位置跟随网络快照，不吃怪物 AI / 不接触伤害；累计受到的伤害上报给对手
     if(e.isGhost){
-      const opp = G.pvp && G.pvp.opp;
-      if(opp && typeof opp.x === 'number'){
+      const st = G.pvp && G.pvp.states[e.ownerPid];
+      if(st && typeof st.x === 'number'){
         const k = Math.min(1, dt * 9);
-        e.x += (opp.x - e.x) * k; e.y += (opp.y - e.y) * k;
+        e.x += (st.x - e.x) * k; e.y += (st.y - e.y) * k;
       }
       if(e.poison){ e.poison.t -= dt; e.hp -= e.poison.dps * dt; if(e.poison.t <= 0) e.poison = null; }
-      if(e.hp < 1e9){ if(G.pvp) G.pvp.dealt += (1e9 - e.hp); e.hp = 1e9; }
+      if(e.hp < 1e9){
+        if(G.pvp && G.pvp.dealtMap) G.pvp.dealtMap[e.ownerPid] = (G.pvp.dealtMap[e.ownerPid] || 0) + (1e9 - e.hp);
+        e.hp = 1e9;
+      }
       e.wob += dt * 6;
       continue;
     }
@@ -2565,7 +2589,8 @@ function drawPlayer(p){
 
 // 联机对手幽灵（红色玩家替身）：位置/血量来自对端状态快照
 function drawGhostPvp(e){
-  const pv = G.pvp, opp = pv && pv.opp;
+  const pv = G.pvp, opp = pv && pv.states && pv.states[e.ownerPid];
+  const plInfo = pv && pv.players ? pv.players.find(x => x.pid === e.ownerPid) : null;
   const bob = Math.sin(e.wob) * 1.4;
   const gg = ctx.createRadialGradient(e.x, e.y, 2, e.x, e.y, 36);
   gg.addColorStop(0, 'rgba(244,63,94,.55)'); gg.addColorStop(1, 'rgba(244,63,94,0)');
@@ -2582,7 +2607,7 @@ function drawGhostPvp(e){
   const hp = opp ? Math.max(0, +opp.hp || 0) : 0, mx = opp ? Math.max(1, +opp.mx || 1) : 1;
   ctx.font = 'bold 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fecdd3';
-  ctx.fillText('⚔ ' + ((opp && opp.n) || (pv && pv.oppNick) || '对手'), e.x, e.y - e.r - 27);
+  ctx.fillText('⚔ ' + ((opp && opp.n) || (plInfo && plInfo.nick) || '对手'), e.x, e.y - e.r - 27);
   const bw = 58, bh = 6, bx = e.x - bw / 2, by = e.y - e.r - 19;
   ctx.fillStyle = 'rgba(2,6,23,.82)'; ctx.fillRect(bx, by, bw, bh);
   ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx + 1, by + 1, (bw - 2) * clamp(hp / mx, 0, 1), bh - 2);
@@ -3072,28 +3097,37 @@ function doChatSend(){
 }
 
 /* =====================================================================
- *  联机对抗（PVP）：2 分钟发育 → 决战（复用 kvdb.io 桶做房间/状态同步）
- *  - 房间号 4 位：pvp_room_<CODE>          存房间信息 { host, guest, status, startAt, ts }
- *  - 各自状态：  pvp_room_<CODE>_<设备id>   存 { x,y,hp,mx,lv,n,alive,d(累计对对手伤害),ph,ts }
- *  - 每 ~450ms 一次：读对手状态 + 写自己状态（各写各的键，不互相覆盖）
- *  - 发育阶段（0~120s）：各打各的怪、正常三选一，互不干扰
- *  - 决战阶段（120s 起）：清掉 PvE 怪，对手以「幽灵敌人」出现在自己的世界里，
- *    自己的所有子弹/飞剑/技能都按普通敌人逻辑打它；伤害按帧汇总进 d 上报，
- *    对手读到 d 的增量后在自己本地结算受伤（护盾/闪避/减伤/凤凰照样生效）
+ *  联机对抗（PVP v1.6.0）：1v1 房间码 / 2v2 自动匹配 → 2 分钟发育 → 团队决战
+ *  数据键（kvdb.io 同一个桶）：
+ *   - pvp_room_<CODE>           房间：{ code, mode:'1v1'|'2v2', ts, status, startAt, players:[{pid,nick,team}], host, guest }
+ *   - pvp_room_<CODE>_<pid>     玩家状态：{ x,y,hp,mx,lv,n,alive,d:{对手pid:累计伤害},ph,ts }（各写各的键，互不覆盖）
+ *   - pvp_mm_<pid>              2v2 匹配队列：{ pid, nick, ts, room:''|房间码 }
+ *  流程：创建/加入房间 或 点「⚡2v2 自动匹配」（4 人凑齐后由队首玩家建房并把房间码写进每个人队列键）
+ *        → 到 startAt 同时开局 → 发育 120 秒（各打各的怪、三选一）→ 决战（对手变成红色幽灵敌人互相攻击）
+ *        → 一队全部倒下或一队对手全部倒下 → 团队胜负
  * ===================================================================== */
 const PVP_FARM = 120;               // 发育时间（秒），结束进入决战
-const PVP_POLL = 450;               // 同步间隔（毫秒）
-let pvpLobby = null;                // { code, role:'host'|'guest', nick, room, timer }
+const PVP_POLL = 450;               // 对局状态同步间隔（毫秒）
+const PVP_MM_POLL = 2000;           // 匹配轮询间隔（毫秒）
+let pvpBackoffUntil = 0;            // 遇到 429 限流时的全局退避截止时间
+const PVP_MM_SIZE = 4;              // 2v2 需要的人数
+const PVP_MM_TTL = 45000;           // 匹配队列里超过 45 秒没动静的条目视为过期
+let pvpLobby = null;                // 大厅：{ kind:'room', code, role, nick, room, timer } 或 { kind:'match', pid, nick, since, timer, busy, creating, room }
 let pvpBusyW = false, pvpBusyR = false, pvpLobbyBusy = false;
 
 function pvpRoomKey(code){ return 'pvp_room_' + code; }
 function pvpStateKey(code, pid){ return 'pvp_room_' + code + '_' + pid; }
+function pvpMmKey(pid){ return 'pvp_mm_' + pid; }
 function pvpFetch(url, opts, ms){
   const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const tm = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) {} }, ms || 6000) : null;
   const o = Object.assign({}, opts || {});
   if(ctl) o.signal = ctl.signal;
-  return fetch(url, o).then(r => { if(tm) clearTimeout(tm); return r; }, e => { if(tm) clearTimeout(tm); throw e; });
+  return fetch(url, o).then(r => {
+    if(tm) clearTimeout(tm);
+    if(r.status === 429){ pvpBackoffUntil = Date.now() + 3000 + Math.random() * 2500; throw new Error('http 429'); }   // 被限流：随机退避 3~5.5 秒
+    return r;
+  }, e => { if(tm) clearTimeout(tm); throw e; });
 }
 function pvpGetJSON(key){
   return pvpFetch(SERVER.api + '/' + key + '?t=' + Date.now(), { cache: 'no-store' }, 6000).then(r => {
@@ -3124,8 +3158,20 @@ function pvpNickVal(){
 function showPvpWait(txt){
   $('pvpActions').style.display = 'none';
   $('pvpWait').style.display = '';
+  $('pvpCodeWrap').style.display = '';
   $('pvpCodeShow').textContent = pvpLobby.code;
   $('pvpWaitTxt').textContent = txt;
+  if($('pvpWaitSub')) $('pvpWaitSub').textContent = '';
+  if($('pvpCancel')) $('pvpCancel').textContent = '取消 / 解散房间';
+  pvpSetStatus('');
+}
+function showPvpMatchWait(txt, sub){
+  $('pvpActions').style.display = 'none';
+  $('pvpWait').style.display = '';
+  $('pvpCodeWrap').style.display = 'none';
+  $('pvpWaitTxt').textContent = txt;
+  if($('pvpWaitSub')) $('pvpWaitSub').textContent = sub || '';
+  if($('pvpCancel')) $('pvpCancel').textContent = '取消匹配';
   pvpSetStatus('');
 }
 function openPvpModal(){
@@ -3147,26 +3193,31 @@ function pvpStopLobby(leave){
   if(!L) return;
   if(L.timer){ clearInterval(L.timer); L.timer = null; }
   pvpLobby = null;
-  if(leave){
-    const myPid = getUid();
-    pvpGetJSON(pvpRoomKey(L.code)).then(room => {
-      if(!room) return;
-      if(L.role === 'host') pvpDel(pvpRoomKey(L.code));
-      else if(room.guest && room.guest.pid === myPid){
-        room.guest = null; room.status = 'wait'; room.startAt = 0; room.ts = Date.now();
-        pvpPutJSON(pvpRoomKey(L.code), room).catch(() => null);
-      }
-    }).catch(() => null);
+  if(!leave) return;
+  if(L.kind === 'match'){
+    pvpDel(pvpMmKey(L.pid));   // 取消匹配：把自己的队列条目删掉
+    return;
   }
+  const myPid = getUid();
+  pvpGetJSON(pvpRoomKey(L.code)).then(room => {
+    if(!room) return;
+    if(L.role === 'host') pvpDel(pvpRoomKey(L.code));
+    else if(room.guest && room.guest.pid === myPid){
+      room.guest = null; room.status = 'wait'; room.startAt = 0; room.ts = Date.now();
+      pvpPutJSON(pvpRoomKey(L.code), room).catch(() => null);
+    }
+  }).catch(() => null);
 }
+
+/* ---------------- 1v1：房间码 ---------------- */
 function pvpCreate(){
   if(pvpLobby) return;
   const nick = pvpNickVal(), pid = getUid();
   pvpSetStatus('正在创建房间…');
   const code = pvpGenCode();
-  const room = { code, ts: Date.now(), status: 'wait', host: { pid, nick }, guest: null, startAt: 0 };
+  const room = { code, mode: '1v1', ts: Date.now(), status: 'wait', host: { pid, nick }, guest: null, startAt: 0 };
   pvpPutJSON(pvpRoomKey(code), room).then(() => {
-    pvpLobby = { code, role: 'host', nick, room };
+    pvpLobby = { kind: 'room', code, role: 'host', nick, room };
     showPvpWait('等待对手加入…把房间码发给朋友');
     pvpLobbyStart();
   }).catch(() => pvpSetStatus('❌ 连不上服务器，稍后再试'));
@@ -3180,6 +3231,7 @@ function pvpJoin(){
   pvpGetJSON(pvpRoomKey(code)).then(room => {
     const now = Date.now();
     if(!room || (now - (+room.ts || 0) > 20 * 60 * 1000)){ pvpSetStatus('❌ 房间不存在或已过期，检查房间码'); return; }
+    if(room.mode === '2v2' || room.players){ pvpSetStatus('❌ 这是 2v2 匹配房，请用「2v2 自动匹配」'); return; }
     if(room.host && room.host.pid === pid){ pvpSetStatus('这是你自己创建的房间，把房间码发给朋友来加入'); return; }
     if(room.status !== 'wait' || room.guest){ pvpSetStatus('❌ 房间已满或已开局'); return; }
     room.guest = { pid, nick };
@@ -3187,7 +3239,7 @@ function pvpJoin(){
     room.startAt = now + 4000;
     room.ts = now;
     return pvpPutJSON(pvpRoomKey(code), room).then(() => {
-      pvpLobby = { code, role: 'guest', nick, room };
+      pvpLobby = { kind: 'room', code, role: 'guest', nick, room };
       showPvpWait('已加入房间！对手已就位，马上开战…');
       pvpLobbyStart();
     });
@@ -3200,11 +3252,11 @@ function pvpLobbyStart(){
 }
 function pvpLobbyPoll(){
   const L = pvpLobby;
-  if(!L || pvpLobbyBusy) return;
+  if(!L || L.kind !== 'room' || pvpLobbyBusy || Date.now() < pvpBackoffUntil) return;
   pvpLobbyBusy = true;
   pvpGetJSON(pvpRoomKey(L.code)).then(room => {
     pvpLobbyBusy = false;
-    if(!pvpLobby || pvpLobby.code !== L.code) return;
+    if(!pvpLobby || pvpLobby !== L) return;
     if(!room){ pvpSetStatus('房间已被解散'); pvpStopLobby(false); return; }
     L.room = room;
     const wtxt = $('pvpWaitTxt');
@@ -3221,25 +3273,136 @@ function pvpLobbyPoll(){
     }
   }).catch(() => { pvpLobbyBusy = false; });
 }
+
+/* ---------------- 2v2：自动匹配（4 人凑齐自动分队建房） ---------------- */
+function pvpMatchStart(){
+  if(pvpLobby) return;
+  const nick = pvpNickVal(), pid = getUid();
+  pvpLobby = { kind: 'match', pid, nick, since: Date.now(), timer: null, busy: false, creating: false, room: null };
+  showPvpMatchWait('⚡ 2v2 自动匹配中…', '正在进入匹配队列…');
+  pvpPutJSON(pvpMmKey(pid), { pid, nick, ts: Date.now(), room: '' }).catch(() => null);
+  pvpLobby.timer = setInterval(pvpMatchPoll, PVP_MM_POLL);
+  setTimeout(pvpMatchPoll, 400);
+}
+function pvpMatchPoll(){
+  const L = pvpLobby;
+  if(!L || L.kind !== 'match' || L.busy || L.creating || Date.now() < pvpBackoffUntil) return;
+  if(L.room){
+    // 已被分配房间：只等 startAt 到点
+    if(Date.now() >= (+L.room.startAt || 0)) startPvpMatch(L.room);
+    return;
+  }
+  L.busy = true;
+  const cache = L.cache = L.cache || {};
+  const myKey = pvpMmKey(L.pid);
+  pvpFetch(SERVER.api + '/?prefix=pvp_mm_&t=' + Date.now(), { cache: 'no-store' }, 6000).then(r => r.ok ? r.text() : '')
+    .then(txt => {
+      const keys = (txt || '').split(/\s+/).filter(k => k.indexOf('pvp_mm_') === 0);
+      const tnow = Date.now();
+      Object.keys(cache).forEach(k => { if(keys.indexOf(k) < 0) delete cache[k]; });
+      const need = keys.filter(k => { const c = cache[k]; return !c || k === myKey || (tnow - c.at > 5000); });
+      return Promise.all(keys.map(k => {
+        if(need.indexOf(k) < 0) return Promise.resolve({ k, v: cache[k].v });
+        return pvpGetJSON(k).then(v => { if(v) cache[k] = { v, at: Date.now() }; else delete cache[k]; return (v && v.pid) ? { k, v } : null; }).catch(() => (cache[k] ? { k, v: cache[k].v } : null));
+      }));
+    }).then(arr => {
+      L.busy = false;
+      if(!pvpLobby || pvpLobby !== L || L.room) return;
+      const now = Date.now();
+      const list = arr.filter(Boolean);
+      // 清理过期条目
+      list.forEach(x => { if(now - (+x.v.ts || 0) > PVP_MM_TTL) pvpDel(x.k); });
+      const mine = list.find(x => x.v.pid === L.pid);
+      if(mine && mine.v.room){
+        // 队长已建房并把房间码写进了我的队列键
+        const code = mine.v.room;
+        pvpSetStatus('✅ 已凑齐 4 人！正在进入 2v2 房间 ' + code + '…');
+        pvpGetJSON(pvpRoomKey(code)).then(room => {
+          if(!pvpLobby || pvpLobby !== L || L.room) return;
+          if(!room || !room.players || room.players.length !== PVP_MM_SIZE){ pvpSetStatus('❌ 房间创建失败，请重新匹配'); return; }
+          L.room = room;
+          const wait = Math.max(0, Math.ceil((+room.startAt - Date.now()) / 1000));
+          showPvpMatchWait('✅ 匹配成功！2v2 即将开战', '我方：' + room.players.filter(x => x.team === (room.players.find(y => y.pid === L.pid) || {}).team).map(x => x.nick).join(' + ') +
+            ' ｜ 敌方：' + room.players.filter(x => x.team !== (room.players.find(y => y.pid === L.pid) || {}).team).map(x => x.nick).join(' + ') + ' ｜ ' + wait + ' 秒后开战…');
+          if(Date.now() >= (+room.startAt || 0)) startPvpMatch(room);
+        }).catch(() => null);
+        return;
+      }
+      // 我还不在队列里（写入丢了）→ 重新入队
+      if(!mine && now - L.since > 2500){
+        pvpPutJSON(pvpMmKey(L.pid), { pid: L.pid, nick: L.nick, ts: now, room: '' }).catch(() => null);
+      }
+      const cands = list.filter(x => !x.v.room && now - (+x.v.ts || 0) <= PVP_MM_TTL)
+        .sort((a, b) => ((+a.v.ts) - (+b.v.ts)) || (a.v.pid < b.v.pid ? -1 : 1));
+      const myIdx = cands.findIndex(x => x.v.pid === L.pid);
+      showPvpMatchWait('⚡ 2v2 自动匹配中… 已有 ' + cands.length + ' / ' + PVP_MM_SIZE + ' 人', myIdx >= 0 ? '已入队，等待其他玩家…（取消可点下方按钮）' : '重新入队中…');
+      if(cands.length >= PVP_MM_SIZE && myIdx >= 0 && myIdx < PVP_MM_SIZE){
+        const four = cands.slice(0, PVP_MM_SIZE);
+        if(four[0].v.pid === L.pid){
+          // 我是队首：由我建房并把房间码写进 4 个人的队列键
+          L.creating = true;
+          const code = pvpGenCode();
+          const room = {
+            code, mode: '2v2', ts: now, status: 'ready', startAt: now + 5000, host: { pid: four[0].v.pid, nick: four[0].v.nick }, guest: null,
+            players: four.map((x, i) => ({ pid: x.v.pid, nick: String(x.v.nick || '无名剑客').slice(0, 8), team: i % 2 }))
+          };
+          pvpPutJSON(pvpRoomKey(code), room).then(() => {
+            return Promise.all(four.map(x => pvpPutJSON(pvpMmKey(x.v.pid), { pid: x.v.pid, nick: x.v.nick, ts: Date.now(), room: code }).catch(() => null)));
+          }).then(() => {
+            L.creating = false;
+            if(!pvpLobby || pvpLobby !== L) return;
+            L.room = room;
+            const wait = Math.max(0, Math.ceil((+room.startAt - Date.now()) / 1000));
+            const myTeam = room.players.find(y => y.pid === L.pid).team;
+            showPvpMatchWait('✅ 匹配成功！你是队长，已建房', '我方：' + room.players.filter(x => x.team === myTeam).map(x => x.nick).join(' + ') +
+              ' ｜ 敌方：' + room.players.filter(x => x.team !== myTeam).map(x => x.nick).join(' + ') + ' ｜ ' + wait + ' 秒后开战…');
+          }).catch(() => { L.creating = false; });
+        } else {
+          showPvpMatchWait('✅ 已凑齐 4 人！等待队长建房…', '');
+        }
+      }
+    }).catch(() => { L.busy = false; });
+}
+
+/* ---------------- 开局 ---------------- */
 function startPvpMatch(room){
   if(pvpLobby && pvpLobby.timer) clearInterval(pvpLobby.timer);
   pvpLobby = null;
   $('pvpModal').classList.remove('show');
   const pid = getUid();
-  const isHost = !!(room.host && room.host.pid === pid);
-  const opp = isHost ? room.guest : room.host;
-  if(!opp || !opp.pid) return;
+  let players = [];
+  if(room.players && room.players.length){
+    players = room.players.map(pl => ({ pid: String(pl.pid), nick: String(pl.nick || '无名剑客').slice(0, 8), team: pl.team | 0 }));
+  } else {
+    if(!room.host || !room.host.pid || !room.guest || !room.guest.pid) return;
+    players = [
+      { pid: String(room.host.pid), nick: String(room.host.nick || '对手').slice(0, 8), team: 0 },
+      { pid: String(room.guest.pid), nick: String(room.guest.nick || '对手').slice(0, 8), team: 1 }
+    ];
+  }
+  const me = players.find(x => x.pid === pid);
+  if(!me) return;
+  pvpDel(pvpMmKey(pid));   // 进了对局就把自己的匹配条目删掉
+  const mode = players.length > 2 ? '2v2' : '1v1';
   hideAllOverlays();
   resetRun();
   const p = G.player;
-  if(isHost){ p.x = WORLD_W * 0.28; p.y = WORLD_H / 2; } else { p.x = WORLD_W * 0.72; p.y = WORLD_H / 2; }
+  const myTeamList = players.filter(x => x.team === me.team).sort((a, b) => (a.pid < b.pid ? -1 : 1));
+  const slot = Math.max(0, myTeamList.findIndex(x => x.pid === pid));
+  const leftTeam = me.team === 0;
+  p.x = leftTeam ? WORLD_W * 0.2 : WORLD_W * 0.8;
+  p.y = myTeamList.length > 1 ? WORLD_H * (slot === 0 ? 0.35 : 0.65) : WORLD_H * 0.5;
+  const opps = players.filter(x => x.pid !== pid && x.team !== me.team);
+  const allies = players.filter(x => x.team === me.team && x.pid !== pid);
   G.pvp = {
-    code: room.code, role: isHost ? 'host' : 'guest', pid,
-    myNick: isHost ? room.host.nick : room.guest.nick, oppPid: opp.pid, oppNick: opp.nick || '对手',
-    phase: 'farm', startAt: +room.startAt || (Date.now() + 4000), ended: false,
-    opp: null, lastSeen: Date.now(), lastOppTs: 0, incoming: 0, dealt: 0, ghost: null, result: null,
+    code: room.code, mode, pid, myNick: me.nick, myTeam: me.team, isHost: players[0].pid === pid,
+    players, oppList: opps, allyList: allies, oppNick: opps.map(o => o.nick).join('、') || '对手',
+    phase: 'farm', startAt: +room.startAt || (Date.now() + 4000), ended: false, died: false, result: null,
+    states: {}, lastTs: {}, lastSeen: {}, incoming: {}, dealtMap: {}, ghosts: [],
     lastWrite: 0, lastRead: 0
   };
+  const now0 = Date.now();
+  players.forEach(x => { G.pvp.lastSeen[x.pid] = now0; });
   G.mode = 'playing';
   document.body.dataset.screen = 'game';
   resetInput(); renderOwned(); updateHUD();
@@ -3255,53 +3418,68 @@ function startPvpMatch(room){
   G.pvpTimer = setInterval(pvpNetTick, 150);
   pvpBusyW = false; pvpBusyR = false;
   pvpNetTick();
-  toast('⚔️ 联机对抗开始！2 分钟发育时间，之后决战！', 3.2);
+  toast('⚔️ ' + (mode === '2v2' ? '2v2 团队对抗' : '联机对抗') + '开始！2 分钟发育时间，之后决战！', 3.2);
 }
+
+/* ---------------- 对局同步 ---------------- */
 function pvpNetTick(){
   const pv = G.pvp;
   if(!pv || pv.ended){ if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; } return; }
-  if(G.mode !== 'playing' && G.mode !== 'card' && G.mode !== 'paused') return;
-  if(pv.phase === 'farm' && (Date.now() - pv.startAt) / 1000 >= PVP_FARM) enterFight();
+  const active = (G.mode === 'playing' || G.mode === 'card' || G.mode === 'paused' || G.mode === 'spectate');
+  if(!active || Date.now() < pvpBackoffUntil) return;
+  if(pv.phase === 'farm' && !pv.died && (Date.now() - pv.startAt) / 1000 >= PVP_FARM) enterFight();
   const now = Date.now();
 
   // ---- 写：上传自己的状态（独立节流，不等读回来）----
   if(!pvpBusyW && now - pv.lastWrite >= PVP_POLL){
-    pvpBusyW = true;
-    pv.lastWrite = now;
+    pvpBusyW = true; pv.lastWrite = now;
     const p = G.player;
+    const d = {};
+    Object.keys(pv.dealtMap).forEach(k => { if(pv.dealtMap[k] > 0) d[k] = Math.round(pv.dealtMap[k] * 10) / 10; });
     const mine = {
-      x: Math.round(p.x), y: Math.round(p.y), hp: Math.round(p.hp), mx: p.maxHp, lv: p.level, n: pv.myNick,
-      alive: p.hp > 0 && !pv.ended, d: Math.round(pv.dealt * 10) / 10, ph: pv.phase, ts: now
+      x: Math.round(p.x), y: Math.round(p.y), hp: Math.max(0, Math.round(p.hp)), mx: p.maxHp, lv: p.level, n: pv.myNick,
+      alive: !pv.died && p.hp > 0, d, ph: pv.ended ? 'over' : pv.phase, ts: now
     };
     pvpPutJSON(pvpStateKey(pv.code, pv.pid), mine).catch(() => null).then(() => { pvpBusyW = false; });
   }
 
-  // ---- 读：拉对手状态（独立节流）----
+  // ---- 读：并行拉所有其他玩家（对手 + 队友）的状态（独立节流）----
   if(!pvpBusyR && now - pv.lastRead >= PVP_POLL){
-    pvpBusyR = true;
-    pv.lastRead = now;
-    pvpGetJSON(pvpStateKey(pv.code, pv.oppPid)).then(opp => {
-      pvpBusyR = false;
-      const pv2 = G.pvp;
-      if(!pv2 || pv2 !== pv || pv2.ended) return;
-      if(opp && +opp.ts){
-        pv.opp = opp;
-        if(pv.lastOppTs !== +opp.ts){ pv.lastOppTs = +opp.ts; pv.lastSeen = Date.now(); }   // 对手状态有更新才算“在线”
-        if(pv.phase === 'fight' && G.mode === 'playing'){
-          if(opp.alive === false || opp.ph === 'over'){ pvpEnd(true, ''); return; }
-          const od = +opp.d || 0;
-          if(od > pv.incoming){
-            const delta = od - pv.incoming;
-            pv.incoming = od;
-            applyPvpDamage(delta);
+    pvpBusyR = true; pv.lastRead = now;
+    const others = pv.players.filter(x => x.pid !== pv.pid).map(x => x.pid);
+    Promise.all(others.map(op => pvpGetJSON(pvpStateKey(pv.code, op)).then(st => ({ op, st })).catch(() => ({ op, st: null }))))
+      .then(list => {
+        pvpBusyR = false;
+        if(G.pvp !== pv || pv.ended) return;
+        const tnow = Date.now();
+        for(let i = 0; i < list.length; i++){
+          const op = list[i].op, st = list[i].st;
+          if(st && +st.ts){
+            pv.states[op] = st;
+            if(pv.lastTs[op] !== +st.ts){ pv.lastTs[op] = +st.ts; pv.lastSeen[op] = tnow; }   // 对手/队友状态有更新才算“在线”
           }
         }
-      }
-      // 决战阶段对手 15 秒没有任何新状态 → 判定掉线，我方获胜
-      if(pv.phase === 'fight' && !pv.ended && Date.now() - pv.lastSeen > 15000){
-        pvpEnd(true, '对手掉线了');
-      }
-    }).catch(() => { pvpBusyR = false; });
+        // 伤害结算：每个对手状态里的 d[我的pid] = 对手对我造成的累计伤害
+        if(pv.phase !== 'farm' && G.mode === 'playing' && !pv.died){
+          for(let i = 0; i < pv.oppList.length; i++){
+            const o = pv.oppList[i], st = pv.states[o.pid];
+            if(!st || !st.d) continue;
+            const cum = +st.d[pv.pid] || 0, prev = pv.incoming[o.pid] || 0;
+            if(cum > prev){
+              pv.incoming[o.pid] = cum;
+              applyPvpDamage(cum - prev);
+              if(G.mode !== 'playing') break;
+            }
+          }
+        }
+        // 已阵亡/已结束的对手：把他的幽灵从我的世界里去掉
+        for(let i = 0; i < pv.ghosts.length; i++){
+          const g = pv.ghosts[i], st = pv.states[g.ownerPid];
+          if(st && st.alive === false && !g.dead){ g.dead = true; burstParticles(g.x, g.y, '#f43f5e', 14); }
+        }
+        pvpEvaluate();
+        updatePvpBar();
+      }).catch(() => { pvpBusyR = false; });
   }
 }
 function applyPvpDamage(delta){
@@ -3322,20 +3500,68 @@ function enterFight(){
   G.enemies = G.enemies.filter(e => !e.dead);
   G.ebullets.length = 0; G.warnings.length = 0; G.holes.length = 0; G.zones.length = 0; G.gems.length = 0;
   G.boss = null; G.bossSpawned = true; G.spawnTimer = 99999;
-  // 对手以「幽灵敌人」加入自己的世界：所有子弹/飞剑/技能都能按正常逻辑打它
-  const g = {
-    id: G.nextId++, isGhost: true, type: 'player', x: WORLD_W / 2, y: WORLD_H / 2, r: 16, hp: 1e9, maxHp: 1e9,
-    spd: 0, dmg: 0, xp: 0, color: '#f43f5e', frozen: 0, flash: 0, wob: 0, dead: false, isBoss: false, elite: false,
-    dash: 0, dashCd: 0, fuse: -1, shootCd: 0, charge: 0, windup: 0, chargeCd: 0, cdx: 0, cdy: 0, root: 0, poison: null, kx: 0, ky: 0, exploded: false
-  };
-  if(pv.opp && typeof pv.opp.x === 'number'){ g.x = pv.opp.x; g.y = pv.opp.y; }
-  G.enemies.push(g);
-  pv.ghost = g;
-  pv.incoming = pv.opp ? (+pv.opp.d || 0) : pv.incoming;
+  // 每个对手都以「幽灵敌人」加入自己的世界：所有子弹/飞剑/技能都能按正常敌人逻辑打它
+  pv.ghosts = []; pv.dealtMap = {}; pv.incoming = {};
+  for(let i = 0; i < pv.oppList.length; i++){
+    const o = pv.oppList[i], st = pv.states[o.pid];
+    const g = {
+      id: G.nextId++, isGhost: true, ownerPid: o.pid, type: 'player',
+      x: (st && typeof st.x === 'number') ? st.x : WORLD_W / 2, y: (st && typeof st.y === 'number') ? st.y : WORLD_H / 2,
+      r: 16, hp: 1e9, maxHp: 1e9, spd: 0, dmg: 0, xp: 0, color: '#f43f5e', frozen: 0, flash: 0, wob: 0, dead: false,
+      isBoss: false, elite: false, dash: 0, dashCd: 0, fuse: -1, shootCd: 0, charge: 0, windup: 0, chargeCd: 0, cdx: 0, cdy: 0, root: 0, poison: null, kx: 0, ky: 0, exploded: false
+    };
+    if(st && st.alive === false) g.dead = true;
+    if(!g.dead) G.enemies.push(g);
+    pv.ghosts.push(g);
+    pv.dealtMap[o.pid] = 0;
+    pv.incoming[o.pid] = (st && st.d) ? (+st.d[pv.pid] || 0) : 0;
+  }
   G.shake = Math.max(G.shake, 0.45);
   addRing(G.player.x, G.player.y, '#f472b6', 190, 0.6);
   toast('⚔️ 发育结束！决战开始——击败「' + pv.oppNick + '」！', 3.2);
 }
+/* 团队胜负判定：一队全部出局（阵亡或决战中掉线 15 秒）即分胜负 */
+function pvpEvaluate(){
+  const pv = G.pvp;
+  if(!pv || pv.ended) return;
+  const tnow = Date.now();
+  const isOut = (pl) => {
+    if(pl.pid === pv.pid) return !!pv.died;
+    const st = pv.states[pl.pid];
+    if(st && st.alive === false) return true;
+    if(pv.phase === 'fight' && tnow - (pv.lastSeen[pl.pid] || 0) > 20000) return true;
+    return false;
+  };
+  const enemiesOut = pv.oppList.length > 0 && pv.oppList.every(isOut);
+  const alliesOut = pv.allyList.every(isOut);   // allyList 不含自己，所以“我方全灭”= 我已死 且 队友全出局
+  const iAmOut = !!pv.died;
+  if(enemiesOut && (alliesOut && iAmOut)){ pvpEnd(false, '同归于尽'); return; }
+  if(enemiesOut && !(alliesOut && iAmOut)){ pvpEnd(true, ''); return; }
+  if(alliesOut && iAmOut){ pvpEnd(false, ''); return; }
+}
+/* 自己倒下：1v1 或队友已全灭 → 直接判负；2v2 队友还活着 → 观战等待团队结果 */
+function pvpOnSelfDeath(){
+  const pv = G.pvp;
+  if(!pv || pv.ended || pv.died) return;
+  pv.died = true;
+  G.mode = 'spectate';
+  resetInput();
+  addRing(G.player.x, G.player.y, '#f43f5e', 170, 0.6);
+  // 立即上报一次阵亡状态
+  pvpBusyW = false; pv.lastWrite = 0;
+  pvpNetTick();
+  pvpEvaluate();
+  if(!G.pvp || G.pvp.ended) return;
+  const mateAlive = pv.allyList.some(a => { const s = pv.states[a.pid]; return s && s.alive !== false && (Date.now() - (pv.lastSeen[a.pid] || 0) < 15000); });
+  showSpectate('💀 你已阵亡…', mateAlive ? ('队友「' + pv.allyList.map(a => a.nick).join('、') + '」还在战斗，等待团队结果…') : '等待最终结果…');
+}
+function showSpectate(title, sub){
+  const el = $('pvpSpectate'); if(!el) return;
+  $('pvpSpecTitle').textContent = title;
+  $('pvpSpecSub').textContent = sub;
+  el.classList.add('show');
+}
+function hideSpectate(){ const el = $('pvpSpectate'); if(el) el.classList.remove('show'); }
 function pvpEnd(win, reason){
   const pv = G.pvp;
   if(!pv || pv.ended) return;
@@ -3344,34 +3570,59 @@ function pvpEnd(win, reason){
   if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; }
   G.mode = 'over';
   resetInput();
+  hideSpectate();
   const p = G.player;
-  // 最后一帧状态：告诉对手输赢（重复写 3 次，盖过可能还在路上的旧状态，避免对手读不到结果）
+  const dmap = {};
+  Object.keys(pv.dealtMap).forEach(k => { if(pv.dealtMap[k] > 0) dmap[k] = Math.round(pv.dealtMap[k] * 10) / 10; });
+  // 最后一帧状态：告诉其他玩家输赢（重复写 3 次，盖过可能还在路上的旧状态）
   const finalKey = pvpStateKey(pv.code, pv.pid);
   const finalPayload = {
-    x: Math.round(p.x), y: Math.round(p.y), hp: win ? Math.round(p.hp) : 0, mx: p.maxHp, lv: p.level,
-    n: pv.myNick, alive: !!win, d: Math.round(pv.dealt * 10) / 10, ph: 'over', ts: Date.now()
+    x: Math.round(p.x), y: Math.round(p.y), hp: win ? Math.max(0, Math.round(p.hp)) : 0, mx: p.maxHp, lv: p.level,
+    n: pv.myNick, alive: !!win && !pv.died, d: dmap, ph: 'over', ts: Date.now()
   };
   pvpPutJSON(finalKey, finalPayload).catch(() => null);
   setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 1300);
   setTimeout(() => { pvpPutJSON(finalKey, finalPayload).catch(() => null); }, 2800);
-  const code = pv.code, myPid = pv.pid, oppPid = pv.oppPid, role = pv.role;
+  const code = pv.code, myPid = pv.pid, isHost = pv.isHost, allPids = pv.players.map(x => x.pid);
   setTimeout(() => {
     pvpDel(pvpStateKey(code, myPid));
-    if(role === 'host'){ pvpDel(pvpRoomKey(code)); pvpDel(pvpStateKey(code, oppPid)); }
-  }, 12000);
+    if(isHost){
+      pvpDel(pvpRoomKey(code));
+      allPids.forEach(id => { if(id !== myPid) pvpDel(pvpStateKey(code, id)); });
+    }
+  }, 14000);
+  const totalDealt = Math.round(Object.values(pv.dealtMap).reduce((a, b) => a + b, 0));
   const title = $('pvpResTitle'), sub = $('pvpResSub'), stats = $('pvpResStats');
-  title.textContent = win ? '🏆 决斗胜利！' : '💀 决斗落败';
   title.className = 'ptitle ' + (win ? 'win' : 'lose');
-  sub.textContent = win
-    ? ('你击败了「' + pv.oppNick + '」' + (reason ? '（' + reason + '）' : '') + '！')
-    : ('被「' + pv.oppNick + '」击败了，下次叠卡再强一点！');
-  stats.innerHTML =
-    '<div><b>' + fmtTime(G.t) + '</b><span>对局时间</span></div>' +
-    '<div><b>Lv.' + p.level + '</b><span>你的等级</span></div>' +
-    '<div><b>' + Math.round(pv.dealt) + '</b><span>造成伤害</span></div>' +
-    '<div><b>' + Object.keys(G.cards).length + '</b><span>卡牌种类</span></div>';
+  if(pv.mode === '2v2'){
+    title.textContent = win ? '🏆 团队胜利！' : '💀 团队落败';
+    sub.textContent = win
+      ? ('你' + (pv.died ? '的团队' : '') + '和队友击败了「' + pv.oppNick + '」' + (reason ? '（' + reason + '）' : '') + '！')
+      : ('不敌「' + pv.oppNick + '」' + (reason ? '（' + reason + '）' : '') + '，下次配合再强一点！');
+    const mateTxt = pv.allyList.map(a => {
+      const s = pv.states[a.pid];
+      return a.nick + (s ? (s.alive === false ? '（💀 阵亡）' : '（❤' + Math.max(0, Math.round(+s.hp || 0)) + ' 存活）') : '');
+    }).join('、') || '—';
+    stats.innerHTML =
+      '<div><b>' + fmtTime(G.t) + '</b><span>对局时间</span></div>' +
+      '<div><b>Lv.' + p.level + '</b><span>你的等级</span></div>' +
+      '<div><b>' + totalDealt + '</b><span>造成伤害</span></div>' +
+      '<div><b>' + pv.oppList.length + 'v' + pv.allyList.length + '</b><span>战况</span></div>';
+    sub.textContent += ' ｜ 队友：' + mateTxt;
+  } else {
+    title.textContent = win ? '🏆 决斗胜利！' : '💀 决斗落败';
+    sub.textContent = win
+      ? ('你击败了「' + pv.oppNick + '」' + (reason ? '（' + reason + '）' : '') + '！')
+      : ('被「' + pv.oppNick + '」击败了，下次叠卡再强一点！');
+    stats.innerHTML =
+      '<div><b>' + fmtTime(G.t) + '</b><span>对局时间</span></div>' +
+      '<div><b>Lv.' + p.level + '</b><span>你的等级</span></div>' +
+      '<div><b>' + totalDealt + '</b><span>造成伤害</span></div>' +
+      '<div><b>' + Object.keys(G.cards).length + '</b><span>卡牌种类</span></div>';
+  }
   $('pvpResult').classList.add('show');
   updateHomeStats();
+  updatePvpBar();
 }
 function pvpLeave(){
   pvpStopLobby(true);
@@ -3379,11 +3630,23 @@ function pvpLeave(){
   G.pvp = null;
   if(G.pvpTimer){ clearInterval(G.pvpTimer); G.pvpTimer = null; }
   pvpBusyW = false; pvpBusyR = false; pvpLobbyBusy = false;
+  hideSpectate();
   const el = $('pvpBar'); if(el) el.style.display = 'none';
   if(pv && !pv.ended){
     pvpDel(pvpStateKey(pv.code, pv.pid));
-    if(pv.role === 'host') pvpDel(pvpRoomKey(pv.code));
+    if(pv.isHost){
+      pvpDel(pvpRoomKey(pv.code));
+      pv.players.forEach(x => { if(x.pid !== pv.pid) pvpDel(pvpStateKey(pv.code, x.pid)); });
+    }
   }
+}
+function pvpPlayerTxt(pv, pl){
+  if(pl.pid === pv.pid){
+    return (pv.died ? '💀' : '') + '你 Lv.' + (G.player ? G.player.level : 1) + ' ❤' + Math.max(0, Math.round(G.player ? G.player.hp : 0));
+  }
+  const st = pv.states[pl.pid];
+  if(!st) return pl.nick + ' 连接中…';
+  return (st.alive === false ? '💀' : '') + pl.nick + ' Lv.' + (st.lv || 1) + ' ❤' + Math.max(0, Math.round(+st.hp || 0));
 }
 function updatePvpBar(){
   const el = $('pvpBar');
@@ -3391,15 +3654,16 @@ function updatePvpBar(){
   const pv = G.pvp;
   if(!pv || document.body.dataset.screen !== 'game'){ el.style.display = 'none'; return; }
   el.style.display = 'block';
-  const o = pv.opp;
-  const oppTxt = pv.oppNick + ' ' + (o ? ('Lv.' + (o.lv || 1) + ' ❤' + Math.max(0, Math.round(+o.hp || 0)) + '/' + Math.round(+o.mx || 0)) : '连接中…');
+  const totalDealt = Math.round(Object.values(pv.dealtMap).reduce((a, b) => a + b, 0));
+  const enemiesTxt = pv.oppList.map(o => pvpPlayerTxt(pv, o)).join(' · ');
+  const alliesTxt = pv.allyList.length ? (' ｜ 队友：' + pv.allyList.map(a => pvpPlayerTxt(pv, a)).join(' · ')) : '';
+  if(pv.ended){ el.textContent = pv.result === 'win' ? '🏆 你赢了！' : '💀 你输了'; return; }
+  if(pv.died){ el.textContent = '💀 你已阵亡 · 观战中' + alliesTxt + ' ｜ 敌方：' + enemiesTxt; return; }
   if(pv.phase === 'farm'){
     const left = Math.max(0, PVP_FARM - (Date.now() - pv.startAt) / 1000);
-    el.textContent = '🌱 发育阶段 ' + fmtTime(left) + ' 后开战 · 对手：' + oppTxt;
-  } else if(pv.phase === 'fight'){
-    el.textContent = '⚔️ 决战中！对手：' + oppTxt + ' · 已造成 ' + Math.round(pv.dealt) + ' 伤害';
+    el.textContent = '🌱 发育 ' + fmtTime(left) + ' 后开战 ｜ 敌方：' + enemiesTxt + alliesTxt;
   } else {
-    el.textContent = pv.result === 'win' ? '🏆 你赢了！' : '💀 你输了';
+    el.textContent = '⚔️ 决战中！敌方：' + enemiesTxt + alliesTxt + ' ｜ 已造成 ' + totalDealt + ' 伤害';
   }
 }
 
@@ -3574,6 +3838,7 @@ chatModal.addEventListener('click', e => { if(e.target === chatModal) closeChat(
 $('pvpBtn').addEventListener('click', openPvpModal);
 $('pvpClose').addEventListener('click', closePvpModal);
 $('pvpCreate').addEventListener('click', pvpCreate);
+$('pvpMatch').addEventListener('click', pvpMatchStart);
 $('pvpJoin').addEventListener('click', pvpJoin);
 $('pvpCancel').addEventListener('click', () => { pvpStopLobby(true); $('pvpActions').style.display = ''; $('pvpWait').style.display = 'none'; pvpSetStatus('已离开房间'); });
 $('pvpCodeInput').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); });
@@ -3585,6 +3850,7 @@ $('pvpCopy').addEventListener('click', () => {
   else toast('📋 房间码：' + code, 3);
 });
 $('pvpModal').addEventListener('click', e => { if(e.target === $('pvpModal')) closePvpModal(); });
+$('pvpMatch').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); pvpMatchStart(); } });
 $('pvpHome').addEventListener('click', goHome);
 $('pvpAgain').addEventListener('click', () => { goHome(); openPvpModal(); });
 
@@ -3613,7 +3879,7 @@ window.__dbg = {
   get S(){ return S; },
   startGame, update, render, pickCard, openCardChoice, rollCards, spawnBoss, gameOver,
   spawnEnemy, elementalBurst, LB,
-  pvp: { openPvpModal, pvpCreate, pvpJoin, startPvpMatch, enterFight, pvpEnd, pvpNetTick, pvpLeave, pvpStopLobby, get lobby(){ return pvpLobby; } },
+  pvp: { openPvpModal, pvpCreate, pvpJoin, pvpMatchStart, pvpMatchPoll, pvpEvaluate, pvpOnSelfDeath, startPvpMatch, enterFight, pvpEnd, pvpNetTick, pvpLeave, pvpStopLobby, get lobby(){ return pvpLobby; } },
   CHAT, openChat, closeChat, refreshChat, doChatSend, CARDS, CARD_MAP,
   get chatState(){ return chatState; },
   addCard(id, n){
